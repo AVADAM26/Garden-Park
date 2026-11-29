@@ -2494,6 +2494,62 @@
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script>
+// Entfernungsringe um Garden Park, geodätisch genau (Kugel, R = 6371.0088 km); 30/60/90 km, EN in Meilen beschriftet
+window.gpRings = (function () {
+  var RINGS = [[35, '#2e9e4f'], [60, '#e0a020'], [90, '#d03030']], MI = 1.609344;
+  var layer = null, on = false, ctrl = null, mapRef, centerRef, langRef = 'en';
+  function dest(lat, lng, km, brg) {
+    var R = 6371.0088, d = km / R, b = brg * Math.PI / 180, p1 = lat * Math.PI / 180, l1 = lng * Math.PI / 180;
+    var p2 = Math.asin(Math.sin(p1) * Math.cos(d) + Math.cos(p1) * Math.sin(d) * Math.cos(b));
+    var l2 = l1 + Math.atan2(Math.sin(b) * Math.sin(d) * Math.cos(p1), Math.cos(d) - Math.sin(p1) * Math.sin(p2));
+    return [p2 * 180 / Math.PI, l2 * 180 / Math.PI];
+  }
+  function label(km) { return langRef === 'en' ? Math.round(km / MI) + ' miles' : km + ' km'; }
+  function chip(txt, col) { return '<span class="gp-chip" style="color:' + col + ';border-color:' + col + '">' + txt + '</span>'; }
+  function build() {
+    if (layer) mapRef.removeLayer(layer);
+    layer = L.layerGroup();
+    RINGS.forEach(function (r) {
+      var pts = [];
+      for (var a = 0; a < 360; a += 2) pts.push(dest(centerRef.lat, centerRef.lng, r[0], a));
+      L.polygon(pts, { color: r[1], weight: 2.5, opacity: .9, fill: false, interactive: false }).addTo(layer);
+      L.marker(dest(centerRef.lat, centerRef.lng, r[0], 120), { interactive: false, keyboard: false,
+        icon: L.divIcon({ className: 'gp-ring-label' + (r[0] === 35 ? ' gp-ring-in' : ''), html: chip(label(r[0]), r[1]), iconSize: null, iconAnchor: [0, 10] }) }).addTo(layer);
+    });
+    if (on) layer.addTo(mapRef);
+    zoomCls();
+  }
+  function zoomCls() { mapRef.getContainer().classList.toggle('gp-z-low', mapRef.getZoom() < 9); }
+  function render() {
+    var t = { en: 'Distances', de: 'Entfernungen', it: 'Distanze', nl: 'Afstanden', fr: 'Distances' }[langRef] || 'Distances';
+    ctrl.innerHTML = '<button type="button" aria-pressed="' + on + '">◎ ' + t + '</button>' +
+      (on ? '<div class="gp-legend">' + RINGS.map(function (r) { return chip(label(r[0]), r[1]); }).join('') + '</div>' : '');
+  }
+  function init(map, center) {
+    mapRef = map; centerRef = center;
+    var C = L.Control.extend({ options: { position: 'topright' }, onAdd: function () {
+      ctrl = L.DomUtil.create('div', 'gp-rings-ctrl leaflet-bar');
+      L.DomEvent.disableClickPropagation(ctrl);
+      ctrl.addEventListener('click', function (e) { if (e.target.closest('button')) { on = !on; on ? layer.addTo(mapRef) : mapRef.removeLayer(layer); render(); } });
+      return ctrl; } });
+    map.addControl(new C());
+    map.on('zoomend', zoomCls);
+    var st = document.createElement('style');
+    st.textContent = '.gp-rings-ctrl{background:#fff;border-radius:8px;padding:0;font:600 13px system-ui,sans-serif}' +
+      '.gp-rings-ctrl button{border:0;background:none;padding:7px 11px;cursor:pointer;font:inherit;color:#222}' +
+      '.gp-rings-ctrl button[aria-pressed=true]{color:#2e7d32}' +
+      '.gp-legend{display:flex;flex-direction:column;gap:4px;padding:0 10px 9px}' +
+      '.gp-chip{display:inline-block;background:#fff;border:1.5px solid;border-radius:10px;padding:1px 8px;font:600 12px system-ui,sans-serif;white-space:nowrap}' +
+      '.gp-z-low .gp-ring-in{display:none}';
+    document.head.appendChild(st);
+    build(); render();
+  }
+  function setLang(l) { langRef = l; if (mapRef) { build(); render(); } }
+  function show(v) { on = v; on ? layer.addTo(mapRef) : mapRef.removeLayer(layer); render(); }
+  return { init: init, setLang: setLang, show: show, dest: dest };
+})();
+    </script>
+    <script>
         // Translations
         const translations = {
             en: {
@@ -3708,6 +3764,7 @@
 
         function updateTranslations(lang) {
             currentLang = lang;
+            if (window.gpRings) gpRings.setLang(lang);
             window.bcLang = lang; if (window.bcCookieRelang) window.bcCookieRelang();
             const trans = translations[lang] || translations.en;
             const t = translations[lang];
@@ -6337,6 +6394,7 @@
         let grantownMarkers = {};
 
         const map = L.map('map', { minZoom: 6 }).setView([GARDEN_PARK.lat, GARDEN_PARK.lng], 8);
+        gpRings.init(map, GARDEN_PARK);
         // CARTO's free raster tiles now demand an API key (watermarked "API KEY
         // REQUIRED"), so the basemap comes straight from OpenStreetMap instead.
         L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
