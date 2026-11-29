@@ -153,6 +153,8 @@ document.querySelectorAll('.m-toggle').forEach(function (btn) {
     btn.textContent = open ? btn.dataset.labelClose : btn.dataset.labelOpen;
     if (!open) { var sec = btn.closest('section'); if (sec && sec.getBoundingClientRect().top < 0) sec.scrollIntoView({ block: 'start' }); }
   });
+  // Angebote: der angeschnittene Vorgeschmack öffnet beim Antippen
+  if (box.classList.contains('offers-grid')) box.addEventListener('click', function () { if (!box.classList.contains('open')) btn.click(); });
 });
 
 // Sprachwahl: schliessen bei Klick daneben oder Escape

@@ -482,7 +482,11 @@ h2.strong { font-weight: 500; }
   .m-toggle::after { content: ""; width: 9px; height: 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-3px); transition: transform .25s; }
   .m-toggle[aria-expanded="true"]::after { transform: rotate(-135deg) translate(-2px, -2px); }
   .section-dark .m-toggle { color: #fff; border-color: var(--green-brand); }
-  .m-collapsible:not(.open):not(.gallery) { display: none; }
+  .m-collapsible:not(.open):not(.gallery):not(.offers-grid) { display: none; }
+  /* Angebote zu: das erste Angebot angeschnitten als Vorgeschmack, unten weich ausgeblendet, Tippen öffnet */
+  .offers-grid.m-collapsible:not(.open) { max-height: 460px; overflow: hidden; cursor: pointer;
+    -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent); }
+  .offers-grid.m-collapsible:not(.open) > * { pointer-events: none; }
   /* Galerie zu: nur das Haus bei Nacht */
   .gallery.m-collapsible:not(.open) { grid-template-areas: "night night"; grid-auto-rows: 220px; }
   .gallery.m-collapsible:not(.open) img:not(.g-night) { display: none; }
