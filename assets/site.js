@@ -326,20 +326,13 @@ document.querySelectorAll('.m-toggle').forEach(function (btn) {
 // Abschlussbild: Höhe von Kontakt bis Seitenende, Bild erst kurz vorher laden
 (function () {
   var c = document.querySelector('.finale'); if (!c) return;
-  var foot = document.querySelector('.site-footer');
   function size() {
-    var top = c.getBoundingClientRect().top + window.scrollY;
-    document.body.style.setProperty('--fin-h', Math.ceil(document.documentElement.scrollHeight - top) + 'px');
-    // Handy: Sonne (57,1 % der Bildhöhe, Bild 2,32 x so hoch wie breit) zwischen Kontakt und Fusszeilen-Logo setzen
-    if (foot && window.innerWidth <= 760) {
-      // Sonne mitten in den freien Raum zwischen letztem Knopf im Kontakt und dem Logo der Fusszeile
-      var btns = c.querySelectorAll('.btn'), lastBtn = btns[btns.length - 1];
-      var logo = foot.querySelector('img, .logo-gold, svg') || foot;
-      var y1 = lastBtn ? lastBtn.getBoundingClientRect().bottom : c.getBoundingClientRect().bottom;
-      var y2 = logo.getBoundingClientRect().top;
-      var sun = (y1 + y2) / 2 + window.scrollY - top;
-      var imgH = document.documentElement.clientWidth * 2.3196;
-      document.body.style.setProperty('--sun-top', Math.round(sun - imgH * 0.571) + 'px');
+    var top = c.getBoundingClientRect().top + window.scrollY, h = Math.ceil(document.documentElement.scrollHeight - top);
+    document.body.style.setProperty('--fin-h', h + 'px');
+    // Handy: Bild nach rechts schieben, damit die Sonne (33 % der Bildbreite) rechts vom Fusszeilen-Logo sichtbar ist
+    if (window.innerWidth <= 760) {
+      var vw = document.documentElement.clientWidth, imgW = Math.max(vw, h * 800 / 1291);
+      document.body.style.setProperty('--sun-x', Math.round(vw * 0.78 - imgW * 0.331) + 'px');
     }
   }
   size(); window.addEventListener('resize', size); window.addEventListener('load', size);
