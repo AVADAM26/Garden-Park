@@ -676,11 +676,11 @@ h2.strong { font-weight: 500; }
 /* Fenster (1.12.2026): Foto bleibt stehen, die Seite gleitet darüber. Funktioniert auch auf dem iPhone,
    weil nicht background-attachment, sondern ein festes Bild in einem mit clip-path beschnittenen Kasten.
    Oben und unten läuft die Farbe der Nachbarabschnitte weich aus (--from, --to). Bilder laden erst kurz vorher (site.js). */
-.window { position: relative; height: 72vh; min-height: 340px; clip-path: inset(0); background: var(--bar); }
+.window { position: relative; height: round(72vh, 1px); min-height: 340px; clip-path: inset(0); background: var(--bar); }
 .window img { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; object-fit: cover; pointer-events: none; }
 .window::before, .window::after { content: ""; position: absolute; left: 0; right: 0; height: 90px; z-index: 1; pointer-events: none; }
-.window::before { top: 0; background: linear-gradient(var(--from), transparent); }
-.window::after { bottom: 0; background: linear-gradient(transparent, var(--to)); }
+.window::before { top: -1px; background: linear-gradient(var(--from) 0, var(--from) 4px, transparent); }
+.window::after { bottom: -1px; background: linear-gradient(transparent, var(--to) calc(100% - 4px), var(--to)); }
 .window-credit { position: absolute; right: 14px; bottom: 16px; z-index: 2; margin: 0; font-size: .72rem; letter-spacing: .04em; color: #fff; opacity: .85; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
 @media (max-width: 760px) { .window { height: 62vh; } .window::before, .window::after { height: 60px; } }
 /* Fotozeile Norman nur, solange am Handy noch sein Wasserfall steht (am Computer: eigene Brücke) */
