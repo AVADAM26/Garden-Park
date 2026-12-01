@@ -683,7 +683,3 @@ h2.strong { font-weight: 500; }
 .window::after { bottom: -1px; background: linear-gradient(transparent, var(--to) calc(100% - 4px), var(--to)); }
 .window-credit { position: absolute; right: 14px; bottom: 16px; z-index: 2; margin: 0; font-size: .72rem; letter-spacing: .04em; color: #fff; opacity: .85; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
 @media (max-width: 760px) { .window { height: 62vh; } .window::before, .window::after { height: 60px; } }
-/* Fotozeile Norman nur, solange am Handy noch sein Wasserfall steht (am Computer: eigene Brücke) */
-@media (min-width: 761px) { .window-credit.m-only { display: none; } }
-/* Frühstück am Computer: Teller in die Mitte */
-@media (min-width: 761px) { .window-bridge img { object-position: 50% 12%; } }
