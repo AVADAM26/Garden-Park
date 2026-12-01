@@ -700,3 +700,7 @@ body.fin-on::before { background: linear-gradient(var(--bg-alt) 0, transparent 1
 .finale { --text: #f2efe8; --muted: #cfcbc2; --line: rgba(255,255,255,.2); --green: #9dba2e; --green-hover: #b0cb1f; --surface: transparent; color: var(--text); padding-top: clamp(120px, 12vw, 170px); }
 .finale a:not(.btn) { color: var(--text); }
 .site-footer { background: transparent; }
+
+/* Menü: am Handy „Garden Park“ statt About und „Sarah & Daniel“ statt Your hosts (1.12., Wunsch Daniel); am Computer kurz */
+.main-nav .nl-m { display: none; }
+@media (max-width: 1430px) { .main-nav .nl-m { display: inline; } .main-nav .nl-d { display: none; } }
