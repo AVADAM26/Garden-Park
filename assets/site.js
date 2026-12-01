@@ -33,6 +33,7 @@
   var header = document.querySelector('.site-header');
   var toTop = document.querySelector('.to-top');
   var mobileBook = document.querySelector('.mobile-book');
+  var facts = document.querySelector('.facts');
   var heroLogo = document.querySelector('.logo-hero');
   var ticking = false;
   function onScroll() {
@@ -46,7 +47,8 @@
       header.style.setProperty('--hl', hl.toFixed(3));
     }
     if (toTop && !toTop.classList.contains('fly')) toTop.classList.toggle('show', y > 700);
-    if (mobileBook) mobileBook.classList.toggle('show', y > 500);
+    // Mitfahrender Buchungsknopf erst, wenn Begrüssung (mit eigenem Knopf) und Faktenleiste oben weg sind
+    if (mobileBook) mobileBook.classList.toggle('show', facts ? facts.getBoundingClientRect().bottom < 70 : y > 500);
     ticking = false;
   }
   window.addEventListener('scroll', function () {
