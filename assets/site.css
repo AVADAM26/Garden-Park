@@ -683,3 +683,8 @@ h2.strong { font-weight: 500; }
 .window::after { bottom: -1px; background: linear-gradient(transparent, var(--to) calc(100% - 4px), var(--to)); }
 .window-credit { position: absolute; right: 14px; bottom: 16px; z-index: 2; margin: 0; font-size: .72rem; letter-spacing: .04em; color: #fff; opacity: .85; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
 @media (max-width: 760px) { .window { height: 62vh; } .window::before, .window::after { height: 60px; } }
+
+/* Saisonbild als Kachel zwischen dem grossen Angebot und den zwei kleinen Angeboten (1.12., Wunsch Daniel), ohne Text */
+.offer-photo { grid-column: 1 / -1; margin: 0; border-radius: 16px; overflow: hidden; aspect-ratio: 16 / 7; }
+.offer-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 760px) { .offer-photo { aspect-ratio: 4 / 3; } }
