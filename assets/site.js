@@ -308,3 +308,17 @@ document.querySelectorAll('.m-toggle').forEach(function (btn) {
   });
   if (location.hash && list.querySelector(location.hash + '.faq-extra')) btn.click();
 })();
+
+// Fenster: Bilder erst laden, wenn das Fenster in die Nähe kommt (die festen Bilder zählen sonst sofort als sichtbar)
+(function () {
+  var wins = document.querySelectorAll('.window');
+  if (!wins.length) return;
+  function load(w) {
+    w.querySelectorAll('[data-srcset]').forEach(function (el) { el.srcset = el.getAttribute('data-srcset'); el.removeAttribute('data-srcset'); });
+  }
+  if (!('IntersectionObserver' in window)) { wins.forEach(load); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { load(e.target); io.unobserve(e.target); } });
+  }, { rootMargin: '900px 0px' });
+  wins.forEach(function (w) { io.observe(w); });
+})();
