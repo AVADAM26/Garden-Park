@@ -332,7 +332,7 @@ document.querySelectorAll('.m-toggle').forEach(function (btn) {
     // Handy: Bild nach rechts schieben, damit die Sonne (33 % der Bildbreite) rechts vom Fusszeilen-Logo sichtbar ist
     if (window.innerWidth <= 760) {
       var vw = document.documentElement.clientWidth, imgW = Math.max(vw, h * 800 / 1291);
-      document.body.style.setProperty('--sun-x', Math.round(vw * 0.78 - imgW * 0.331) + 'px');
+      document.body.style.setProperty('--sun-x', Math.round(vw * 0.31 - imgW * 0.331) + 'px');
     }
   }
   size(); window.addEventListener('resize', size); window.addEventListener('load', size);
