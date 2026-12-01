@@ -33,10 +33,18 @@
   var header = document.querySelector('.site-header');
   var toTop = document.querySelector('.to-top');
   var mobileBook = document.querySelector('.mobile-book');
+  var heroLogo = document.querySelector('.logo-hero');
   var ticking = false;
   function onScroll() {
     var y = window.scrollY;
-    if (header) { header.classList.toggle('scrolled', y > 10); header.style.setProperty('--hb', Math.min(1, Math.max(0, y / 90)).toFixed(3)); }
+    if (header) {
+      header.classList.toggle('scrolled', y > 10);
+      header.style.setProperty('--hb', Math.min(1, Math.max(0, y / 90)).toFixed(3));
+      // kleines Logo erst, wenn das grosse Logo im Foto unter der Leiste verschwindet (nie beide gleichzeitig)
+      var hl = 1;
+      if (heroLogo) { var lb = heroLogo.getBoundingClientRect().bottom, hb = header.getBoundingClientRect().bottom; hl = Math.min(1, Math.max(0, (hb + 4 - lb) / 28)); }
+      header.style.setProperty('--hl', hl.toFixed(3));
+    }
     if (toTop && !toTop.classList.contains('fly')) toTop.classList.toggle('show', y > 700);
     if (mobileBook) mobileBook.classList.toggle('show', y > 500);
     ticking = false;

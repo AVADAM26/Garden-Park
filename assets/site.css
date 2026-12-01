@@ -602,7 +602,7 @@ h2.strong { font-weight: 500; }
   .site-header:has(.main-nav.open) { background: var(--bar); }
   .site-header:has(.main-nav.open) .brand { opacity: 1; pointer-events: auto; }
   .site-header:has(.main-nav.open) .icon-btn { background: none; }
-  .site-header .brand { opacity: var(--hb); }
+  .site-header .brand { opacity: var(--hl, var(--hb)); }  /* --hl: erst wenn das grosse Logo unter der Leiste weg ist */
   .site-header:not(.scrolled) .brand { pointer-events: none; }
   .site-header .icon-btn { background: rgba(20, 22, 24, calc(.45 * (1 - var(--hb)))); }
   .hero-content { padding-top: 84px; }
@@ -664,3 +664,10 @@ h2.strong { font-weight: 500; }
 
 /* Schweizer Fahne ist quadratisch */
 .nav-lang .flag-sq { width: 14px; margin: 0 3.5px; }
+
+/* Knöpfe optisch mittig: Raleway sitzt in der Zeile etwas hoch, darum oben etwas mehr und unten gleich viel weniger Innenabstand.
+   Die Höhe bleibt gleich. Gemessen mit Grossbuchstaben, Abstand oben = unten (1.12.2026, Wunsch Daniel) */
+.btn { padding-top: 11.25px; padding-bottom: 10.75px; }
+.btn-lg { padding-top: 15px; padding-bottom: 13px; }
+.btn-sm { padding-top: 10px; padding-bottom: 8px; }
+@media (max-width: 760px) { .m-toggle { padding-top: 14.25px; padding-bottom: 13.75px; } }
