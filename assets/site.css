@@ -688,3 +688,15 @@ h2.strong { font-weight: 500; }
 .offer-photo { grid-column: 1 / -1; margin: 0; border-radius: 16px; overflow: hidden; aspect-ratio: 16 / 7; }
 .offer-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 @media (max-width: 760px) { .offer-photo { aspect-ratio: 4 / 3; } }
+
+/* Abschluss (1.12., Wunsch Daniel): Abendrot über dem Golfplatz ruhig hinter Kontakt und Fusszeile.
+   Stark abgedunkelt, Unschärfe ist ins Bild eingerechnet (kein CSS-Filter). Höhe setzt das Skript (--fin-h),
+   das Bild lädt erst kurz vorher (body.fin-on). Oben weicher Übergang aus dem FAQ-Bereich. */
+body { position: relative; }
+body::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: var(--fin-h, 1500px); z-index: -1;
+  background: linear-gradient(var(--bg-alt) 0, rgba(18,19,18,.86) 170px), #121312; }
+body.fin-on::before { background: linear-gradient(var(--bg-alt) 0, transparent 170px), linear-gradient(rgba(18,19,18,.5), rgba(18,19,18,.82)), url(../img/finale-golf-1600.webp) center 30% / cover no-repeat, #121312; }
+@media (max-width: 760px) { body.fin-on::before { background: linear-gradient(var(--bg-alt) 0, transparent 120px), linear-gradient(rgba(18,19,18,.5), rgba(18,19,18,.82)), url(../img/finale-golf-m-800.webp) center 30% / cover no-repeat, #121312; } }
+.finale { --text: #f2efe8; --muted: #cfcbc2; --line: rgba(255,255,255,.2); --green: #9dba2e; --green-hover: #b0cb1f; --surface: transparent; color: var(--text); padding-top: clamp(120px, 12vw, 170px); }
+.finale a:not(.btn) { color: var(--text); }
+.site-footer { background: transparent; }

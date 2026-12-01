@@ -322,3 +322,14 @@ document.querySelectorAll('.m-toggle').forEach(function (btn) {
   }, { rootMargin: '900px 0px' });
   wins.forEach(function (w) { io.observe(w); });
 })();
+
+// Abschlussbild: Höhe von Kontakt bis Seitenende, Bild erst kurz vorher laden
+(function () {
+  var c = document.querySelector('.finale'); if (!c) return;
+  function size() { var top = c.getBoundingClientRect().top + window.scrollY; document.body.style.setProperty('--fin-h', Math.ceil(document.documentElement.scrollHeight - top) + 'px'); }
+  size(); window.addEventListener('resize', size); window.addEventListener('load', size);
+  if ('ResizeObserver' in window) new ResizeObserver(size).observe(document.body);
+  if (!('IntersectionObserver' in window)) { document.body.classList.add('fin-on'); return; }
+  var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { document.body.classList.add('fin-on'); io.disconnect(); } }, { rootMargin: '1200px 0px' });
+  io.observe(c);
+})();
