@@ -34,6 +34,7 @@
   var toTop = document.querySelector('.to-top');
   var mobileBook = document.querySelector('.mobile-book');
   var facts = document.querySelector('.facts');
+  var roomsMore = document.getElementById('rooms-more'), bookBox = document.getElementById('book');
   var heroLogo = document.querySelector('.logo-hero');
   var ticking = false;
   function onScroll() {
@@ -48,7 +49,14 @@
     }
     if (toTop && !toTop.classList.contains('fly')) toTop.classList.toggle('show', y > 700);
     // Mitfahrender Buchungsknopf erst, wenn Begrüssung (mit eigenem Knopf) und Faktenleiste oben weg sind
-    if (mobileBook) mobileBook.classList.toggle('show', facts ? facts.getBoundingClientRect().bottom < 70 : y > 500);
+    if (mobileBook) {
+      var vh = window.innerHeight, own = false;
+      // eigene Buchungsknöpfe auf dem Bildschirm: offene Zimmerdetails, Kasten „Direkt buchen“
+      [roomsMore && roomsMore.classList.contains('open') ? roomsMore : null, bookBox].forEach(function (el) {
+        if (el) { var r = el.getBoundingClientRect(); if (r.top < vh - 60 && r.bottom > 70) own = true; }
+      });
+      mobileBook.classList.toggle('show', !own && (facts ? facts.getBoundingClientRect().bottom < 70 : y > 500));
+    }
     ticking = false;
   }
   window.addEventListener('scroll', function () {
@@ -279,7 +287,7 @@ document.querySelectorAll('.m-toggle').forEach(function (btn) {
   var sec = document.getElementById('rooms'), more = document.getElementById('rooms-more');
   var btn = sec && sec.querySelector('.rooms-toggle'); if (!more || !btn) return;
   function set(open) {
-    more.classList.toggle('open', open); sec.classList.toggle('details-open', open);
+    more.classList.toggle('open', open); sec.classList.toggle('details-open', open); window.dispatchEvent(new Event('scroll'));
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     btn.textContent = btn.getAttribute(open ? 'data-label-close' : 'data-label-open');
   }
