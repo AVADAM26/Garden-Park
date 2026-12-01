@@ -695,8 +695,8 @@ h2.strong { font-weight: 500; }
 body { position: relative; }
 body::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: var(--fin-h, 1500px); z-index: -1;
   background: linear-gradient(var(--bg-alt) 0, rgba(18,19,18,.86) 170px), #121312; }
-body.fin-on::before { background: linear-gradient(var(--bg-alt) 0, transparent 170px), linear-gradient(rgba(18,19,18,.5), rgba(18,19,18,.82)), url(../img/finale-golf-1600.webp) center calc(30% - 100px) / cover no-repeat, #121312; }
-@media (max-width: 760px) { body.fin-on::before { background: linear-gradient(var(--bg-alt) 0, transparent 120px), linear-gradient(rgba(18,19,18,.5), rgba(18,19,18,.82)), url(../img/finale-golf-m-800.webp) var(--sun-x, 50%) 30% / cover no-repeat, #121312; } }
+body.fin-on::before { background: linear-gradient(var(--bg-alt) 0, transparent 170px), linear-gradient(rgba(18,19,18,.55) 0%, rgba(18,19,18,.28) 40%, rgba(18,19,18,.22) 52%, rgba(18,19,18,.5) 72%, rgba(18,19,18,.72) 100%), url(../img/finale-golf-1600.webp) center calc(30% - 100px) / cover no-repeat, #121312; }
+@media (max-width: 760px) { body.fin-on::before { background: linear-gradient(var(--bg-alt) 0, transparent 120px), linear-gradient(rgba(18,19,18,.55) 0%, rgba(18,19,18,.3) 45%, rgba(18,19,18,.5) 70%, rgba(18,19,18,.72) 100%), url(../img/finale-golf-m-800.webp) var(--sun-x, 50%) 30% / cover no-repeat, #121312; } }
 .finale { --text: #f2efe8; --muted: #cfcbc2; --line: rgba(255,255,255,.2); --green: #9dba2e; --green-hover: #b0cb1f; --surface: transparent; color: var(--text); padding-top: clamp(120px, 12vw, 170px); }
 .finale a:not(.btn) { color: var(--text); }
 .site-footer { background: transparent; }
@@ -704,3 +704,6 @@ body.fin-on::before { background: linear-gradient(var(--bg-alt) 0, transparent 1
 /* Menü: am Handy „Garden Park“ statt About und „Sarah & Daniel“ statt Your hosts (1.12., Wunsch Daniel); am Computer kurz */
 .main-nav .nl-m { display: none; }
 @media (max-width: 1430px) { .main-nav .nl-m { display: inline; } .main-nav .nl-d { display: none; } }
+
+/* Foto stärker zeigen (Wunsch Sarah und Daniel): scharf, weniger abgedunkelt, Schrift hält sich mit leichtem Schatten */
+.finale, .finale a, .site-footer, .site-footer a, .site-footer h2, .site-footer h3, .site-footer p { text-shadow: 0 1px 2px rgba(0,0,0,.75), 0 0 12px rgba(0,0,0,.45); }
