@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Garden Park · Türe (Test)</title>
+<style>
+  @font-face { font-family: "Raleway"; font-weight: 600; font-display: swap; src: url("../assets/fonts/raleway-latin-600-normal.woff2") format("woff2"); }
+  html, body { margin: 0; height: 100%; background: #121312; overflow: hidden; }
+  /* die echte Seite liegt dahinter */
+  #site { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
+
+  #door { position: fixed; inset: 0; z-index: 10; overflow: hidden; background: #121312; }
+  #door .stage { position: absolute; inset: 0; will-change: transform; }
+  #door video, #door img.poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  #door img.poster { z-index: 1; }
+  #door.out { opacity: 0; transition: opacity .9s ease; pointer-events: none; }
+
+  .door-btn { position: absolute; z-index: 3; transform: translate(-50%, -50%);
+    font: 600 1.05rem/1 Raleway, "Segoe UI", system-ui, sans-serif; letter-spacing: .02em;
+    padding: 17px 30px 15px; border-radius: 999px; border: 0; cursor: pointer; white-space: nowrap;
+    background: #B0CB1F; color: #161816; box-shadow: 0 6px 24px rgba(0,0,0,.45);
+    animation: breathe 2.6s ease-in-out infinite; }
+  .door-btn:hover { background: #c3dc3a; }
+  @keyframes breathe { 0%,100% { box-shadow: 0 6px 24px rgba(0,0,0,.45), 0 0 0 0 rgba(176,203,31,.55); }
+                       50% { box-shadow: 0 6px 24px rgba(0,0,0,.45), 0 0 0 12px rgba(176,203,31,0); } }
+
+  .door-skip { position: absolute; z-index: 3; top: max(18px, env(safe-area-inset-top)); right: 18px;
+    font: 600 .9rem/1 Raleway, "Segoe UI", system-ui, sans-serif; letter-spacing: .04em;
+    padding: 11px 18px 9px; border-radius: 999px; cursor: pointer;
+    background: rgba(235,235,235,.5); color: #1d1f1d; border: 1px solid rgba(255,255,255,.55);
+    -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+  .door-skip:hover { background: rgba(245,245,245,.7); }
+
+  #door.playing .door-btn, #door.playing .door-skip { opacity: 0; pointer-events: none; transition: opacity .35s; }
+
+  @media (prefers-reduced-motion: reduce) { .door-btn { animation: none; } }
+</style>
+</head>
+<body>
+<iframe id="site" src="../" title="Garden Park Guest House" tabindex="-1"></iframe>
+
+<div id="door" role="dialog" aria-label="Welcome to Garden Park">
+  <div class="stage">
+    <video id="dv" muted playsinline preload="auto"></video>
+    <img class="poster" id="dp" alt="The blue front door of Garden Park Guest House">
+  </div>
+  <button class="door-skip" id="skip" type="button">Skip</button>
+  <button class="door-btn" id="enter" type="button">Step into Garden Park</button>
+</div>
+
+<script>
+(function () {
+  var door = document.getElementById('door'), stage = door.querySelector('.stage'),
+      v = document.getElementById('dv'), p = document.getElementById('dp'),
+      btn = document.getElementById('enter'), skip = document.getElementById('skip');
+
+  // Handy hochkant: eigenes Hochformat-Video. Punkte in Bild-Anteilen (0..1):
+  // mat = Teppich (dort sitzt der Knopf), hall = Türöffnung (dorthin wird hineingezoomt)
+  var portrait = window.matchMedia('(max-aspect-ratio: 1/1)').matches;
+  var cfg = portrait
+    ? { src: 'door-m.mp4',  poster: 'door-m.webp',  w: 1080, h: 1920, mat: [.494, .75], hall: [.535, .52] }
+    : { src: 'door-pc.mp4', poster: 'door-pc.webp', w: 1920, h: 1080, mat: [.502, .806], hall: [.513, .53] };
+  p.src = cfg.poster; v.src = cfg.src;
+
+  // Bildpunkt -> Bildschirmpunkt (object-fit: cover, mittig)
+  function at(pt) {
+    var W = innerWidth, H = innerHeight, s = Math.max(W / cfg.w, H / cfg.h);
+    return [W / 2 + (pt[0] - .5) * cfg.w * s, H / 2 + (pt[1] - .5) * cfg.h * s];
+  }
+  function place() {
+    var m = at(cfg.mat);
+    btn.style.left = m[0] + 'px';
+    btn.style.top = Math.min(m[1], innerHeight - 60) + 'px';
+  }
+  place(); addEventListener('resize', place);
+
+  var done = false;
+  function finish() {
+    if (done) return; done = true;
+    door.classList.add('out');
+    setTimeout(function () { door.remove(); document.body.style.overflow = ''; }, 950);
+    document.getElementById('site').focus();
+  }
+
+  function zoomIn() {
+    var h = at(cfg.hall);
+    stage.style.transformOrigin = h[0] + 'px ' + h[1] + 'px';
+    // Türöffnung wandert dabei in die Bildschirmmitte
+    var dx = innerWidth / 2 - h[0], dy = innerHeight / 2 - h[1];
+    var a = stage.animate([{ transform: 'translate(0,0) scale(1.06)' }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(7)' }],
+      { duration: 1500, easing: 'cubic-bezier(.55,0,.85,.35)', fill: 'forwards' });
+    setTimeout(finish, 900);
+    a.onfinish = finish;
+  }
+
+  function go() {
+    if (door.classList.contains('playing')) return;
+    door.classList.add('playing');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { finish(); return; }
+    var h = at(cfg.hall);
+    stage.style.transformOrigin = h[0] + 'px ' + h[1] + 'px';
+    // während die Türe aufgeht: ganz leicht näher
+    stage.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.06)' }],
+      { duration: 2600, easing: 'ease-in-out', fill: 'forwards' });
+    v.addEventListener('playing', function () { p.style.opacity = 0; }, { once: true });
+    var pr = v.play();
+    var started = false;
+    v.addEventListener('timeupdate', function t() {
+      if (!started && v.currentTime > 2.45) { started = true; v.removeEventListener('timeupdate', t); zoomIn(); }
+    });
+    v.addEventListener('ended', function () { if (!started) { started = true; zoomIn(); } });
+    if (pr && pr.catch) pr.catch(function () { started = true; zoomIn(); });
+  }
+
+  btn.addEventListener('click', go);
+  skip.addEventListener('click', finish);
+  addEventListener('keydown', function (e) { if (e.key === 'Escape') finish(); });
+})();
+</script>
+</body>
+</html>
