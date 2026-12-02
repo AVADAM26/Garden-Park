@@ -484,9 +484,10 @@ h2.strong { font-weight: 500; }
   .section-dark .m-toggle { color: #fff; border-color: var(--green-brand); }
   .m-collapsible:not(.open):not(.gallery):not(.offers-grid) { display: none; }
   /* Angebote zu: das erste Angebot angeschnitten als Vorgeschmack, unten weich ausgeblendet, Tippen öffnet */
-  .offers-grid.m-collapsible:not(.open) { max-height: 460px; overflow: hidden; cursor: pointer;
+  /* Flex statt Grid: Safari quetscht sonst die Grid-Zeilen auf 460px zusammen */
+  .offers-grid.m-collapsible:not(.open) { display: flex; flex-direction: column; max-height: 460px; overflow: hidden; cursor: pointer;
     -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent); }
-  .offers-grid.m-collapsible:not(.open) > * { pointer-events: none; }
+  .offers-grid.m-collapsible:not(.open) > * { pointer-events: none; flex-shrink: 0; }
   /* Galerie zu: nur das Haus bei Nacht */
   .gallery.m-collapsible:not(.open) { grid-template-areas: "night night"; grid-auto-rows: 220px; }
   .gallery.m-collapsible:not(.open) img:not(.g-night) { display: none; }
