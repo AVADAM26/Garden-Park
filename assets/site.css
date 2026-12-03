@@ -708,3 +708,9 @@ body.fin-on::before { background: linear-gradient(var(--bg-alt) 0, transparent 1
 
 /* Foto stärker zeigen (Wunsch Sarah und Daniel): scharf, weniger abgedunkelt, Schrift hält sich mit leichtem Schatten */
 .finale, .finale a, .site-footer, .site-footer a, .site-footer h2, .site-footer h3, .site-footer p { text-shadow: 0 1px 2px rgba(0,0,0,.75), 0 0 12px rgba(0,0,0,.45); }
+
+/* 4 Sterne Guest House als achter Fakt (3.12.), bewusst ohne Gold */
+.facts-list { grid-template-columns: repeat(8, 1fr); }
+.facts-list .fact-stars strong { letter-spacing: .12em; }
+@media (max-width: 1020px) { .facts-list { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 760px) { .facts-list { grid-template-columns: repeat(2, 1fr); } .facts-list li:last-child { grid-column: auto; } }
