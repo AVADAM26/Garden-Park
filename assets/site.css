@@ -728,3 +728,18 @@ body.fin-on::before { background: linear-gradient(var(--bg-alt) 0, transparent 1
   #offers .m-toggle::after { content: ""; width: 9px; height: 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-3px); transition: transform .25s; }
   #offers .m-toggle[aria-expanded="true"]::after { transform: rotate(-135deg) translate(-2px, -2px); }
 }
+
+/* Computer: fliegende Kopie des grossen Logos (Skript), über der Leiste */
+.logo-fly { display: none; position: fixed; top: 0; left: 0; margin: 0; z-index: 70; transform-origin: 0 0; pointer-events: none; will-change: transform, opacity; }
+@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  .site-header .brand { transition: none; }
+}
+
+/* Handy: Sprachwahl als eigener Knopf in der Leiste */
+.header-actions .nav-lang { margin: 0; align-self: center; }
+.header-actions .nav-lang summary { padding: 7px 10px; background: rgba(20, 22, 24, calc(.45 * (1 - var(--hb, 1)))); border-color: rgba(255,255,255,.28); }
+.header-actions .lang-menu { position: absolute; right: 0; top: calc(100% + 10px); margin: 0; min-width: 210px; white-space: nowrap; box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+.header-actions .lang-menu a { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; color: var(--bar-text); text-decoration: none; font-size: .95rem; }
+.header-actions .lang-menu a:hover { background: rgba(255,255,255,.07); }
+.header-actions .lang-menu a[aria-current] { color: var(--green-brand); font-weight: 600; }
+@media (max-width: 760px) { .header-actions { gap: 8px; } }

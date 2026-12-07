@@ -359,3 +359,60 @@ document.querySelectorAll('.m-toggle').forEach(function (btn) {
   var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { document.body.classList.add('fin-on'); io.disconnect(); } }, { rootMargin: '1200px 0px' });
   io.observe(c);
 })();
+
+// Computer: das grosse Logo im Foto fliegt beim Scrollen in die Leiste oben links (7.12., Idee Daniel).
+// Eine fixe Kopie wird nur mit transform/opacity bewegt (kein Springen, kaum Rechenarbeit).
+// Fertig, sobald unter der Leiste nur noch „Bed & Breakfast …“ zu sehen ist; dann steht das kleine Logo in der Leiste.
+(function () {
+  var hero = document.querySelector('.logo-hero'), brand = document.querySelector('.site-header .brand'),
+      small = brand && brand.querySelector('.logo-small'), sub = document.querySelector('.hero-sub'),
+      header = document.querySelector('.site-header');
+  if (!hero || !small || !sub || !header) return;
+  var desk = window.matchMedia('(min-width: 761px)'), calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var fly = hero.cloneNode(false); fly.className = 'logo-gold logo-hero logo-fly'; fly.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(fly);
+  var g = null, busy = false;
+  function reset() { fly.style.display = 'none'; hero.style.opacity = ''; brand.style.opacity = ''; }
+  function measure() {
+    var r = hero.getBoundingClientRect(), sr = sub.getBoundingClientRect(), y = window.scrollY;
+    g = { x0: r.left, y0: r.top + y, w0: r.width, end: Math.max(60, sr.top + y - header.offsetHeight - 6) };
+    fly.style.width = r.width + 'px';
+  }
+  function frame() {
+    busy = false;
+    if (!desk.matches || calm.matches) { reset(); return; }
+    if (!g) measure();
+    var y = window.scrollY, p = Math.min(1, Math.max(0, y / g.end));
+    if (p <= 0) { reset(); brand.style.opacity = '0'; return; }
+    if (p >= 1) { fly.style.display = 'none'; hero.style.opacity = '0'; brand.style.opacity = '1'; return; }
+    // Bogen: zuerst nach links, dann hinauf in die Leiste, so fliegt es nicht quer über das Menü
+    var s = small.getBoundingClientRect(), ex = 1 - Math.pow(1 - p, 3), ey = p * p, es = p * (2 - p);
+    var ny = g.y0 - y, tx = g.x0 + ex * (s.left - g.x0), ty = ny + ey * (s.top - ny), sc = 1 + es * (s.width / g.w0 - 1);
+    hero.style.opacity = '0';
+    fly.style.display = 'block';
+    fly.style.transform = 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px) scale(' + sc.toFixed(4) + ')';
+    var f = p < .75 ? 0 : (p - .75) / .25;                                 // am Ende überblenden ins kleine Logo
+    fly.style.opacity = (1 - f).toFixed(3); brand.style.opacity = f.toFixed(3);
+  }
+  function req() { if (!busy) { busy = true; requestAnimationFrame(frame); } }
+  window.addEventListener('scroll', req, { passive: true });
+  window.addEventListener('resize', function () { g = null; reset(); req(); });
+  window.addEventListener('load', function () { g = null; req(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { g = null; req(); });
+  req();
+})();
+
+// Handy: Sprachwahl als eigener Knopf oben in der Leiste neben Hell/Dunkel (7.12.)
+(function () {
+  var lang = document.querySelector('.nav-lang'), nav = document.getElementById('main-nav'),
+      actions = document.querySelector('.header-actions'), theme = document.querySelector('.theme-toggle');
+  if (!lang || !nav || !actions || !theme) return;
+  var mob = window.matchMedia('(max-width: 760px)');
+  function place() {
+    if (mob.matches) { if (lang.parentNode !== actions) actions.insertBefore(lang, theme); }
+    else if (lang.parentNode !== nav) nav.appendChild(lang);
+    lang.open = false;
+  }
+  place();
+  if (mob.addEventListener) mob.addEventListener('change', place); else mob.addListener(place);
+})();
