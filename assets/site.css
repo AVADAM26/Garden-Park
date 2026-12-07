@@ -714,3 +714,17 @@ body.fin-on::before { background: linear-gradient(var(--bg-alt) 0, transparent 1
 .facts-list .fact-stars strong { letter-spacing: .12em; }
 @media (max-width: 1020px) { .facts-list { grid-template-columns: repeat(4, 1fr); } }
 @media (max-width: 760px) { .facts-list { grid-template-columns: repeat(2, 1fr); } .facts-list li:last-child { grid-column: auto; } }
+
+/* Angebote auch am Computer kompakt (7.12.): grosses Angebot ganz, darunter das Saisonbild angeschnitten und weich ausgeblendet, dann der Knopf.
+   Zugeklappt als Flex-Spalte (Safari quetscht sonst die Grid-Zeilen), Höhe --offers-peek setzt das Skript. */
+@media (min-width: 761px) {
+  .offers-grid.m-collapsible:not(.open) { display: flex; flex-direction: column; gap: 24px; max-height: var(--offers-peek, 980px); overflow: hidden;
+    -webkit-mask-image: linear-gradient(#000 calc(100% - 230px), transparent); mask-image: linear-gradient(#000 calc(100% - 230px), transparent); }
+  .offers-grid.m-collapsible:not(.open) > * { flex-shrink: 0; }
+  .offers-grid.m-collapsible:not(.open) .offer-photo { cursor: pointer; }
+  #offers .m-toggle { display: flex; align-items: center; justify-content: center; gap: 10px; width: auto; margin: 26px auto 0; padding: 13px 28px 11px;
+    border-radius: 999px; border: 2px solid var(--green-brand); background: transparent; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+  #offers .m-toggle:hover { background: rgba(176, 203, 31, .12); }
+  #offers .m-toggle::after { content: ""; width: 9px; height: 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-3px); transition: transform .25s; }
+  #offers .m-toggle[aria-expanded="true"]::after { transform: rotate(-135deg) translate(-2px, -2px); }
+}

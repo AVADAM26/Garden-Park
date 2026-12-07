@@ -172,7 +172,15 @@ document.querySelectorAll('.m-toggle').forEach(function (btn) {
     if (!open) { var sec = btn.closest('section'); if (sec && sec.getBoundingClientRect().top < 0) sec.scrollIntoView({ block: 'start' }); }
   });
   // Angebote: der angeschnittene Vorgeschmack öffnet beim Antippen
-  if (box.classList.contains('offers-grid')) box.addEventListener('click', function () { if (!box.classList.contains('open')) btn.click(); });
+  if (box.classList.contains('offers-grid')) {
+    box.addEventListener('click', function (e) { if (!box.classList.contains('open') && !e.target.closest('a')) btn.click(); });
+    // Computer: zugeklappt bis unter das grosse Angebot plus ein Stück vom Saisonbild
+    var peek = function () {
+      var f = box.querySelector('.offer-feature');
+      if (f) box.style.setProperty('--offers-peek', (f.offsetHeight + 24 + 260) + 'px');
+    };
+    peek(); window.addEventListener('resize', peek); window.addEventListener('load', peek);
+  }
 });
 
 // Sprachwahl: schliessen bei Klick daneben oder Escape
