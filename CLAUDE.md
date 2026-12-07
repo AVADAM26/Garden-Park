@@ -6,7 +6,7 @@ Diese Datei lesen, bevor am Projekt gearbeitet wird.
 
 Neubau der Webseite www.garden-park.co.uk des Garden Park Guest House in Grantown-on-Spey (Cairngorms National Park), geführt von Sarah und Daniel Muccio. Projekt von November 2026 bis Februar 2027, live zum Saisonstart 2027. Umsetzung: Daniel Muccio für AVADAM, Adi (Adrian von Arb) hilft vor allem bei den Fotos. Änderungen nur in Absprache mit Daniel.
 
-Status: **Entwurf.** Für Suchmaschinen gesperrt (`robots.txt` und `noindex`). Erst beim echten Start entfernen.
+Status: **Live seit 7.12.2026** auf www.garden-park.co.uk (Live-Paket, siehe unten). Der Entwurf auf GitHub Pages bleibt für Suchmaschinen gesperrt.
 
 ## Grundlagen (auf Daniels Laptop, E:\Claude\Projekte\Garden Park Guest House Web Page 2027)
 
@@ -56,6 +56,14 @@ Messen von Anfang an: Google Analytics, Cookie-Banner (Termageddon, Consent Mode
 ## Live (seit 7.12.2026)
 
 Server bei twofentons (20i StackCP, Control Panel unter hosting.dwoodley.co.uk, Zugang hat Daniel). Hochladen nur das Live-Paket aus `python3 tools/make-live.py` (nimmt die Google-Sperre heraus, baut robots.txt und Sitemap, fügt Cookie-Banner Usercentrics/Termageddon und Google Analytics G-SYRPMSJ6TX ein; der Entwurf auf GitHub bleibt gesperrt und ohne Tracking). Auf dem Server nie löschen: `privacy-policy/`, `cookie-policy/` (Termageddon) und die alten Ordner `css`, `js`, `fonts`, `img`, die diese beiden Seiten brauchen, sowie die `.htaccess` (Umleitung auf www). Sicherung der alten Seite vom 7.12. auf E:.
+
+## Offen nach dem Start (7.12.)
+
+- Cookie-Banner (Usercentrics) kleiner und ruhiger machen, wenn irgendwie möglich (Daniel findet ihn zu mächtig).
+- `/privacy-policy/` und `/cookie-policy/` zeigen im Tab noch das alte G-Icon (weiss-grün) und das alte Design.
+- Frühstückskarte „Breakfast & More“ (Artefakt https://claude.ai/artifact/3c7BXexTg5K8ojSZEzHTQK, schon mit noindex) als versteckte Seite auf den Server: eigene Adresse, nirgends verlinkt, nicht in der Sitemap, nur über QR-Code erreichbar.
+- Mails von relax@garden-park.co.uk nach dem Umzug prüfen (senden und empfangen).
+- Google Search Console und Bing Webmaster Tools: Sitemap einreichen. UTM-Links und QR-Codes prüfen.
 
 ## Beim Start (live) nicht vergessen
 
