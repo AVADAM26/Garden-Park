@@ -58,6 +58,7 @@ for dp, _, files in os.walk(OUT):
             open(p, 'w', encoding='utf-8').write(s2)
             n += 1
 
+shutil.copy2(os.path.join(ROOT, 'tools', 'llms.txt'), os.path.join(OUT, 'llms.txt'))  # Kurzfassung für KI-Suchen
 open(os.path.join(OUT, 'robots.txt'), 'w').write('User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % SITE)
 today = datetime.date.today().isoformat()
 urls = [SITE + '/' + l for l in LANGS] + [SITE + '/grantown-map/', SITE + '/privacy-policy/', SITE + '/cookie-policy/']
