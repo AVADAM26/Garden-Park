@@ -9,7 +9,6 @@
  "Rooms": "Zimmer",
  "Breakfast": "Frühstück",
  "Explore": "Entdecken",
- "Reviews": "Bewertungen",
  "Your hosts": "Gastgeber",
  "Contact": "Kontakt",
  "Switch between light and dark mode": "Zwischen hellem und dunklem Modus wechseln",
@@ -315,5 +314,6 @@
  "4 stars": "4 Sterne",
  "Privacy Settings": "Datenschutz-Einstellungen",
  "Packages": "Angebote",
- "More packages &amp; news": "Mehr Angebote &amp; News"
+ "More packages &amp; news": "Mehr Angebote &amp; News",
+ "Reviews &amp; FAQ": "Bewertungen &amp; FAQ"
 }

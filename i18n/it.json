@@ -9,7 +9,6 @@
  "Rooms": "Camere",
  "Breakfast": "Colazione",
  "Explore": "Scoprire",
- "Reviews": "Recensioni",
  "Your hosts": "Chi siamo",
  "Contact": "Contatti",
  "Switch between light and dark mode": "Passa dalla modalità chiara a quella scura",
@@ -315,5 +314,6 @@
  "4 stars": "4 stelle",
  "Privacy Settings": "Impostazioni privacy",
  "Packages": "Offerte",
- "More packages &amp; news": "Altre offerte &amp; novità"
+ "More packages &amp; news": "Altre offerte &amp; novità",
+ "Reviews &amp; FAQ": "Recensioni e FAQ"
 }

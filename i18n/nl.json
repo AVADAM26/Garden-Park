@@ -9,7 +9,6 @@
  "Rooms": "Kamers",
  "Breakfast": "Ontbijt",
  "Explore": "Ontdekken",
- "Reviews": "Reviews",
  "Your hosts": "Wie zijn wij",
  "Contact": "Contact",
  "Switch between light and dark mode": "Wisselen tussen lichte en donkere modus",
@@ -315,5 +314,6 @@
  "4 stars": "4 sterren",
  "Privacy Settings": "Privacy-instellingen",
  "Packages": "Arrangementen",
- "More packages &amp; news": "Meer arrangementen &amp; nieuws"
+ "More packages &amp; news": "Meer arrangementen &amp; nieuws",
+ "Reviews &amp; FAQ": "Reviews &amp; FAQ"
 }
