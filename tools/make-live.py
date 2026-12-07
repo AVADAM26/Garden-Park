@@ -43,6 +43,8 @@ for dp, _, files in os.walk(OUT):
         p = os.path.join(dp, f)
         s = open(p, encoding='utf-8').read()
         s2 = re.sub(r'\s*<meta name="robots" content="noindex[^"]*">', '', s)
+        # gelbes Band „Draft 2027“ nur im Entwurf
+        s2 = re.sub(r'<div class="draft-note"[^>]*>.*?</div>\s*', '', s2)
         # Vorschaubild für Facebook/WhatsApp braucht die volle Adresse
         rel = os.path.relpath(dp, OUT).replace(os.sep, '/')
         prefix = '' if rel == '.' else rel + '/'

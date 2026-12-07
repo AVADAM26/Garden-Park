@@ -30,7 +30,9 @@
 <link rel="preload" href="../img/hero-hosts-1600.webp" as="image" imagesrcset="../img/hero-hosts-800.webp 800w, ../img/hero-hosts-1600.webp 1600w, ../img/hero-hosts-2200.webp 2200w" imagesizes="100vw">
 <link rel="stylesheet" href="../assets/site.css?v=73">
 <script>
-  try { var t = localStorage.getItem('gp-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  // Standard hell (Wunsch Daniel 7.12.), nur eine eigene Wahl über den Knopf wird gespeichert
+  (function () { var t = null; try { t = localStorage.getItem('gp-theme'); } catch (e) {}
+  document.documentElement.dataset.theme = t || 'light'; })();
 </script>
 <script type="application/ld+json">
 {
@@ -173,6 +175,7 @@
       <a href="#about"><span class="nl-d">Über uns</span><span class="nl-m" translate="no">Garden Park</span></a>
       <a href="#rooms">Zimmer</a>
       <a href="#breakfast">Frühstück</a>
+      <a href="#offers">Angebote</a>
       <a href="#explore">Entdecken</a>
       <a href="#hosts"><span class="nl-d">Gastgeber</span><span class="nl-m" translate="no">Sarah &amp; Daniel</span></a>
       <a href="#reviews">Bewertungen</a>
