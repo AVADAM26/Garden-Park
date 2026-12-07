@@ -50,6 +50,10 @@ Sprachen: Englisch (`index.html`) ist die Quelle. Im Menü zeigt die Sprachwahl 
 
 Messen von Anfang an: Google Analytics, Cookie-Banner (Termageddon, Consent Mode v2), Trichter Webseite → Karte → Buchung.
 
+## Live (seit 7.12.2026)
+
+Server bei twofentons (20i StackCP, Control Panel unter hosting.dwoodley.co.uk, Zugang hat Daniel). Hochladen nur das Live-Paket aus `python3 tools/make-live.py` (nimmt die Google-Sperre heraus, baut robots.txt und Sitemap, fügt Cookie-Banner Usercentrics/Termageddon und Google Analytics G-SYRPMSJ6TX ein; der Entwurf auf GitHub bleibt gesperrt und ohne Tracking). Auf dem Server nie löschen: `privacy-policy/`, `cookie-policy/` (Termageddon) und die alten Ordner `css`, `js`, `fonts`, `img`, die diese beiden Seiten brauchen, sowie die `.htaccess` (Umleitung auf www). Sicherung der alten Seite vom 7.12. auf E:.
+
 ## Beim Start (live) nicht vergessen
 
 - Google Search Console und Google Analytics (mit Consent Mode) erst einbauen, wenn die Seite live ist. Dann Sperre (`noindex`, `robots.txt`) entfernen und Sitemap einreichen.

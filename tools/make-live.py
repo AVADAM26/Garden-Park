@@ -14,6 +14,18 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(os.path.dirname(ROOT), 'garden-park-live')
 KEEP = ['index.html', 'favicon.ico', 'assets', 'img', 'de', 'de-ch', 'it', 'nl', 'fr', 'grantown-map']
 LANGS = ['', 'de/', 'de-ch/', 'it/', 'nl/', 'fr/']
+# Cookie-Banner (Usercentrics/Termageddon) und Google Analytics wie auf der alten Seite.
+# Nur im Live-Paket, damit Testbesuche auf dem Entwurf nicht mitgezählt werden.
+TRACKING = '''<!-- Usercentrics CMP (Consent Mode) - must load before Google tag -->
+<link rel="preconnect" href="https://privacy-proxy.usercentrics.eu">
+<link rel="preload" href="https://privacy-proxy.usercentrics.eu/latest/uc-block.bundle.js" as="script">
+<script type="application/javascript" src="https://privacy-proxy.usercentrics.eu/latest/uc-block.bundle.js"></script>
+<script id="usercentrics-cmp" src="https://app.usercentrics.eu/browser-ui/latest/loader.js" data-settings-id="GwVDhIbOF6zxi-" async></script>
+<script>uc.setCustomTranslations('https://termageddon.ams3.cdn.digitaloceanspaces.com/translations/');</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SYRPMSJ6TX"></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-SYRPMSJ6TX');</script>
+'''
 
 if os.path.exists(OUT):
     shutil.rmtree(OUT)
@@ -38,13 +50,15 @@ for dp, _, files in os.walk(OUT):
                     lambda m: m.group(1) + SITE + '/' + m.group(2), s2)
         if '<meta property="og:url"' not in s2 and '<meta property="og:type"' in s2:
             s2 = s2.replace('<meta property="og:type"', '<meta property="og:url" content="%s/%s">\n<meta property="og:type"' % (SITE, prefix), 1)
+        if 'G-SYRPMSJ6TX' not in s2:
+            s2 = s2.replace('</head>', TRACKING + '</head>', 1)
         if s2 != s:
             open(p, 'w', encoding='utf-8').write(s2)
             n += 1
 
 open(os.path.join(OUT, 'robots.txt'), 'w').write('User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % SITE)
 today = datetime.date.today().isoformat()
-urls = [SITE + '/' + l for l in LANGS] + [SITE + '/grantown-map/']
+urls = [SITE + '/' + l for l in LANGS] + [SITE + '/grantown-map/', SITE + '/privacy-policy/', SITE + '/cookie-policy/']
 sm = ['<?xml version="1.0" encoding="UTF-8"?>',
       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 for u in urls:
