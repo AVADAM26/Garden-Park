@@ -61,7 +61,7 @@ Server bei twofentons (20i StackCP, Control Panel unter hosting.dwoodley.co.uk, 
 
 - Cookie-Banner (Usercentrics) kleiner und ruhiger machen, wenn irgendwie möglich (Daniel findet ihn zu mächtig).
 - `/privacy-policy/` und `/cookie-policy/` zeigen im Tab noch das alte G-Icon (weiss-grün) und das alte Design.
-- Frühstückskarte „Breakfast & More“ (Artefakt https://claude.ai/artifact/3c7BXexTg5K8ojSZEzHTQK, schon mit noindex) als versteckte Seite auf den Server: eigene Adresse, nirgends verlinkt, nicht in der Sitemap, nur über QR-Code erreichbar.
+- Frühstückskarte „Breakfast & More“ (Artefakt https://claude.ai/artifact/3c7BXexTg5K8ojSZEzHTQK, schon mit noindex) als versteckte Seite auf den Server: eigene Adresse, nirgends verlinkt, nicht in der Sitemap, nur über QR-Code erreichbar. Quelle auch auf E:\Claude\Projekte\Frühstück Garden Park. Wartet (10.12.): Sarah und Daniel klären noch, was von den Pots auf die Karte kommt (z. B. Zutaten), Daniel liefert schönere Fotos der Pots. QR-Codes gibt es noch keine, sie werden gemacht, wenn die Seite live ist (Vorschlag Adresse /breakfast-menu/).
 - Mails von relax@garden-park.co.uk nach dem Umzug prüfen (senden und empfangen).
 - Google Search Console und Bing Webmaster Tools: Sitemap einreichen. UTM-Links und QR-Codes prüfen.
 
