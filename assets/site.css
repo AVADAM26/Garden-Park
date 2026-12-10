@@ -743,3 +743,8 @@ body.fin-on::before { background: linear-gradient(var(--bg-alt) 0, transparent 1
 .header-actions .lang-menu a:hover { background: rgba(255,255,255,.07); }
 .header-actions .lang-menu a[aria-current] { color: var(--green-brand); font-weight: 600; }
 @media (max-width: 760px) { .header-actions { gap: 8px; } }
+
+/* FAQ-Antworten mit mehreren Absätzen und Liste (10.12.) */
+.faq-a p + p, .faq-a ul + p { margin-top: .8em; }
+.faq-a ul { margin: .6em 0 .2em; padding-left: 1.25em; }
+.faq-a li + li { margin-top: .35em; }
