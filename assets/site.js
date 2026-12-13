@@ -34,7 +34,7 @@
   var toTop = document.querySelector('.to-top');
   var mobileBook = document.querySelector('.mobile-book');
   var facts = document.querySelector('.facts');
-  var roomsMore = document.getElementById('rooms-more'), bookBox = document.getElementById('book');
+  var roomsMore = document.getElementById('rooms-more'), bookBox = document.getElementById('book'), giftBox = document.getElementById('gift-vouchers');
   var heroLogo = document.querySelector('.logo-hero');
   var ticking = false;
   function onScroll() {
@@ -52,7 +52,7 @@
     if (mobileBook) {
       var vh = window.innerHeight, own = false;
       // eigene Buchungsknöpfe auf dem Bildschirm: offene Zimmerdetails, Kasten „Direkt buchen“
-      [roomsMore && roomsMore.classList.contains('open') ? roomsMore : null, bookBox].forEach(function (el) {
+      [roomsMore && roomsMore.classList.contains('open') ? roomsMore : null, bookBox, giftBox].forEach(function (el) {
         if (el) { var r = el.getBoundingClientRect(); if (r.top < vh - 60 && r.bottom > 70) own = true; }
       });
       mobileBook.classList.toggle('show', !own && (facts ? facts.getBoundingClientRect().bottom < 70 : y > 500));
