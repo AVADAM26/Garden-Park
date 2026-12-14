@@ -28,7 +28,7 @@
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/raleway-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../img/hero-hosts-1600.webp" as="image" imagesrcset="../img/hero-hosts-800.webp 800w, ../img/hero-hosts-1600.webp 1600w, ../img/hero-hosts-2200.webp 2200w" imagesizes="100vw">
-<link rel="stylesheet" href="../assets/site.css?v=78">
+<link rel="stylesheet" href="../assets/site.css?v=79">
 <script>
   // Standard hell (Wunsch Daniel 7.12.), nur eine eigene Wahl über den Knopf wird gespeichert
   (function () { var t = null; try { t = localStorage.getItem('gp-theme'); } catch (e) {}
@@ -397,6 +397,8 @@
         </div>
       </article>
 
+      <p class="gift-hint">Kennen Sie jemanden, der auch gerne einmal im Garden Park übernachten würde? Wir haben genau das Richtige: <a href="#gift-vouchers">hier geht es zu unseren Gutscheinen</a>.</p>
+
       </div>
       <p class="rooms-toggle-wrap"><button class="btn btn-outline rooms-toggle" type="button" aria-expanded="false" aria-controls="rooms-more" data-label-open="Mehr zu den Zimmern" data-label-close="Weniger zu den Zimmern">Mehr zu den Zimmern</button></p>
 
@@ -499,6 +501,33 @@
         </article>
       </div>
       <button class="m-toggle" type="button" aria-expanded="false" aria-controls="m-offers" data-label-open="Mehr Angebote &amp; News" data-label-close="Weniger anzeigen">Mehr Angebote &amp; News</button>
+    </div>
+  </section>
+
+  <!-- GUTSCHEINE (seit 14.12.2026, Stripe-Zahlungslinks; Weihnachtsaktion bis 31.12.2026, blendet sich danach selbst aus) -->
+  <section class="section" id="gift-vouchers" aria-labelledby="gift-title">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="eyebrow">Gutscheine</p>
+        <h2 id="gift-title">Schenken Sie einen Aufenthalt im Garden Park</h2>
+        <p>Suchen Sie ein Geschenk für jemanden, der Schottland liebt? Wählen Sie einen Gutschein, bezahlen Sie online, und wir senden ihn Ihnen als PDF zum Ausdrucken per E-Mail. Auf Wunsch schicken wir ihn auch per Post.</p>
+        <p class="gift-offer" data-until="2027-01-01">Weihnachtsaktion: Wer zwischen dem 14. und 31. Dezember 2026 Gutscheine kauft, bekommt von uns etwas dazu. Ab £100 ist Ihr Gutschein 3 % mehr wert, ab £200 sogar 7 %.</p>
+      </div>
+      <div class="voucher-grid">
+        <article class="voucher-card">
+          <img src="../img/voucher-75.webp" alt="Garden-Park-Gutschein über 75 Pfund, der River Spey mit der alten Brücke als Aquarell" width="1020" height="660" loading="lazy">
+          <a class="btn btn-primary btn-sm" href="https://buy.stripe.com/dRm4gz0wt9JTbGX0j1d7q00" target="_blank" rel="noopener">Gutschein £75 kaufen</a>
+        </article>
+        <article class="voucher-card">
+          <img src="../img/voucher-100.webp" alt="Garden-Park-Gutschein über 100 Pfund, das Guest House im Schnee als Aquarell" width="1020" height="660" loading="lazy">
+          <a class="btn btn-primary btn-sm" href="https://buy.stripe.com/dRmdR91Ax8FPeT9fdVd7q01" target="_blank" rel="noopener">Gutschein £100 kaufen</a>
+        </article>
+        <article class="voucher-card">
+          <img src="../img/voucher-150.webp" alt="Garden-Park-Gutschein über 150 Pfund, das Zimmer Grant als Aquarell" width="1020" height="660" loading="lazy">
+          <a class="btn btn-primary btn-sm" href="https://buy.stripe.com/14A3cv2EB6xHaCT1n5d7q02" target="_blank" rel="noopener">Gutschein £150 kaufen</a>
+        </article>
+      </div>
+      <p class="small muted center voucher-note">Gültig 24 Monate ab Kaufdatum. Zum Einlösen schreiben Sie uns einfach an <a href="mailto:relax@garden-park.co.uk" target="_blank" rel="noopener">relax@garden-park.co.uk</a> und bringen den Gutschein mit in den Garden Park.</p>
     </div>
   </section>
 
@@ -896,6 +925,6 @@
   </svg>
 </button>
 
-<script src="../assets/site.js?v=35" defer></script>
+<script src="../assets/site.js?v=36" defer></script>
 </body>
 </html>

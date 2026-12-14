@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/raleway-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../img/hero-hosts-1600.webp" as="image" imagesrcset="../img/hero-hosts-800.webp 800w, ../img/hero-hosts-1600.webp 1600w, ../img/hero-hosts-2200.webp 2200w" imagesizes="100vw">
-<link rel="stylesheet" href="../assets/site.css?v=78">
+<link rel="stylesheet" href="../assets/site.css?v=79">
 <script>
   // Standard hell (Wunsch Daniel 7.12.), nur eine eigene Wahl über den Knopf wird gespeichert
   (function () { var t = null; try { t = localStorage.getItem('gp-theme'); } catch (e) {}
@@ -396,6 +396,8 @@
         </div>
       </article>
 
+      <p class="gift-hint">Vous connaissez quelqu’un qui aimerait aussi séjourner au Garden Park ? Nous avons ce qu’il vous faut : <a href="#gift-vouchers">découvrez nos bons cadeaux</a>.</p>
+
       </div>
       <p class="rooms-toggle-wrap"><button class="btn btn-outline rooms-toggle" type="button" aria-expanded="false" aria-controls="rooms-more" data-label-open="Plus de détails sur les chambres" data-label-close="Moins de détails sur les chambres">Plus de détails sur les chambres</button></p>
 
@@ -498,6 +500,33 @@
         </article>
       </div>
       <button class="m-toggle" type="button" aria-expanded="false" aria-controls="m-offers" data-label-open="Plus d’offres &amp; d’actualités" data-label-close="Voir moins">Plus d’offres &amp; d’actualités</button>
+    </div>
+  </section>
+
+  <!-- GUTSCHEINE (seit 14.12.2026, Stripe-Zahlungslinks; Weihnachtsaktion bis 31.12.2026, blendet sich danach selbst aus) -->
+  <section class="section" id="gift-vouchers" aria-labelledby="gift-title">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="eyebrow">Bons cadeaux</p>
+        <h2 id="gift-title">Offrez un séjour au Garden Park</h2>
+        <p>Vous cherchez un cadeau pour quelqu’un qui aime l’Écosse ? Choisissez un bon, payez en ligne et nous vous l’envoyons par e-mail en PDF à imprimer chez vous. Si vous préférez, nous pouvons aussi l’envoyer par la poste.</p>
+        <p class="gift-offer" data-until="2027-01-01">Offre de Noël : pour tout achat de bons entre le 14 et le 31 décembre 2026, nous ajoutons un petit extra. Dès £100, votre bon vaut 3 % de plus, dès £200, 7 % de plus.</p>
+      </div>
+      <div class="voucher-grid">
+        <article class="voucher-card">
+          <img src="../img/voucher-75.webp" alt="Bon cadeau Garden Park de 75 livres, la rivière Spey et le vieux pont en aquarelle" width="1020" height="660" loading="lazy">
+          <a class="btn btn-primary btn-sm" href="https://buy.stripe.com/dRm4gz0wt9JTbGX0j1d7q00" target="_blank" rel="noopener">Acheter le bon de £75</a>
+        </article>
+        <article class="voucher-card">
+          <img src="../img/voucher-100.webp" alt="Bon cadeau Garden Park de 100 livres, la maison d’hôtes sous la neige en aquarelle" width="1020" height="660" loading="lazy">
+          <a class="btn btn-primary btn-sm" href="https://buy.stripe.com/dRmdR91Ax8FPeT9fdVd7q01" target="_blank" rel="noopener">Acheter le bon de £100</a>
+        </article>
+        <article class="voucher-card">
+          <img src="../img/voucher-150.webp" alt="Bon cadeau Garden Park de 150 livres, la chambre Grant en aquarelle" width="1020" height="660" loading="lazy">
+          <a class="btn btn-primary btn-sm" href="https://buy.stripe.com/14A3cv2EB6xHaCT1n5d7q02" target="_blank" rel="noopener">Acheter le bon de £150</a>
+        </article>
+      </div>
+      <p class="small muted center voucher-note">Valable 24 mois à compter de la date d’achat. Pour l’utiliser, écrivez-nous simplement à <a href="mailto:relax@garden-park.co.uk" target="_blank" rel="noopener">relax@garden-park.co.uk</a> et apportez-le avec vous au Garden Park.</p>
     </div>
   </section>
 
@@ -895,6 +924,6 @@
   </svg>
 </button>
 
-<script src="../assets/site.js?v=35" defer></script>
+<script src="../assets/site.js?v=36" defer></script>
 </body>
 </html>

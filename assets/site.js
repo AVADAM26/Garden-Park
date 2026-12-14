@@ -416,3 +416,12 @@ document.querySelectorAll('.m-toggle').forEach(function (btn) {
   place();
   if (mob.addEventListener) mob.addEventListener('change', place); else mob.addListener(place);
 })();
+
+/* Zeitlich begrenzte Hinweise (z. B. Weihnachtsaktion Gutscheine) nach Ablauf ausblenden */
+(function () {
+  var now = new Date();
+  document.querySelectorAll('[data-until]').forEach(function (el) {
+    var until = new Date(el.getAttribute('data-until') + 'T00:00:00');
+    if (!isNaN(until) && now >= until) el.hidden = true;
+  });
+})();

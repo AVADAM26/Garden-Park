@@ -758,3 +758,4 @@ body.fin-on::before { background: linear-gradient(var(--bg-alt) 0, transparent 1
 #gift-vouchers .section-head { max-width: 760px; text-align: center; }
 #gift-vouchers .section-head > p { margin-inline: auto; }
 .gift-hint { margin: 28px auto 0; max-width: 760px; text-align: center; font-size: 1.05rem; color: var(--muted); }
+.gift-offer { margin: 18px auto 0; max-width: 680px; padding: 14px 20px; border-radius: var(--radius); background: color-mix(in srgb, var(--gold-2) 16%, transparent); border: 1px solid var(--gold-2); font-weight: 500; }
