@@ -40,7 +40,11 @@ def to_eszett(s):
         if w not in ESZETT['bleibt']:
             unknown_ss.add(w)
         return w
-    return SS_WORD.sub(rep, s)
+    s = SS_WORD.sub(rep, s)
+    for a, b in ESZETT.get('nur_de', {}).items():  # Wendungen nur für DE/AT, z. B. Ferien -> Urlaub
+        if not a.startswith('_'):
+            s = s.replace(a, b)
+    return s
 
 
 ATTRS = ('alt', 'aria-label', 'title', 'data-label-open', 'data-label-close', 'data-title')

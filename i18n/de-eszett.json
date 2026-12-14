@@ -63,5 +63,9 @@
   "unvergesslicher",
   "wissen",
   "Ness"
- ]
+ ],
+ "nur_de": {
+  "_info": "Ganze Wendungen, die nur auf /de/ (Deutschland, Österreich) anders heissen als in der Schweiz",
+  "schöne Ferien": "einen schönen Urlaub"
+ }
 }
