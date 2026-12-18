@@ -15,6 +15,7 @@ OUT = os.path.join(os.path.dirname(ROOT), 'garden-park-live')
 KEEP = ['index.html', 'favicon.ico', 'assets', 'img', 'de', 'de-ch', 'it', 'nl', 'fr', 'grantown-map']
 LANGS = ['', 'de/', 'de-ch/', 'it/', 'nl/', 'fr/']
 # Cookie-Banner (Usercentrics/Termageddon) und Google Analytics wie auf der alten Seite.
+# linker: Besuch geht beim Buchen auf portal.freetobook.com weiter, ohne dass Google Ads die Herkunft verliert (18.12.2026).
 # Nur im Live-Paket, damit Testbesuche auf dem Entwurf nicht mitgezählt werden.
 TRACKING = '''<!-- Usercentrics CMP (Consent Mode) - must load before Google tag -->
 <link rel="preconnect" href="https://privacy-proxy.usercentrics.eu">
@@ -24,7 +25,7 @@ TRACKING = '''<!-- Usercentrics CMP (Consent Mode) - must load before Google tag
 <script>uc.setCustomTranslations('https://termageddon.ams3.cdn.digitaloceanspaces.com/translations/');</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SYRPMSJ6TX"></script>
-<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-SYRPMSJ6TX');</script>
+<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-SYRPMSJ6TX', {'linker': {'domains': ['garden-park.co.uk', 'portal.freetobook.com']}});</script>
 '''
 
 if os.path.exists(OUT):
