@@ -63,6 +63,8 @@ Server bei twofentons (20i StackCP, Control Panel unter hosting.dwoodley.co.uk, 
 
 ## Offen nach dem Start (7.12.)
 
+- Nächstes Hochladen nach Neujahr 2027 (Entscheid Daniel 18.12.), zusammen mit: Twixmas aus den Packages nehmen, Weihnachtsaktion der Gutscheine samt i18n entfernen. Schon bereit seit 18.12.: „Victorian villa“ in allen Sprachen und Google-Tag mit `linker` zu portal.freetobook.com (make-live.py). Danach neues Live-Paket bauen, nicht das Teil-Zip vom 18.12. allein hochladen.
+- Google Ads (Smart-Kampagne) ist seit 18.12. mit Analytics verknüpft, Conversion = booking_complete (Einkaufswagen, Kasse, karte_besucht nicht als Conversion).
 - Cookie-Banner (Usercentrics) kleiner und ruhiger machen, wenn irgendwie möglich (Daniel findet ihn zu mächtig).
 - `/privacy-policy/` und `/cookie-policy/` zeigen im Tab noch das alte G-Icon (weiss-grün) und das alte Design.
 - Frühstückskarte „Breakfast & More“ (Artefakt https://claude.ai/artifact/3c7BXexTg5K8ojSZEzHTQK, schon mit noindex) als versteckte Seite auf den Server: eigene Adresse, nirgends verlinkt, nicht in der Sitemap, nur über QR-Code erreichbar. Quelle auch auf E:\Claude\Projekte\Frühstück Garden Park. Wartet (10.12.): Sarah und Daniel klären noch, was von den Pots auf die Karte kommt (z. B. Zutaten), Daniel liefert schönere Fotos der Pots. QR-Codes gibt es noch keine, sie werden gemacht, wenn die Seite live ist (Vorschlag Adresse /breakfast-menu/).
