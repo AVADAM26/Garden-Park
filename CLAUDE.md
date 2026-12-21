@@ -69,7 +69,8 @@ Server bei twofentons (20i StackCP, Control Panel unter hosting.dwoodley.co.uk, 
 - `/privacy-policy/` und `/cookie-policy/` zeigen im Tab noch das alte G-Icon (weiss-grün) und das alte Design.
 - Frühstückskarte „Breakfast & More“ (Artefakt https://claude.ai/artifact/3c7BXexTg5K8ojSZEzHTQK, schon mit noindex) als versteckte Seite auf den Server: eigene Adresse, nirgends verlinkt, nicht in der Sitemap, nur über QR-Code erreichbar. Quelle auch auf E:\Claude\Projekte\Frühstück Garden Park. Wartet (10.12.): Sarah und Daniel klären noch, was von den Pots auf die Karte kommt (z. B. Zutaten), Daniel liefert schönere Fotos der Pots. QR-Codes gibt es noch keine, sie werden gemacht, wenn die Seite live ist (Vorschlag Adresse /breakfast-menu/).
 - Mails von relax@garden-park.co.uk nach dem Umzug prüfen (senden und empfangen).
-- Google Search Console und Bing Webmaster Tools: Sitemap einreichen. UTM-Links und QR-Codes prüfen.
+- Google Search Console: Sitemap eingereicht (seit 9.10., zuletzt gelesen 17.12., erfolgreich, 9 Seiten). Bing Webmaster Tools: Sitemap noch einreichen. UTM-Links und QR-Codes prüfen.
+- Karte: Google wählt seit 12.12. die Butterfly-Karte als Original (beide Karten gleich), die Garden-Park-Karte erscheint darum nicht in der Suche. Entscheid Daniel 21.12.: so lassen. Unterschiede der beiden Karten nur gewollte (canonical, og-Bilder, Blog-Links absolut, Datenschutz-Link, Cookie-Banner).
 
 ## Beim Start (live) nicht vergessen
 
