@@ -46,6 +46,12 @@ for dp, _, files in os.walk(OUT):
         s2 = re.sub(r'\s*<meta name="robots" content="noindex[^"]*">', '', s)
         # gelbes Band „Draft 2027“ nur im Entwurf
         s2 = re.sub(r'<div class="draft-note"[^>]*>.*?</div>\s*', '', s2)
+        # Altes Foto (Geschichte) noch nicht freigegeben: Platzhalter und Hinweis im Text weglassen, solange er im Entwurf steht
+        if 'photo-missing' in s2:
+            s2 = re.sub(r'\s*<figure class="old-photo"><div class="photo-missing">.*?</figure>', '', s2, flags=re.S)
+            for a in (', just as it does in the old photograph', ' genau so da wie auf dem alten Foto', ', proprio come nella vecchia fotografia',
+                      ', precies zoals op de oude foto', ', exactement comme sur l’ancienne photo'):
+                s2 = s2.replace(a, '')
         # Vorschaubild für Facebook/WhatsApp braucht die volle Adresse
         rel = os.path.relpath(dp, OUT).replace(os.sep, '/')
         prefix = '' if rel == '.' else rel + '/'
