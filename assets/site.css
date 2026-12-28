@@ -465,7 +465,7 @@ h2.strong { font-weight: 500; }
   .gallery { grid-auto-rows: 160px; grid-template-areas: "lounge room" "scot birch" "scot birch" "mackay veg" "pros veg" "night night" "aurora aurora"; }
   .gallery img.plate { padding: 0; }
 }
-@media (min-width: 1661px) and (max-width: 1600px) {
+@media (min-width: 1661px) and (max-width: 1760px) {
   .main-nav { gap: 14px; }
   .logo-small.logo-name { width: 150px; }
   .header-inner { gap: 14px; }
