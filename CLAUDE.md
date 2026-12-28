@@ -53,9 +53,9 @@ Sprachen: Englisch (`index.html`) ist die Quelle. Im Menü zeigt die Sprachwahl 
 
 Messen von Anfang an: Google Analytics, Cookie-Banner (Termageddon, Consent Mode v2), Trichter Webseite → Karte → Buchung.
 
-## Unterseiten (Kopie vom 28.12.2026, noch nicht freigegeben)
+## Unterseiten (seit 28.12.2026 in `main`, noch nicht live)
 
-Zweig `kopie-unterseiten-2026-12-28`, Wunsch Daniel: nichts überschreiben, wenig ändern. **Erst nach seinem Ja in `main` übernehmen.** Zwei neue Seiten in allen Sprachen, `/history/` (Our House and the Grants, englischer Text von Daniel freigegeben) und `/faq/` (alle elf Fragen in drei Gruppen). Die Karte hat ihre Seite schon, Good to know bleibt auf der Startseite. Inhalt in `pages/<name>.html`, Kopf, Menü, Kontakt und Fuss kommen aus `index.html`, gebaut mit `tools/build-lang.py`. Startseite: vier Fragen (`data-home` in pages/faq.html) mit Knopf zur FAQ-Seite, ein Satz mit Link zur Geschichte bei About, „Garden Park & the Grants“ (nicht „Our history“, Daniel 28.12.) im Burgermenü und in der Fusszeile. Statt „Explore“ heisst der Punkt „Grantown & interactive map“, am breiten Computer kurz „Grantown & map“ (Wunsch Daniel 28.12.).
+Entstanden auf dem Zweig `kopie-unterseiten-2026-12-28`, von Daniel am 28.12. freigegeben und in `main` übernommen. Zwei neue Seiten in allen Sprachen, `/history/` (Our House and the Grants, englischer Text von Daniel freigegeben) und `/faq/` (alle elf Fragen in drei Gruppen). Die Karte hat ihre Seite schon, Good to know bleibt auf der Startseite. Inhalt in `pages/<name>.html`, Kopf, Menü, Kontakt und Fuss kommen aus `index.html`, gebaut mit `tools/build-lang.py`. Startseite: vier Fragen (`data-home` in pages/faq.html) mit Knopf zur FAQ-Seite, ein Satz mit Link zur Geschichte bei About, „Garden Park & the Grants“ (nicht „Our history“, Daniel 28.12.) im Burgermenü und in der Fusszeile. Statt „Explore“ heisst der Punkt „Grantown & interactive map“, am breiten Computer kurz „Grantown & map“ (Wunsch Daniel 28.12.).
 
 - Texte vom 28.12. (Daniel): Begrüssung mit Anagach Woods und Spey (acht Minuten ab Garden Park), The area mit Inverness und Link auf `#walkSection` der Karte, Good to know mit zehnter Zeile „On request“ (Gruppen, Winter, Hochzeiten), Geschichte mit „Sarah and Daniel, from 2019“ (Zwinkern bewusst als `;-)`, kein Emoji) und Sanierung Butterfly 2021. Neues Sprungziel `walkSection` in `jumpToSectionFromHash` nur in der Garden-Park-Karte.
 - Logo in der Leiste springt immer ganz nach oben. Kein `id="top"` auf die mitfahrende Leiste setzen, sonst rutscht die Seite nur ein Stück (Fehler gefunden von Daniel 28.12., live noch drin bis zum nächsten Hochladen).
@@ -73,7 +73,7 @@ Server bei twofentons (20i StackCP, Control Panel unter hosting.dwoodley.co.uk, 
 
 ## Offen nach dem Start (7.12.)
 
-- Nächstes Hochladen nach Neujahr 2027 (Entscheid Daniel 18.12.), zusammen mit: Twixmas aus den Packages nehmen, Weihnachtsaktion der Gutscheine samt i18n entfernen. Schon bereit seit 18.12.: „Victorian villa“ in allen Sprachen und Google-Tag mit `linker` zu portal.freetobook.com (make-live.py). Danach neues Live-Paket bauen, nicht das Teil-Zip vom 18.12. allein hochladen.
+- Nächstes Hochladen nach Neujahr 2027 (Entscheid Daniel 18.12.), zusammen mit: den Unterseiten vom 28.12., Weihnachtsaktion der Gutscheine samt i18n entfernen. Schon bereit seit 18.12.: „Victorian villa“ in allen Sprachen und Google-Tag mit `linker` zu portal.freetobook.com (make-live.py). Twixmas und Hogmanay sind seit 28.12. aus `main` entfernt (Texte zum Wiederverwenden im Commit davor, 65e97ce). Danach neues Live-Paket bauen, nicht das Teil-Zip vom 18.12. allein hochladen.
 - Google Ads (Smart-Kampagne) ist seit 18.12. mit Analytics verknüpft, Conversion = booking_complete (Einkaufswagen, Kasse, karte_besucht nicht als Conversion).
 - Cookie-Banner (Usercentrics) kleiner und ruhiger machen, wenn irgendwie möglich (Daniel findet ihn zu mächtig).
 - `/privacy-policy/` und `/cookie-policy/` zeigen im Tab noch das alte G-Icon (weiss-grün) und das alte Design.
