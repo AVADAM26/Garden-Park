@@ -8009,7 +8009,7 @@ window.gpRings = (function () {
 })();
 // Garden Park: Sprungziele wie #golfFishingSection oder #travelSection nach dem Laden nochmals anfahren (die Seite verschiebt sich beim Aufbau)
 (function jumpToSectionFromHash() {
-  var id = location.hash.slice(1); if (!/^(golfFishingSection|travelSection|noCarSection)$/.test(id)) return;
+  var id = location.hash.slice(1); if (!/^(golfFishingSection|travelSection|noCarSection|walkSection)$/.test(id)) return;
   var tries = 0;
   function go() {
     tries++;
