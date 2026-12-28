@@ -194,6 +194,17 @@ def build_page(shell, name):
     return h
 
 
+def parts(html, code):
+    """<!--part:name--> in index.html: Inhalt aus pages/_name.html, nur für die Sprachen in dessen erster Zeile (<!--only de,it-->)."""
+    def rep(m):
+        raw = (ROOT / 'pages' / f'_{m.group(1)}.html').read_text(encoding='utf-8')
+        only = re.match(r'<!--only (.*?)-->\n', raw)
+        if code != 'alle' and code not in only.group(1).split(','):
+            return ''
+        return raw[only.end():]
+    return re.sub(r' *<!--part:(\w+)-->\n', rep, html)
+
+
 def main():
     src = SRC.read_text(encoding='utf-8')
     # Sprachwahl und Kopf-Links auch in der englischen Quelle aktuell halten
@@ -213,7 +224,7 @@ def main():
 
     keys = []
     for h in pages.values():  # Sprachwahl baut lang_block selber
-        keys += [k for k in collect(re.sub(r'<!--lang-start-->.*?<!--lang-end-->', '', h, flags=re.S)) if k not in keys]
+        keys += [k for k in collect(re.sub(r'<!--lang-start-->.*?<!--lang-end-->', '', parts(h, 'alle'), flags=re.S)) if k not in keys]
     I18N.mkdir(exist_ok=True)
     (I18N / '_en.json').write_text(json.dumps(keys, ensure_ascii=False, indent=1), encoding='utf-8')
     if '--keys' in sys.argv:
@@ -242,7 +253,7 @@ def main():
             missing.append(k)
             return s
         for name, page in pages.items():
-            out = walk(page, t, t)
+            out = walk(parts(page, code), t, t)
             out = jsonld_desc(out, t)
             out = out.replace('<html lang="en-GB">', f'<html lang="{LANGS[code][0]}">', 1)
             out = re.sub(r'<!--lang-start-->.*?<!--lang-end-->', lambda m: lang_block(code, name), out, flags=re.S)

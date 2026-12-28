@@ -1,6 +1,7 @@
 {
  "_info": "Nur für /de/ (Deutschland, Österreich): diese Wörter bekommen ein ß. /de-ch/ bleibt mit ss. Neue Wörter mit ss hier eintragen, entweder unter ss_zu_sz oder unter bleibt.",
  "ss_zu_sz": {
+  "ausschliesslich": "ausschließlich",
   "Fuss": "Fuß",
   "Fusse": "Fuße",
   "Fussweg": "Fußweg",
@@ -32,7 +33,7 @@
   "liess": "ließ"
  },
  "bleibt": [
-  "Fluss", "Fassmacher", "aussieht",
+  "Fluss", "Lasst", "Fassmacher", "aussieht",
   "Abendessen",
   "Anlass",
   "Ausschlafen",

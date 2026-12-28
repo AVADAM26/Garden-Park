@@ -63,9 +63,9 @@ Entstanden auf dem Zweig `kopie-unterseiten-2026-12-28`, von Daniel am 28.12. fr
 - Quellen und Fakten zur Geschichte: E:\Claude\Erklärvideos\Serie Blog Verfilmung\The Grants\Projekt_The_Grants.md. William Sadler wird auf der Seite gedankt, seine Zeichnungen und Texte nicht verwenden.
 - Übersetzungen der Geschichte sind neu und noch nicht gegengelesen.
 
-## Whiskery (Vorschlag 28.12.2026, noch nicht freigegeben)
+## Whiskery (Texte Daniel 28.12.2026, noch nicht in `main`)
 
-Zweites grosses Angebot in Packages, nur auf dem Zweig `kopie-unterseiten-2026-12-28`. Drei Tage Garden Park, Daniel organisiert eine Whiskery (Geschichte, Whisky und Gin oder Geschichte, Whisky und Fassmacherei), auf Anfrage und nur für Gäste. Foto `img/whiskery-*.webp` (Daniels Foto aus The Cairn, Original in Fotos Kandidaten auf E:). Link `#whiskery` öffnet auf der Garden-Park-Karte die Ansicht „Day Trip Ideas“ und springt zur Whiskery, `#daytripideas` nur die Ansicht (`openDayTripsFromHash`, beim Nachziehen der Karte wieder einbauen). Offen: Text, Preis, Anzahl Nächte, rechtliche Fragen (Pauschalreise, Personentransport).
+Zweites grosses Angebot in Packages. **Nur auf Deutsch (`/de/`, `/de-ch/`) und Italienisch sichtbar**, Englisch, Holländisch und Französisch zeigen es noch nicht (Daniel will zuerst sattelfest werden). Der englische Text ist fertig und liegt in `pages/_whiskery.html`; die erste Zeile dort (`<!--only de,de-ch,it-->`) sagt, welche Sprachen es zeigen. In `index.html` steht nur `<!--part:whiskery-->`. Für Englisch später die Karte in `index.html` einsetzen, für NL/FR zuerst Übersetzungen in i18n ergänzen. Anrede in diesem Angebot bewusst „ihr“ (Text von Daniel). Foto `img/whiskery-*.webp` (aus The Cairn, Original in Fotos Kandidaten auf E:). Link `#whiskery` öffnet auf der Garden-Park-Karte „Day Trip Ideas“ und springt zur Whiskery, `#daytripideas` nur die Ansicht (`openDayTripsFromHash`, beim Nachziehen der Karte wieder einbauen). Daniel fährt bis vier Gäste selber, darüber ein lokaler Guide, eine Tour pro Woche. Offen: Die Tour ist nicht gratis, der Text sagt das noch nicht. DE/EN vier Nächte, IT drei. Rechtliches (Pauschalreise, Personentransport).
 
 ## Gutscheine (seit 14.12.2026)
 
