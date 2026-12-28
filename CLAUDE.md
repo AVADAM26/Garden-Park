@@ -65,7 +65,7 @@ Entstanden auf dem Zweig `kopie-unterseiten-2026-12-28`, von Daniel am 28.12. fr
 
 ## Whiskery (Vorschlag 28.12.2026, noch nicht freigegeben)
 
-Zweites grosses Angebot in Packages, nur auf dem Zweig `kopie-unterseiten-2026-12-28`. Drei Tage Garden Park, Daniel organisiert eine Whiskery (Geschichte, Whisky und Gin oder Geschichte, Whisky und Fassmacherei), auf Anfrage und nur für Gäste. Foto `img/whiskery-*.webp` (Daniels Foto aus The Cairn, Original in Fotos Kandidaten auf E:). Link `#whiskery` klappt auf der Garden-Park-Karte den Tagesausflug auf (`openWhiskeryFromHash`, beim Nachziehen der Karte wieder einbauen). Offen: Text, Preis, Anzahl Nächte, rechtliche Fragen (Pauschalreise, Personentransport).
+Zweites grosses Angebot in Packages, nur auf dem Zweig `kopie-unterseiten-2026-12-28`. Drei Tage Garden Park, Daniel organisiert eine Whiskery (Geschichte, Whisky und Gin oder Geschichte, Whisky und Fassmacherei), auf Anfrage und nur für Gäste. Foto `img/whiskery-*.webp` (Daniels Foto aus The Cairn, Original in Fotos Kandidaten auf E:). Link `#whiskery` öffnet auf der Garden-Park-Karte die Ansicht „Day Trip Ideas“ und springt zur Whiskery, `#daytripideas` nur die Ansicht (`openDayTripsFromHash`, beim Nachziehen der Karte wieder einbauen). Offen: Text, Preis, Anzahl Nächte, rechtliche Fragen (Pauschalreise, Personentransport).
 
 ## Gutscheine (seit 14.12.2026)
 

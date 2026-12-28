@@ -8007,19 +8007,27 @@ window.gpRings = (function () {
   function start() { var g = document.getElementById('destinationsGrid'); if (g) new MutationObserver(function () { try { decorate(); } catch (e) {} }).observe(g, { childList: true }); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
-// Garden Park: #whiskery klappt den Tagesausflug "Whiskery" auf und springt hin (Link aus Packages)
-(function openWhiskeryFromHash() {
-  if (location.hash !== '#whiskery') return;
+// Garden Park: #daytripideas öffnet die Ansicht "Day Trip Ideas" (Karte in der Karte), #whiskery springt dort zur Whiskery (Link aus Packages).
+// Falls die Kachel nicht sichtbar ist, klappt die Whiskery stattdessen unten in der Liste der Tagesausflüge auf.
+(function openDayTripsFromHash() {
+  var hash = location.hash.toLowerCase(); if (hash !== '#daytripideas' && hash !== '#whiskery') return;
   var tries = 0;
+  function target() {
+    if (hash === '#daytripideas') return document.getElementById('dayTripBanner');
+    var card = Array.prototype.find.call(document.querySelectorAll('.daytrip-card'), function (c) { return c.querySelector('.daytrip-title').textContent.trim() === 'Whiskery' && c.offsetParent; });
+    if (card) { card.style.outline = '3px solid #d4af37'; card.style.outlineOffset = '4px'; return card; }
+    var btn = document.querySelector('.daytrip-btn[onclick*="castles-cathedrals"]');
+    if (!document.getElementById('castles-cathedrals').classList.contains('show')) toggleTrip('castles-cathedrals', btn);
+    return btn;
+  }
+  function jump() { var el = target(); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90 }); }
   function go() {
     tries++;
-    var btn = document.querySelector('.daytrip-btn[onclick*="castles-cathedrals"]');
-    var ready = btn && typeof toggleTrip === 'function' && typeof map !== 'undefined' && map && map._loaded;
+    var ready = typeof enterDayTripMode === 'function' && typeof toggleTrip === 'function' && typeof map !== 'undefined' && map && map._loaded;
     if (!ready) { if (tries < 40) setTimeout(go, 250); return; }
-    if (!document.getElementById('castles-cathedrals').classList.contains('show')) toggleTrip('castles-cathedrals', btn);
-    var to = function () { window.scrollTo({ top: btn.getBoundingClientRect().top + window.scrollY - 90 }); };
-    setTimeout(to, 500);
-    setTimeout(to, 1600);
+    if (!dayTripMode) enterDayTripMode();
+    setTimeout(jump, 500);
+    setTimeout(jump, 1600);
   }
   if (document.readyState === 'complete') setTimeout(go, 300);
   else window.addEventListener('load', function () { setTimeout(go, 300); });
