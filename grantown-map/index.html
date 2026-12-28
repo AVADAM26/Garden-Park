@@ -8007,6 +8007,23 @@ window.gpRings = (function () {
   function start() { var g = document.getElementById('destinationsGrid'); if (g) new MutationObserver(function () { try { decorate(); } catch (e) {} }).observe(g, { childList: true }); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
+// Garden Park: #whiskery klappt den Tagesausflug "Whiskery" auf und springt hin (Link aus Packages)
+(function openWhiskeryFromHash() {
+  if (location.hash !== '#whiskery') return;
+  var tries = 0;
+  function go() {
+    tries++;
+    var btn = document.querySelector('.daytrip-btn[onclick*="castles-cathedrals"]');
+    var ready = btn && typeof toggleTrip === 'function' && typeof map !== 'undefined' && map && map._loaded;
+    if (!ready) { if (tries < 40) setTimeout(go, 250); return; }
+    if (!document.getElementById('castles-cathedrals').classList.contains('show')) toggleTrip('castles-cathedrals', btn);
+    var to = function () { window.scrollTo({ top: btn.getBoundingClientRect().top + window.scrollY - 90 }); };
+    setTimeout(to, 500);
+    setTimeout(to, 1600);
+  }
+  if (document.readyState === 'complete') setTimeout(go, 300);
+  else window.addEventListener('load', function () { setTimeout(go, 300); });
+})();
 // Garden Park: Sprungziele wie #golfFishingSection oder #travelSection nach dem Laden nochmals anfahren (die Seite verschiebt sich beim Aufbau)
 (function jumpToSectionFromHash() {
   var id = location.hash.slice(1); if (!/^(golfFishingSection|travelSection|noCarSection|walkSection)$/.test(id)) return;

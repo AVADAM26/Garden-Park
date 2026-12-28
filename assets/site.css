@@ -786,3 +786,4 @@ body.fin-on::before { background: linear-gradient(var(--bg-alt) 0, transparent 1
 @media (min-width: 761px) and (max-width: 1690px) {
   .main-nav { left: auto; right: max(0px, calc((100% - var(--hdr, var(--wrap))) / 2)); width: 360px; max-height: calc(100vh - 100px); overflow-y: auto; padding: 8px 28px 20px; border-radius: 0 0 0 14px; }
 }
+.offer-img-low { object-position: 50% 78%; }
