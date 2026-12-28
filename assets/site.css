@@ -327,7 +327,7 @@ address { font-style: normal; margin-bottom: 1em; font-size: 1.05rem; }
 @keyframes fly { 0% { transform: none; } 15% { transform: translateY(6px); } 100% { transform: translate(-30px, -110vh) rotate(-8deg); } }
 
 /* ---------- Menü wird zum Hamburger (Platz für 5 Sprachen, auch auf Deutsch) ---------- */
-@media (max-width: 1560px) {
+@media (max-width: 1660px) {
   .menu-toggle { display: grid; }
   .btn-book { display: none; }
   .main-nav { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--bar); padding: 8px 20px 20px; margin: 0; display: none; box-shadow: 0 12px 20px rgba(0,0,0,.25); }
@@ -435,7 +435,7 @@ h2.strong { font-weight: 500; }
 .main-nav .lang-menu a { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; border-bottom: 0; font-size: .95rem; }
 .main-nav .lang-menu a:hover { background: rgba(255,255,255,.07); color: inherit; }
 .main-nav .lang-menu a[aria-current] { color: var(--green-brand); font-weight: 600; }
-@media (max-width: 1560px) {
+@media (max-width: 1660px) {
   .nav-lang { margin: 10px 0 0; align-self: flex-start; }
   .lang-menu { position: static; margin-top: 8px; box-shadow: none; }
 }
@@ -465,7 +465,7 @@ h2.strong { font-weight: 500; }
   .gallery { grid-auto-rows: 160px; grid-template-areas: "lounge room" "scot birch" "scot birch" "mackay veg" "pros veg" "night night" "aurora aurora"; }
   .gallery img.plate { padding: 0; }
 }
-@media (min-width: 1561px) and (max-width: 1600px) {
+@media (min-width: 1661px) and (max-width: 1600px) {
   .main-nav { gap: 14px; }
   .logo-small.logo-name { width: 150px; }
   .header-inner { gap: 14px; }
@@ -701,7 +701,7 @@ body.fin-on::before { background: linear-gradient(var(--bg-alt) 0, transparent 1
 
 /* Menü: am Handy „Garden Park“ statt About und „Sarah & Daniel“ statt Your hosts (1.12., Wunsch Daniel); am Computer kurz */
 .main-nav .nl-m { display: none; }
-@media (max-width: 1560px) { .main-nav .nl-m { display: inline; } .main-nav .nl-d { display: none; } }
+@media (max-width: 1660px) { .main-nav .nl-m { display: inline; } .main-nav .nl-d { display: none; } }
 
 /* Foto stärker zeigen (Wunsch Sarah und Daniel): scharf, weniger abgedunkelt, Schrift hält sich mit leichtem Schatten */
 .finale, .finale a, .site-footer, .site-footer a, .site-footer h2, .site-footer h3, .site-footer p { text-shadow: 0 1px 2px rgba(0,0,0,.75), 0 0 12px rgba(0,0,0,.45); }
@@ -761,7 +761,7 @@ body.fin-on::before { background: linear-gradient(var(--bg-alt) 0, transparent 1
 
 /* Unterseiten (28.12.2026): Geschichte und FAQ. Inhalt in pages/, gebaut mit tools/build-lang.py */
 .main-nav .nav-m { display: none; }
-@media (max-width: 1560px) { .main-nav .nav-m { display: inline; } }
+@media (max-width: 1660px) { .main-nav .nav-m { display: inline; } }
 .page-top { padding-top: clamp(28px, 4vw, 52px); }
 .page-top h1 { font-size: clamp(2rem, 1.5rem + 2.4vw, 3.4rem); margin: 0 0 28px; }
 .crumbs { font-size: .92rem; color: var(--muted); margin: 0 0 18px; }
