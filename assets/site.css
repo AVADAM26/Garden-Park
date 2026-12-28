@@ -782,3 +782,7 @@ body.fin-on::before { background: linear-gradient(var(--bg-alt) 0, transparent 1
 }
 /* Sehr schmale Handys (360 px): Leiste passte wegen der Sprachwahl nicht ganz, die Seite liess sich seitlich schieben */
 @media (max-width: 385px) { .site-header .logo-small { width: 108px; } .header-actions { gap: 2px; } .header-actions .nav-lang summary { padding-inline: 8px; } }
+/* Klappmenü ab Tablet nur als schmale Spalte rechts unter dem Burger, Schrift linksbündig (Wunsch Daniel 28.12.) */
+@media (min-width: 761px) and (max-width: 1690px) {
+  .main-nav { left: auto; right: max(0px, calc((100% - var(--hdr, var(--wrap))) / 2)); width: 360px; max-height: calc(100vh - 100px); overflow-y: auto; padding: 8px 28px 20px; border-radius: 0 0 0 14px; }
+}

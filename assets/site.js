@@ -19,13 +19,25 @@
   var menuBtn = document.querySelector('.menu-toggle');
   var nav = document.getElementById('main-nav');
   if (menuBtn && nav) {
+    var closeMenu = function () {
+      nav.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.setAttribute('aria-label', menuBtn.dataset.labelOpen);
+    };
     menuBtn.addEventListener('click', function () {
       var open = nav.classList.toggle('open');
       menuBtn.setAttribute('aria-expanded', open);
       menuBtn.setAttribute('aria-label', open ? menuBtn.dataset.labelClose : menuBtn.dataset.labelOpen);
     });
     nav.addEventListener('click', function (e) {
-      if (e.target.tagName === 'A') { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }
+      if (e.target.closest('a')) closeMenu();
+    });
+    // Klick neben das Menü oder Escape schliesst es (am Computer ist es nur ein Teil der Breite)
+    document.addEventListener('click', function (e) {
+      if (nav.classList.contains('open') && !nav.contains(e.target) && !menuBtn.contains(e.target)) closeMenu();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('open')) { closeMenu(); menuBtn.focus(); }
     });
   }
 
