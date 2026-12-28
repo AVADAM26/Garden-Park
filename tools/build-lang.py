@@ -10,6 +10,11 @@ Namen und Ausdrücke, die in jeder Sprache gleich bleiben, stehen in i18n/_keep.
 Fehlt ein Text (z. B. weil Sarah einen englischen Satz geändert hat), meldet das
 Skript ihn und lässt auf der Sprachseite vorerst das Englisch stehen.
 Kundenbewertungen (blockquote) werden nie übersetzt.
+
+Unterseiten (seit 28.12.2026): Inhalt liegt in pages/<name>.html, Kopf, Menü, Kontakt und
+Fusszeile kommen aus index.html. Gebaut werden /<name>/ und /<sprache>/<name>/.
+Pfade in pages/ immer wie auf der Startseite schreiben (img/…, grantown-map/…), Sprünge zur
+Startseite als ../#anker. Fragen in pages/faq.html mit data-home erscheinen auch auf der Startseite.
 """
 import json, re, sys, pathlib
 
@@ -17,6 +22,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / 'index.html'
 I18N = ROOT / 'i18n'
 SITE = 'https://www.garden-park.co.uk/'
+PAGES = ['history', 'faq']
 LANGS = {  # code: (html lang, Name in der eigenen Sprache, og:locale)
     'en': ('en-GB', 'English', 'en_GB'),
     'de': ('de-DE', 'Deutsch', 'de_DE'),             # Deutschland und Österreich, mit ß
@@ -72,13 +78,15 @@ FLAGS = {  # kleine SVG-Fahnen (Emoji-Fahnen zeigt Windows nicht an)
 }
 
 
-def lang_block(cur):
+def lang_block(cur, page=''):
     out = []
     for code, (_, name, _) in LANGS.items():
         if cur == 'en':
             href = '' if code == 'en' else f'{code}/'
         else:
             href = '../' if code == 'en' else f'../{code}/'
+        if page:
+            href = ('../' if cur == 'en' else '../../') + ('' if code == 'en' else f'{code}/') + f'{page}/'
         href = href or './'
         attr = ' aria-current="true"' if code == cur else ''
         out.append(f'<a href="{href}" hreflang="{HREFLANG[code]}" lang="{LANGS[code][0]}"{attr}>{FLAGS[code]}<span>{name}</span></a>')
@@ -88,15 +96,17 @@ def lang_block(cur):
             + '<div class="lang-menu">' + ''.join(out) + '</div></details><!--lang-end-->')
 
 
-def head_links(cur):
-    url = SITE if cur == 'en' else f'{SITE}{cur}/'
-    alt = ''.join(f'<link rel="alternate" hreflang="{HREFLANG[c]}" href="{SITE if c == "en" else SITE + c + "/"}">\n'
+def head_links(cur, page=''):
+    sub = f'{page}/' if page else ''
+    up = '../../' if page else '../'
+    url = (SITE if cur == 'en' else f'{SITE}{cur}/') + sub
+    alt = ''.join(f'<link rel="alternate" hreflang="{HREFLANG[c]}" href="{(SITE if c == "en" else SITE + c + "/") + sub}">\n'
                   for c in LANGS)
-    alt += f'<link rel="alternate" hreflang="x-default" href="{SITE}">\n'
+    alt += f'<link rel="alternate" hreflang="x-default" href="{SITE}{sub}">\n'
     if cur in ('de', 'de-ch'):  # beim ersten Besuch nach Browsersprache: de-CH zur Schweizer Seite, de-DE/de-AT zur deutschen
         alt += ('<script>try{if(!localStorage.getItem("gp-de")){localStorage.setItem("gp-de","1");'
                 'var L=(navigator.languages||[navigator.language]).join(",").toLowerCase(),c=/de-ch/.test(L),h=location.pathname.indexOf("/de-ch/")>=0;'
-                'if(c&&!h)location.replace("../de-ch/"+location.hash);else if(!c&&h&&/de-(de|at)/.test(L))location.replace("../de/"+location.hash)}}catch(e){}</script>\n')
+                'if(c&&!h)location.replace("UPde-ch/SUB"+location.hash);else if(!c&&h&&/de-(de|at)/.test(L))location.replace("UPde/SUB"+location.hash)}}catch(e){}</script>\n').replace('UPde', up + 'de').replace('SUB', sub)
     return (f'<!--head-start-->\n<link rel="canonical" href="{url}">\n{alt}'
             f'<meta property="og:locale" content="{LANGS[cur][2]}">\n<!--head-end-->')
 
@@ -135,7 +145,7 @@ def jsonld_desc(html, fn):
     def faq(m):
         return re.sub(r'("(?:name|text)": ")((?:[^"\\]|\\.)*)(")',
                       lambda n: n.group(1) + json.dumps(fn(json.loads('"' + n.group(2) + '"')), ensure_ascii=False)[1:-1] + n.group(3), m.group(0))
-    return re.sub(r'<script type="application/ld\+json" id="faq-ld">.*?</script>', faq, html, flags=re.S)
+    return re.sub(r'<script type="application/ld\+json" id="(?:faq|crumb)-ld">.*?</script>', faq, html, flags=re.S)
 
 
 def collect(html):
@@ -150,19 +160,60 @@ def collect(html):
     return keys
 
 
-def fix_paths(html):
-    html = re.sub(r'(["\s,])(img|assets|grantown-map)/', r'\1../\2/', html)
+def fix_paths(html, up='../'):
+    html = re.sub(r'(["\s,])(img|assets|grantown-map)/', lambda m: f'{m.group(1)}{up}{m.group(2)}/', html)
     return html
+
+
+def build_page(shell, name):
+    """Setzt den Inhalt aus pages/<name>.html in Kopf, Menü und Fuss der Startseite (Englisch, Pfade noch ungekürzt)."""
+    raw = (ROOT / 'pages' / f'{name}.html').read_text(encoding='utf-8')
+    meta = json.loads(re.match(r'<!--page (.*?)-->\n', raw).group(1))
+    body = raw[raw.index('-->') + 4:]
+    ld = ''.join(re.findall(r'<script type="application/ld\+json".*?</script>\n', body, flags=re.S))
+    body = re.sub(r'<script type="application/ld\+json".*?</script>\n', '', body, flags=re.S)
+    crumb = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': 1, 'name': 'Garden Park Guest House', 'item': SITE},
+        {'@type': 'ListItem', 'position': 2, 'name': meta['crumb'], 'item': f'{SITE}{name}/'}]}
+    ld += '<script type="application/ld+json" id="crumb-ld">' + json.dumps(crumb, ensure_ascii=False) + '</script>\n'
+    h = re.sub(r'<script type="application/ld\+json">.*?</script>\n', lambda m: ld, shell, count=1, flags=re.S)
+    h = re.sub(r'<title>.*?</title>', lambda m: f"<title>{meta['title']}</title>", h, count=1)
+    h = re.sub(r'(<meta (?:name="description"|property="og:description") content=")[^"]*', lambda m: m.group(1) + meta['description'], h)
+    h = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + meta['title'], h)
+    if meta.get('image'):
+        h = re.sub(r'(<meta property="og:image" content=")[^"]*', lambda m: m.group(1) + f"img/{meta['image']}.webp", h)
+    h = re.sub(r'<link rel="preload" href="img/hero-hosts[^\n]*\n', '', h)
+    contact = re.search(r'  <section class="section finale" id="contact".*?</section>\n', h, re.S).group(0)
+    h = re.sub(r'<main id="main">.*?</main>', lambda m: '<main id="main">\n' + body + '\n' + contact + '\n</main>', h, flags=re.S)
+    h = h.replace('<body>', '<body class="subpage">', 1)
+    h = h.replace('class="brand" href="#top"', 'class="brand" href="../"')
+    h = h.replace('<h2 class="footer-h">On this page</h2>', '<h2 class="footer-h">Garden Park</h2>')
+    h = re.sub(r'href="#(?!main"|contact"|")', 'href="../#', h)
+    # eigene Unterseiten im gleichen Tab, wenn man schon auf einer Unterseite ist
+    h = re.sub(r'href="(' + '|'.join(PAGES) + r')/" target="_blank" rel="noopener"', r'href="../\1/"', h)
+    return h
 
 
 def main():
     src = SRC.read_text(encoding='utf-8')
     # Sprachwahl und Kopf-Links auch in der englischen Quelle aktuell halten
+    home = re.findall(r'        <details class="faq-item" data-home>.*?</details>\n', (ROOT / 'pages' / 'faq.html').read_text(encoding='utf-8'), flags=re.S)
+    src = re.sub(r'<!--faq-home-start-->.*?<!--faq-home-end-->', lambda m: '<!--faq-home-start-->\n' + ''.join(home).replace(' data-home', '') + '        <!--faq-home-end-->', src, flags=re.S)
     src = re.sub(r'<!--lang-start-->.*?<!--lang-end-->', lambda m: lang_block('en'), src, flags=re.S)
     src = re.sub(r'<!--head-start-->.*?<!--head-end-->', lambda m: head_links('en'), src, flags=re.S)
     SRC.write_text(src, encoding='utf-8')
 
-    keys = collect(re.sub(r'<!--lang-start-->.*?<!--lang-end-->', '', src, flags=re.S))  # Sprachwahl baut lang_block selber
+    pages = {'': src}
+    for name in PAGES:
+        pages[name] = build_page(src, name).replace(' data-home', '')
+        en = re.sub(r'<!--lang-start-->.*?<!--lang-end-->', lambda m: lang_block('en', name), pages[name], flags=re.S)
+        en = re.sub(r'<!--head-start-->.*?<!--head-end-->', lambda m: head_links('en', name), en, flags=re.S)
+        (ROOT / name).mkdir(exist_ok=True)
+        (ROOT / name / 'index.html').write_text(fix_paths(en), encoding='utf-8')
+
+    keys = []
+    for h in pages.values():  # Sprachwahl baut lang_block selber
+        keys += [k for k in collect(re.sub(r'<!--lang-start-->.*?<!--lang-end-->', '', h, flags=re.S)) if k not in keys]
     I18N.mkdir(exist_ok=True)
     (I18N / '_en.json').write_text(json.dumps(keys, ensure_ascii=False, indent=1), encoding='utf-8')
     if '--keys' in sys.argv:
@@ -190,16 +241,21 @@ def main():
                 return lead + v + trail
             missing.append(k)
             return s
-        out = walk(src, t, t)
-        out = jsonld_desc(out, t)
-        out = out.replace('<html lang="en-GB">', f'<html lang="{LANGS[code][0]}">', 1)
-        out = re.sub(r'<!--lang-start-->.*?<!--lang-end-->', lambda m: lang_block(code), out, flags=re.S)
-        out = re.sub(r'<!--head-start-->.*?<!--head-end-->', lambda m: head_links(code), out, flags=re.S)
-        out = out.replace('"url": "https://www.garden-park.co.uk/"', f'"url": "{SITE}{code}/"', 1)
-        out = fix_paths(out)
-        d = ROOT / code
-        d.mkdir(exist_ok=True)
-        (d / 'index.html').write_text(out, encoding='utf-8')
+        for name, page in pages.items():
+            out = walk(page, t, t)
+            out = jsonld_desc(out, t)
+            out = out.replace('<html lang="en-GB">', f'<html lang="{LANGS[code][0]}">', 1)
+            out = re.sub(r'<!--lang-start-->.*?<!--lang-end-->', lambda m: lang_block(code, name), out, flags=re.S)
+            out = re.sub(r'<!--head-start-->.*?<!--head-end-->', lambda m: head_links(code, name), out, flags=re.S)
+            if name:
+                out = out.replace(f'"item": "{SITE}', f'"item": "{SITE}{code}/')
+            else:
+                out = out.replace('"url": "https://www.garden-park.co.uk/"', f'"url": "{SITE}{code}/"', 1)
+            out = fix_paths(out, '../../' if name else '../')
+            d = ROOT / code / name
+            d.mkdir(exist_ok=True)
+            (d / 'index.html').write_text(out, encoding='utf-8')
+        missing = list(dict.fromkeys(missing))
         unused = [k for k in tr if k not in keys] if code != 'de-ch' else []
         print(f'{code}: gebaut, {len(missing)} fehlend, {len(unused)} nicht mehr gebraucht')
         for k in missing:

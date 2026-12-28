@@ -12,7 +12,7 @@ import os, re, shutil, datetime, zipfile
 SITE = 'https://www.garden-park.co.uk'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(os.path.dirname(ROOT), 'garden-park-live')
-KEEP = ['index.html', 'favicon.ico', 'assets', 'img', 'de', 'de-ch', 'it', 'nl', 'fr', 'grantown-map']
+KEEP = ['index.html', 'favicon.ico', 'assets', 'img', 'de', 'de-ch', 'it', 'nl', 'fr', 'grantown-map', 'history', 'faq']
 LANGS = ['', 'de/', 'de-ch/', 'it/', 'nl/', 'fr/']
 # Cookie-Banner (Usercentrics/Termageddon) und Google Analytics wie auf der alten Seite.
 # linker: Besuch geht beim Buchen auf portal.freetobook.com weiter, ohne dass Google Ads die Herkunft verliert (18.12.2026).
@@ -62,7 +62,7 @@ for dp, _, files in os.walk(OUT):
 shutil.copy2(os.path.join(ROOT, 'tools', 'llms.txt'), os.path.join(OUT, 'llms.txt'))  # Kurzfassung für KI-Suchen
 open(os.path.join(OUT, 'robots.txt'), 'w').write('User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % SITE)
 today = datetime.date.today().isoformat()
-urls = [SITE + '/' + l for l in LANGS] + [SITE + '/grantown-map/', SITE + '/privacy-policy/', SITE + '/cookie-policy/']
+urls = [SITE + '/' + l + p for p in ('', 'history/', 'faq/') for l in LANGS] + [SITE + '/grantown-map/', SITE + '/privacy-policy/', SITE + '/cookie-policy/']
 sm = ['<?xml version="1.0" encoding="UTF-8"?>',
       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 for u in urls:
@@ -73,6 +73,9 @@ open(os.path.join(OUT, 'sitemap.xml'), 'w').write('\n'.join(sm) + '\n')
 # Kontrolle: nirgends darf noch noindex stehen
 left = [os.path.join(dp, f) for dp, _, fs in os.walk(OUT) for f in fs
         if f.endswith('.html') and 'noindex' in open(os.path.join(dp, f), encoding='utf-8').read()]
+# Platzhalter für das alte Foto (Geschichte) darf nicht live gehen
+offen = [os.path.join(dp, f) for dp, _, fs in os.walk(OUT) for f in fs
+         if f.endswith('.html') and 'photo-missing' in open(os.path.join(dp, f), encoding='utf-8').read()]
 zp = OUT + '.zip'
 with zipfile.ZipFile(zp, 'w', zipfile.ZIP_DEFLATED) as z:
     for dp, _, fs in os.walk(OUT):
@@ -80,3 +83,5 @@ with zipfile.ZipFile(zp, 'w', zipfile.ZIP_DEFLATED) as z:
             full = os.path.join(dp, f)
             z.write(full, os.path.relpath(full, OUT))
 print('Live-Paket:', OUT, '| HTML angepasst:', n, '| noch noindex:', left or 'keine', '| ZIP:', zp)
+if offen:
+    print('ACHTUNG, noch Platzhalter, nicht hochladen:', offen)

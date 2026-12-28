@@ -27,7 +27,9 @@
   "weiss": "weiß",
   "regelmässig": "regelmäßig",
   "regelmässige": "regelmäßige",
-  "Strassen": "Straßen"
+  "Strassen": "Straßen",
+  "hiess": "hieß",
+  "liess": "ließ"
  },
  "bleibt": [
   "Abendessen",
@@ -62,10 +64,14 @@
   "müssen",
   "unvergesslicher",
   "wissen",
-  "Ness"
+  "Ness",
+  "Miss"
  ],
  "nur_de": {
   "_info": "Ganze Wendungen, die nur auf /de/ (Deutschland, Österreich) anders heissen als in der Schweiz",
-  "schöne Ferien": "einen schönen Urlaub"
+  "schöne Ferien": "einen schönen Urlaub",
+  "13 Hektaren": "13 Hektar",
+  "einen Drittel": "ein Drittel",
+  "die Benützung": "die Nutzung"
  }
 }

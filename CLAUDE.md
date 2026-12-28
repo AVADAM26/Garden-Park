@@ -53,6 +53,14 @@ Sprachen: Englisch (`index.html`) ist die Quelle. Im Menü zeigt die Sprachwahl 
 
 Messen von Anfang an: Google Analytics, Cookie-Banner (Termageddon, Consent Mode v2), Trichter Webseite → Karte → Buchung.
 
+## Unterseiten (Kopie vom 28.12.2026, noch nicht freigegeben)
+
+Zweig `kopie-unterseiten-2026-12-28`, Wunsch Daniel: nichts überschreiben, wenig ändern. **Erst nach seinem Ja in `main` übernehmen.** Zwei neue Seiten in allen Sprachen, `/history/` (Our House and the Grants, englischer Text von Daniel freigegeben) und `/faq/` (alle elf Fragen in drei Gruppen). Die Karte hat ihre Seite schon, Good to know bleibt auf der Startseite. Inhalt in `pages/<name>.html`, Kopf, Menü, Kontakt und Fuss kommen aus `index.html`, gebaut mit `tools/build-lang.py`. Startseite: vier Fragen (`data-home` in pages/faq.html) mit Knopf zur FAQ-Seite, ein Satz mit Link zur Geschichte bei About, „Our history“ im Burgermenü und in der Fusszeile.
+
+- Altes Foto auf /history/: Platzhalter `.photo-missing`, weil Herkunft und Rechte offen sind. Das Repo ist öffentlich, darum das Foto erst nach Daniels Klärung hochladen. `make-live.py` warnt, solange der Platzhalter drin ist.
+- Quellen und Fakten zur Geschichte: E:\Claude\Erklärvideos\Serie Blog Verfilmung\The Grants\Projekt_The_Grants.md. William Sadler wird auf der Seite gedankt, seine Zeichnungen und Texte nicht verwenden.
+- Übersetzungen der Geschichte sind neu und noch nicht gegengelesen.
+
 ## Gutscheine (seit 14.12.2026)
 
 Sektion `#gift-vouchers` direkt nach den Packages, Direktlink zum Verschicken: https://www.garden-park.co.uk/#gift-vouchers. Drei Gutscheine £75 (River Spey), £100 (Haus im Schnee), £150 (Zimmer Grant) als fertige Bilder `img/voucher-*.webp` (Aquarell, Visitenkartenformat). Knöpfe führen zu Stripe-Zahlungslinks (Konto garden-park.co.uk, Anzeigename Garden Park Guest House): £75 https://buy.stripe.com/dRm4gz0wt9JTbGX0j1d7q00, £100 https://buy.stripe.com/dRmdR91Ax8FPeT9fdVd7q01, £150 https://buy.stripe.com/14A3cv2EB6xHaCT1n5d7q02. Jeder Link: Menge 1–10, die anderen zwei Beträge als Empfehlung dazu, Felder „Voucher for“, „From“, „Delivery“ (PDF by email / By post (free)), Rechnungsadresse, Danke-Seite „We will email your gift voucher within 24 hours“. Gültig 24 Monate, Einlösen per Mail an relax@garden-park.co.uk und Gutschein abgeben. Weihnachtsaktion (`.gift-offer`, `data-until="2027-01-01"`, blendet sich per site.js selbst aus): ab £100 plus 3 %, ab £200 plus 7 %, nur 14.–31.12.2026; danach Text samt i18n entfernen. Hinweis nach Butterfly Cottage (`.gift-hint`) im Aufklappteil der Zimmer. Am Handy kein mitfahrender Buchungsknopf bei den Gutscheinen (`giftBox` in site.js). PDF verschicken Daniel und Sarah vorerst von Hand; Projekt-Doku, Bilder und To-dos auf E:\Claude\Projekte\Gutscheine Garden Park. Später: Gutscheine auch in der interaktiven Karte.

@@ -639,10 +639,7 @@ h2.strong { font-weight: 500; }
 .rooms-toggle { font-family: inherit; background: transparent; }
 
 /* FAQ kompakt: zwei Fragen sichtbar, "More questions and answers" zeigt alle (alles bleibt im HTML für Google und KIs) */
-.faq-list:not(.all) .faq-extra { display: none; }
-.faq-toggle { font-family: inherit; background: transparent; }
 #faq .rooms-toggle-wrap { margin-top: 28px; }
-.faq-list:not(.all) ~ .faq-more { display: none; }
 
 /* The area kompakt: die sechs Kacheln auf allen Geräten hinter "More about the area" */
 .m-collapsible.all-sizes:not(.open) { display: none; }
@@ -761,3 +758,27 @@ body.fin-on::before { background: linear-gradient(var(--bg-alt) 0, transparent 1
 .gift-offer { margin: 18px auto 0; max-width: 680px; padding: 14px 20px; border-radius: var(--radius); background: color-mix(in srgb, var(--gold-2) 16%, transparent); border: 1px solid var(--gold-2); font-weight: 500; }
 /* Gutschein-Hinweis: zugeklappt als eigener Abschnitt unter Longer stays, aufgeklappt nach Butterfly Cottage */
 .rooms-more.open ~ .gift-hint-below { display: none; }
+
+/* Unterseiten (28.12.2026): Geschichte und FAQ. Inhalt in pages/, gebaut mit tools/build-lang.py */
+.main-nav .nav-m { display: none; }
+@media (max-width: 1560px) { .main-nav .nav-m { display: inline; } }
+.page-top { padding-top: clamp(28px, 4vw, 52px); }
+.page-top h1 { font-size: clamp(2rem, 1.5rem + 2.4vw, 3.4rem); margin: 0 0 28px; }
+.crumbs { font-size: .92rem; color: var(--muted); margin: 0 0 18px; }
+.page-photo { width: 100%; height: auto; max-height: 620px; object-fit: cover; object-position: center 45%; border-radius: var(--radius); display: block; }
+.history-text { max-width: 860px; }
+.subpage .split-media img { border-radius: var(--radius); }
+.old-photo { margin: 32px 0 0; }
+.old-photo img { width: 100%; height: auto; display: block; border-radius: var(--radius); }
+.old-photo figcaption { margin-top: 10px; font-size: .92rem; color: var(--muted); }
+.photo-missing { display: grid; place-items: center; aspect-ratio: 3 / 2; border: 2px dashed var(--line); border-radius: var(--radius); color: var(--muted); }
+.history-pull { margin: 26px 0; padding: 12px 0 12px 18px; border-left: 3px solid var(--green-brand); font-size: 1.3rem; line-height: 1.5; font-style: italic; }
+.history-thanks { font-style: italic; color: var(--muted); font-size: .95rem; margin-top: 24px; }
+.faq-group { font-size: 1.35rem; margin: 40px 0 16px; }
+@media (max-width: 760px) {  /* ohne grosses Foto oben bleibt die Leiste immer voll da */
+  .subpage .site-header { margin-bottom: 0; background: var(--bar); }
+  .subpage .site-header .brand { opacity: 1; pointer-events: auto; }
+  .subpage .site-header .icon-btn { background: none; }
+}
+/* Sehr schmale Handys (360 px): Leiste passte wegen der Sprachwahl nicht ganz, die Seite liess sich seitlich schieben */
+@media (max-width: 385px) { .site-header .logo-small { width: 108px; } .header-actions { gap: 2px; } .header-actions .nav-lang summary { padding-inline: 8px; } }
