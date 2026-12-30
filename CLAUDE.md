@@ -6,7 +6,7 @@ Diese Datei lesen, bevor am Projekt gearbeitet wird.
 
 Neubau der Webseite www.garden-park.co.uk des Garden Park Guest House in Grantown-on-Spey (Cairngorms National Park), geführt von Sarah und Daniel Muccio. Projekt von November 2026 bis Februar 2027, live zum Saisonstart 2027. Umsetzung: Daniel Muccio für AVADAM, Adi (Adrian von Arb) hilft vor allem bei den Fotos. Änderungen nur in Absprache mit Daniel.
 
-Status: **Live seit 7.12.2026** auf www.garden-park.co.uk (Live-Paket, siehe unten). Der Entwurf auf GitHub Pages bleibt für Suchmaschinen gesperrt.
+Status: **Live seit 7.12.2026** auf www.garden-park.co.uk (Live-Paket, siehe unten), letztes Hochladen 30.12.2026 (Unterseiten, Whiskery, neue Karte). Der Entwurf auf GitHub Pages bleibt für Suchmaschinen gesperrt.
 
 ## Grundlagen (auf Daniels Laptop, E:\Claude\Projekte\Garden Park Guest House Web Page 2027)
 
@@ -53,12 +53,12 @@ Sprachen: Englisch (`index.html`) ist die Quelle. Im Menü zeigt die Sprachwahl 
 
 Messen von Anfang an: Google Analytics, Cookie-Banner (Termageddon, Consent Mode v2), Trichter Webseite → Karte → Buchung.
 
-## Unterseiten (seit 28.12.2026 in `main`, live ab 30.12.)
+## Unterseiten (seit 28.12.2026 in `main`, live seit 30.12.)
 
 Entstanden auf dem Zweig `kopie-unterseiten-2026-12-28`, von Daniel am 28.12. freigegeben und in `main` übernommen. Zwei neue Seiten in allen Sprachen, `/history/` (Our House and the Grants, englischer Text von Daniel freigegeben) und `/faq/` (alle elf Fragen in drei Gruppen). Die Karte hat ihre Seite schon, Good to know bleibt auf der Startseite. Inhalt in `pages/<name>.html`, Kopf, Menü, Kontakt und Fuss kommen aus `index.html`, gebaut mit `tools/build-lang.py`. Startseite: vier Fragen (`data-home` in pages/faq.html) mit Knopf zur FAQ-Seite, ein Satz mit Link zur Geschichte bei About, „Garden Park & the Grants“ (nicht „Our history“, Daniel 28.12.) im Burgermenü und in der Fusszeile. Statt „Explore“ heisst der Punkt „Grantown & interactive map“, am breiten Computer kurz „Grantown & map“ (Wunsch Daniel 28.12.).
 
 - Texte vom 28.12. (Daniel): Begrüssung mit Anagach Woods und Spey (acht Minuten ab Garden Park), The area mit Inverness und Link auf `#walkSection` der Karte, Good to know mit zehnter Zeile „On request“ (Gruppen, Winter, Hochzeiten), Geschichte mit „Sarah and Daniel, from 2019“ (Zwinkern bewusst als `;-)`, kein Emoji) und Sanierung Butterfly 2021. Neues Sprungziel `walkSection` in `jumpToSectionFromHash` nur in der Garden-Park-Karte.
-- Logo in der Leiste springt immer ganz nach oben. Kein `id="top"` auf die mitfahrende Leiste setzen, sonst rutscht die Seite nur ein Stück (Fehler gefunden von Daniel 28.12., live noch drin bis zum nächsten Hochladen).
+- Logo in der Leiste springt immer ganz nach oben. Kein `id="top"` auf die mitfahrende Leiste setzen, sonst rutscht die Seite nur ein Stück (Fehler gefunden von Daniel 28.12., live behoben seit 30.12.).
 - Altes Foto auf /history/: Platzhalter `.photo-missing`, Herkunft: Geschenk von Bill 2021 (Daniel, 28.12.). Ob es auf die öffentliche Seite darf, ist noch offen. Das Repo ist öffentlich, darum das Foto erst nach Daniels Ja hochladen. `make-live.py` lässt Platzhalter und den Hinweis auf das alte Foto im Live-Paket weg, solange er im Entwurf steht.
 - Quellen und Fakten zur Geschichte: E:\Claude\Erklärvideos\Serie Blog Verfilmung\The Grants\Projekt_The_Grants.md. William Sadler wird auf der Seite gedankt, seine Zeichnungen und Texte nicht verwenden.
 - Übersetzungen der Geschichte sind neu und noch nicht gegengelesen.
@@ -77,7 +77,7 @@ Server bei twofentons (20i StackCP, Control Panel unter hosting.dwoodley.co.uk, 
 
 ## Offen nach dem Start (7.12.)
 
-- **Hochladen am 30.12.2026 spät abends** (Entscheid Daniel 28.12.), Paket auf E: im Ordner Live-Paket (am 30.12. abends neu gebaut, mit korrigierten Blog-Links und der neuen Karte: Galerie, Teilen, Siegel, The Barn, Culloden Viaduct, Text „How the map works“). Enthält Unterseiten, Whiskery (DE, IT), alle Texte vom 28.12., „Victorian villa“ und Google-Tag mit `linker`; ohne Twixmas, Hogmanay und Weihnachtsaktion (alte Texte im Commit 65e97ce). Danach Status hier nachführen und die neuen Seiten in der Search Console anmelden.
+- **Hochgeladen am 30.12.2026 abends** durch Daniel (Control Panel, File Manager, ZIP in `public_html` hochladen, „Extract Here“). Live sind Unterseiten, Whiskery (DE, IT), alle Texte vom 28.12. und die neue Karte mit besser lesbaren Kacheln; ohne Twixmas, Hogmanay und Weihnachtsaktion (alte Texte im Commit 65e97ce). Backup vom Stand davor: `garden-park.co.uk-761a-2026-12-30.zip` im Projektordner auf E:. Noch offen: Sitemap in der Search Console neu einreichen, damit Google `/history/` und `/faq/` findet.
 - Titel/H1 der Startseite auf Suchen mit Volumen ausrichten („bed and breakfast“, Cairngorms, Unterkunft): **zuerst Vorschläge mit Daniel besprechen** (Wunsch 30.12.), Suchvolumen im Excel (Massnahme 18). Butterfly: Titel und Beschreibungen von Karte und Blog verbessern (491 Impressionen, kaum Klicks).
 - Content-Funnel (Wunsch Daniel 30.12.): Inhalte der Karte als Antworten auf Suchen nutzen (z. B. „things to do in grantown on spey“ 100–1000 pro Monat UK), Suchende abholen und zur Buchung führen. Richtung von Daniel: Einzugsgebiet 45–60 Minuten Fahrt (Speyside, Cairngorms, Nairn und Moray, Badenoch), Schottland ist Aktivurlaub. Eigene Seiten ohne Werbung, als Antwort auf Fragen wie „What to do in the Cairngorms“ oder „Where to walk in …“, Text mit Links zu den Kacheln der Karte. Wird im Chat der Karte gemacht (Zahlen aus dem Excel auf E:).
 - Google Ads: seit 30.12. ausgeschlossen garden park guest house, garden park grantown on spey, grantown on spey photos, be b, b b s, cairngorm resort (Marke ist in Google gratis weit oben).
