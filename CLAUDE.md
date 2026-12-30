@@ -78,6 +78,8 @@ Server bei twofentons (20i StackCP, Control Panel unter hosting.dwoodley.co.uk, 
 ## Offen nach dem Start (7.12.)
 
 - **Hochladen am 30.12.2026 spät abends** (Entscheid Daniel 28.12.), Paket auf E: im Ordner Live-Paket. Enthält Unterseiten, Whiskery (DE, IT), alle Texte vom 28.12., „Victorian villa“ und Google-Tag mit `linker`; ohne Twixmas, Hogmanay und Weihnachtsaktion (alte Texte im Commit 65e97ce). Danach Status hier nachführen und die neuen Seiten in der Search Console anmelden.
+- Titel/H1 der Startseite auf Suchen mit Volumen ausrichten („bed and breakfast“, Cairngorms, Unterkunft): **zuerst Vorschläge mit Daniel besprechen** (Wunsch 30.12.), Suchvolumen im Excel (Massnahme 18). Butterfly: Titel und Beschreibungen von Karte und Blog verbessern (491 Impressionen, kaum Klicks).
+- Content-Funnel (Wunsch Daniel 30.12.): Inhalte der Karte als Antworten auf Suchen nutzen (z. B. „things to do in grantown on spey“ 100–1000 pro Monat UK), Suchende abholen und zur Buchung führen.
 - Google Ads (Smart-Kampagne) ist seit 18.12. mit Analytics verknüpft, Conversion = booking_complete (Einkaufswagen, Kasse, karte_besucht nicht als Conversion).
 - Cookie-Banner (Usercentrics) kleiner und ruhiger machen, wenn irgendwie möglich (Daniel findet ihn zu mächtig).
 - `/privacy-policy/` und `/cookie-policy/` zeigen im Tab noch das alte G-Icon (weiss-grün) und das alte Design.
