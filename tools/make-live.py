@@ -82,6 +82,8 @@ left = [os.path.join(dp, f) for dp, _, fs in os.walk(OUT) for f in fs
 # Platzhalter für das alte Foto (Geschichte) darf nicht live gehen
 offen = [os.path.join(dp, f) for dp, _, fs in os.walk(OUT) for f in fs
          if f.endswith('.html') and 'photo-missing' in open(os.path.join(dp, f), encoding='utf-8').read()]
+# Blog liegt nur auf Butterfly: in der Karte darf kein Blog-Link ohne volle Adresse stehen (Fehler vom 30.12.2026)
+blog = len(re.findall(r'href=\\?["\']blog/', open(os.path.join(OUT, 'grantown-map', 'index.html'), encoding='utf-8').read()))
 zp = OUT + '.zip'
 with zipfile.ZipFile(zp, 'w', zipfile.ZIP_DEFLATED) as z:
     for dp, _, fs in os.walk(OUT):
@@ -91,3 +93,5 @@ with zipfile.ZipFile(zp, 'w', zipfile.ZIP_DEFLATED) as z:
 print('Live-Paket:', OUT, '| HTML angepasst:', n, '| noch noindex:', left or 'keine', '| ZIP:', zp)
 if offen:
     print('ACHTUNG, noch Platzhalter, nicht hochladen:', offen)
+if blog:
+    print('ACHTUNG, Karte hat', blog, 'Blog-Links ohne volle Adresse, nicht hochladen')
