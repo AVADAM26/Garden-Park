@@ -1008,6 +1008,30 @@
         .video-grid .video-stack { display: flex; flex-direction: column; gap: 18px; align-self: stretch; justify-content: space-between; }
         .video-grid .dest-media-embed { max-width: none; margin: 0; }
         .video-grid .dest-media-embed--portrait { max-width: none; }
+        .gal-h { color: #f5f5f5; font: 600 1.05rem 'Open Sans', sans-serif; margin: 6px 4px 14px; padding-bottom: 8px; border-bottom: 1px solid rgba(201,162,39,.35); }
+        .gal-h span { color: #c9a227; font-weight: 400; margin-left: 4px; }
+        .video-grid + .gal-h { margin-top: 34px; }
+        .photo-grid.dest-media-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+        .photo-grid figure { margin: 0; min-width: 0; }
+        .photo-grid .dest-media-photo { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; display: block; cursor: zoom-in; }
+        .photo-grid figcaption { color: #f5f5f5; font-size: .8rem; line-height: 1.35; margin-top: 6px; text-align: center; }
+        .photo-grid figcaption i { color: #f2c14e; font-style: normal; }
+        .gal-more { text-align: center; margin: 26px 0 4px; } .gal-more a { color: #f2c14e; }
+        .pic-lic { font-size: .72rem; line-height: 1.45; opacity: .9; margin-top: 4px; }
+        .pic-lic a, .photo-lightbox-credit a { color: #f2c14e; text-decoration: underline; }
+        .photo-lightbox-credit a { pointer-events: auto; }
+        .vid-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; }
+        .vid-share { display: block; margin: 8px auto 0; background: none; color: #f2c14e; border: 1px solid rgba(201,162,39,.7); border-radius: 20px;
+            padding: 6px 14px; font: 600 .8rem 'Open Sans', sans-serif; cursor: pointer; }
+        .vid-row .vid-share { margin: 0; }
+        .vid-share:hover { background: #c9a227; color: #1a2f1a; }
+        .video-modal-single.wide { width: min(760px, 88vw); }
+        .seal-row { display: flex; align-items: center; gap: 10px; margin: 2px 0 8px; color: #e6c35c; font-family: 'Playfair Display', serif; font-weight: 600; font-size: 1rem; }
+        .seal-row .seal { width: 56px; height: auto; flex: none; filter: drop-shadow(0 2px 4px rgba(0,0,0,.45)); }
+        .howto { max-width: 900px; margin: 14px auto 26px; }
+        .howto > div { color: #f5f5f0; line-height: 1.65; padding: 2px 18px 8px; }
+        .howto p { margin: 0 0 12px; } .howto h3 { color: #c9a227; font-family: 'Playfair Display', serif; font-size: 1.1rem; margin: 18px 0 10px; }
+        @media (max-width: 600px) { .photo-grid.dest-media-photos { grid-template-columns: repeat(2, 1fr); gap: 10px; } .video-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 12px !important; } }
         .video-grid figcaption { color: #f5f5f5; font-size: .85rem; margin-top: 6px; text-align: center; }
 
         /* NEW: Intro Section */
@@ -1464,7 +1488,7 @@
         }
         /* Lightbox — tap a destination photo to view it enlarged (not full-screen) */
         .photo-lightbox {
-            position: fixed; inset: 0; z-index: 100000;
+            position: fixed; inset: 0; z-index: 100002;
             display: none; align-items: center; justify-content: center;
             background: rgba(0, 0, 0, 0.85); padding: 24px;
             cursor: zoom-out; -webkit-tap-highlight-color: transparent;
@@ -1900,7 +1924,7 @@
       "name": "Are dolphins really visible from the Moray coast?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, really — and they have never charged an entry fee! The best location is Chanonry Point near Fortrose, where Bottlenose Dolphins are regularly spotted, especially 1.5–2 hours after low tide. Bring binoculars and be patient — the reward is worth it."
+        "text": "Yes, really — and they have never charged an entry fee! The best location is Chanonry Point near Fortrose, where Bottlenose Dolphins are regularly spotted, especially when the tide is coming in, from about 1 hour after low tide. Bring binoculars and be patient — the reward is worth it."
       }
     },
     {
@@ -1972,6 +1996,21 @@
   ]
 }
     </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "How the Grantown map works",
+  "description": "A short tour of the interactive map around Grantown-on-Spey: places, photos, tips and day trips in the Scottish Highlands.",
+  "thumbnailUrl": "https://www.garden-park.co.uk/grantown-map/media/how-the-map-works-poster-v3.jpg",
+  "uploadDate": "2026-10-31T09:00:00+00:00",
+  "duration": "PT56S",
+  "inLanguage": "en-GB",
+  "contentUrl": "https://www.garden-park.co.uk/grantown-map/media/how-the-map-works-en-v3.mp4",
+  "url": "https://www.garden-park.co.uk/grantown-map/#video=map",
+  "transcript": "Holidays in Scotland… and no idea where to start? Then let us welcome you to Grantown-on-Spey, your base in the heart of the Highlands. Pick what you love: nature, castles, coast or whisky. Tap a place to see it on the map, with photos, tips and postcode. History right on your doorstep. Our Gems: the places Sarah and Daniel love most. Ready-made day trips, stop by stop. Rain? No problem. Something for kids, walkers and cyclists. No car? We've got you covered. Your Highland adventure starts here."
+}
+    </script>
 </head>
 <body>
     <div class="container">
@@ -2015,7 +2054,7 @@
             <div class="intro-actions">
                 <button type="button" class="video-btn blog-btn" onclick="openBlog()"><span class="vb-icon">📖</span><span data-translate="blogBtn">Daniel's Blog</span></button>
                 <button type="button" class="video-btn" onclick="openMapVideo()"><span class="vb-icon">▶️</span><span data-translate="howMapWorks">How the map works</span></button>
-                <button type="button" class="video-btn" onclick="openAllVideos()"><span class="vb-icon">🎬</span><span data-translate="allVideosBtn">All videos on this page</span></button>
+                <button type="button" class="video-btn" onclick="openAllVideos()"><span class="vb-icon">🎬</span><span data-translate="allVideosBtn">All videos &amp; pictures</span></button>
                 <button class="filter-btn portal-btn-faq" id="faqBtn">❓ <span data-translate="filterFAQ">FAQ</span></button>
             </div>
         </div>
@@ -2134,6 +2173,11 @@
             <a href="#faqSection" class="jump-btn" data-faq="1">❓ <span data-translate="filterFAQ">FAQ</span></a>
         </nav>
 
+        <details class="nocar-fold howto" id="howToSection">
+            <summary><span>📄 <span data-translate="howMapWorks">How the map works</span></span></summary>
+            <div data-translate-html="howtoHtml"><p>Holidays in Scotland and no idea where to start? Welcome to Grantown-on-Spey, your base in the heart of the Highlands. The Cairngorms, Badenoch, Speyside, the Moray coast and Inverness lie around us like a star. You go out in the morning in one direction, and the next day in another.</p><p>Pick what you love, such as nature, castles, coast or whisky. Tap a place and you see the driving time from Grantown, a short description and often photos and tips.</p><h3>Three examples of what goes well together</h3><p>🏰 <strong>Castle and history.</strong> Start at <a href='#dest=cawdor' class='int-link stop-link' data-place='cawdor'>Cawdor Castle</a> (30 min), stop for a coffee at <a href='#dest=barnmilkbar' class='int-link stop-link' data-place='barnmilkbar'>The Barn by Milk Bar</a> (40 min) and continue to <a href='#dest=clavacairns' class='int-link stop-link' data-place='clavacairns'>Clava Cairns</a> and <a href='#dest=culloden' class='int-link stop-link' data-place='culloden'>Culloden</a> (50 min). And if you like Harry Potter, there is a big surprise waiting at Clava. It is not the Glenfinnan Viaduct but the <a href='#dest=cullodenviaduct' class='int-link stop-link' data-place='cullodenviaduct'>Culloden Viaduct</a>, with more arches (29 instead of 21), longer, opened three years earlier and not overcrowded. Thank us later ;-)</p><p>🥃 <strong>Castle and whisky.</strong> Visit <a href='#dest=ballindalloch' class='int-link stop-link' data-place='ballindalloch'>Ballindalloch Castle</a> (30 min), watch the coopers at the <a href='#dest=cooperage' class='int-link stop-link' data-place='cooperage'>Speyside Cooperage</a> (40 min) and finish with a tour at <a href='#dest=speyburn' class='int-link stop-link' data-place='speyburn'>Speyburn</a>.</p><p>🌊 <strong>A day at the coast.</strong> See the grey seals at <a href='#dest=portgordon' class='int-link stop-link' data-place='portgordon'>Portgordon</a> (70 min), then walk along the cliffs from <a href='#dest=aberdeenshire' class='int-link stop-link' data-place='aberdeenshire'>Cullen</a> (75 min) to <a href='#dest=bowfiddlerock' class='int-link stop-link' data-place='bowfiddlerock'>Bow Fiddle Rock</a>.</p><p>You will find more under <a href='#dayTripsSection' class='int-link' data-goto='dayTripsSection'>Day Trip Ideas</a>, or you choose up to three stops yourself with <a href='#planDayBtn' class='int-link' data-planday='1'>Plan My Day</a>. Rain, kids or no car? There are ideas for that too.</p></div>
+        </details>
+
         <div class="destinations-grid" id="destinationsGrid">
         </div>
 
@@ -2161,7 +2205,7 @@
             </details>
             <details class="lib-details" id="libCastles">
                 <summary>🏰 Castles &amp; History</summary>
-                <div class="lib-entries" id="libCastlesEntries"><div class="lib-entry"><div class="lib-entry-name">🏰 Cawdor Castle</div><div class="lib-entry-desc">Shakespeare's Macbeth castle! Beautiful gardens and historic interiors.</div><div class="lib-entry-meta">📍 IV12 5RD &nbsp;·&nbsp; 🌐 <a href="https://cawdorcastle.com" target="_blank" rel="noopener">cawdorcastle.com</a> &nbsp;·&nbsp; 🚗 ~30 min</div></div><div class="lib-entry"><div class="lib-entry-name">🏰 Ballindalloch Castle</div><div class="lib-entry-desc">"Pearl of the North" – lived-in castle with famous Highland cattle herd.</div><div class="lib-entry-meta">📍 AB37 9AX &nbsp;·&nbsp; 🌐 <a href="https://ballindallochcastle.co.uk" target="_blank" rel="noopener">ballindallochcastle.co.uk</a> &nbsp;·&nbsp; 🚗 ~30 min</div></div><div class="lib-entry"><div class="lib-entry-name">👑 Balmoral Castle</div><div class="lib-entry-desc">The Royal Family's Scottish residence. Stunning gardens and grounds.</div><div class="lib-entry-meta">📍 AB35 5TB &nbsp;·&nbsp; 🌐 <a href="https://balmoralcastle.com" target="_blank" rel="noopener">balmoralcastle.com</a> &nbsp;·&nbsp; 🚗 ~70 min</div></div><div class="lib-entry"><div class="lib-entry-name">🏰 Dunrobin Castle</div><div class="lib-entry-desc">Scotland's fairytale castle with French chateau architecture.</div><div class="lib-entry-meta">📍 KW10 6SF &nbsp;·&nbsp; 🌐 <a href="https://dunrobincastle.co.uk" target="_blank" rel="noopener">dunrobincastle.co.uk</a> &nbsp;·&nbsp; 🚗 ~100 min</div></div><div class="lib-entry"><div class="lib-entry-name">🏰 Dunnottar Castle</div><div class="lib-entry-desc">Dramatic cliff-top fortress overlooking the North Sea. One of Scotland's most iconic castles!</div><div class="lib-entry-meta">📍 AB39 2TL &nbsp;·&nbsp; 🌐 <a href="https://dunnottarcastle.co.uk" target="_blank" rel="noopener">dunnottarcastle.co.uk</a> &nbsp;·&nbsp; 🚗 ~120 min</div></div><div class="lib-entry"><div class="lib-entry-name">🏚️ Highland Folk Museum</div><div class="lib-entry-desc">Open-air museum with 35+ historic buildings. Highland life 1700s-1950s.</div><div class="lib-entry-meta">📍 PH20 1AY &nbsp;·&nbsp; ☎ <a href="tel:+441349781650">+44 1349 781 650</a> &nbsp;·&nbsp; 🚗 ~45 min</div></div><div class="lib-entry"><div class="lib-entry-name">🏛️ Inverness Castle</div><div class="lib-entry-desc">Highland capital with Victorian castle, riverside walks, and Culloden nearby.</div><div class="lib-entry-meta">📍 IV1 1HG &nbsp;·&nbsp; ☎ <a href="tel:+441463252401">+44 1463 252 401</a> &nbsp;·&nbsp; 🚗 ~50 min</div></div><div class="lib-entry"><div class="lib-entry-name">⚔️ Culloden Battlefield Visitor Centre</div><div class="lib-entry-desc">Scotland's most important battlefield. Ideal to combine with Clava Cairns or on the way to Inverness.</div><div class="lib-entry-meta">📍 IV2 5EU &nbsp;·&nbsp; ☎ <a href="tel:+441463796090">+44 1463 796 090</a> &nbsp;·&nbsp; 🚗 ~50 min</div></div><div class="lib-entry"><div class="lib-entry-name">🏰 Craigievar Castle</div><div class="lib-entry-desc">There are rumours that Walt Disney drew inspiration from this castle for the film Cinderella, though this has never been confirmed. In any case, it is well worth a visit. It is also lovely for a walk, as Craigievar is surrounded by woodland. We recommend a route straight through the Cairngorms over the Snow Roads and the return via the A941 and Dufftown. A day trip that combines well with Braemar or Castle Fraser, Ballater or the Muir of Dinnet nature reserve. On the way there or back you can stop at the Pictish Maiden Stone.</div><div class="lib-entry-meta">📍 AB33 8JF &nbsp;·&nbsp; 🌐 <a href="https://nts.org.uk/visit/places/craigievar" target="_blank" rel="noopener">nts.org.uk/visit/places/craigievar</a> &nbsp;·&nbsp; 🚗 ~125 min</div></div><div class="lib-entry"><div class="lib-entry-name">🏰 Castle Fraser</div><div class="lib-entry-desc">One of the finest castles in the region, with a wonderful tour through the interior. Those who simply want to explore the gardens and surroundings, or photograph the castle from the outside, will also be well rewarded. In the courtyard you can take a break and enjoy coffee, tea and cake. We recommend a route straight through the Cairngorms over the Snow Roads and the return via the A941 and Dufftown. A day trip that combines well with Braemar or Craigievar Castle, Ballater or the Muir of Dinnet nature reserve. On the way there or back you can stop at the Pictish Maiden Stone.</div><div class="lib-entry-meta">📍 AB51 7LD &nbsp;·&nbsp; 🌐 <a href="https://nts.org.uk/visit/places/castle-fraser" target="_blank" rel="noopener">nts.org.uk/visit/places/castle-fraser</a> &nbsp;·&nbsp; 🚗 ~140 min</div></div><div class="lib-entry"><div class="lib-entry-name">⛪ Pluscarden Abbey</div><div class="lib-entry-desc">Founded in 1230, Pluscarden Abbey is one of the few medieval monasteries in Britain still home to a community of monks. Surrounded by peaceful countryside, it offers visitors a tranquil and reflective atmosphere. The abbey's beautiful architecture and gardens make it a rewarding place to explore. Visitors are welcome to attend services and experience a centuries-old monastic tradition. One way, drive the Dava A940, then turn right towards Dallas Dhu, a historic distillery, and continue on the B9010 back towards Grantown. Alternatively, you can take the road to Bridge of Lossie on the B9010 and continue via Upper Knockando, then turn onto the B9102 towards Tulchan Estates and Grantown-on-Spey.</div><div class="lib-entry-meta">📍 IV30 8TZ &nbsp;·&nbsp; 🌐 <a href="https://pluscardenabbey.org" target="_blank" rel="noopener">pluscardenabbey.org</a> &nbsp;·&nbsp; 🚗 ~45–60 min</div></div><div class="lib-entry"><div class="lib-entry-name">🏰 Fort George</div><div class="lib-entry-desc">One of the most impressive artillery fortresses in Europe. Built after the Jacobite Rising of 1745. Still an active military site. Excellent museum and panoramic views across the Moray Firth.</div><div class="lib-entry-meta">📍 IV2 7TD &nbsp;·&nbsp; 🌐 <a href="https://historicenvironment.scot/visit-a-place/places/fort-george/" target="_blank" rel="noopener">historicenvironment.scot/visit-a-place/places/fort-george/</a> &nbsp;·&nbsp; 🚗 ~50 min</div></div></div>
+                <div class="lib-entries" id="libCastlesEntries"><div class="lib-entry"><div class="lib-entry-name">🏰 Cawdor Castle</div><div class="lib-entry-desc">Shakespeare's Macbeth castle! Beautiful gardens and historic interiors.</div><div class="lib-entry-meta">📍 IV12 5RD &nbsp;·&nbsp; 🌐 <a href="https://cawdorcastle.com" target="_blank" rel="noopener">cawdorcastle.com</a> &nbsp;·&nbsp; 🚗 ~30 min</div></div><div class="lib-entry"><div class="lib-entry-name">🏰 Ballindalloch Castle</div><div class="lib-entry-desc">"Pearl of the North" – lived-in castle with famous Highland cattle herd.</div><div class="lib-entry-meta">📍 AB37 9AX &nbsp;·&nbsp; 🌐 <a href="https://ballindallochcastle.co.uk" target="_blank" rel="noopener">ballindallochcastle.co.uk</a> &nbsp;·&nbsp; 🚗 ~30 min</div></div><div class="lib-entry"><div class="lib-entry-name">👑 Balmoral Castle</div><div class="lib-entry-desc">The Royal Family's Scottish residence. Stunning gardens and grounds.</div><div class="lib-entry-meta">📍 AB35 5TB &nbsp;·&nbsp; 🌐 <a href="https://balmoralcastle.com" target="_blank" rel="noopener">balmoralcastle.com</a> &nbsp;·&nbsp; 🚗 ~70 min</div></div><div class="lib-entry"><div class="lib-entry-name">🏰 Dunrobin Castle</div><div class="lib-entry-desc">Scotland's fairytale castle with French chateau architecture.</div><div class="lib-entry-meta">📍 KW10 6SF &nbsp;·&nbsp; 🌐 <a href="https://dunrobincastle.co.uk" target="_blank" rel="noopener">dunrobincastle.co.uk</a> &nbsp;·&nbsp; 🚗 ~100 min</div></div><div class="lib-entry"><div class="lib-entry-name">🏰 Dunnottar Castle</div><div class="lib-entry-desc">Dramatic cliff-top fortress overlooking the North Sea. One of Scotland's most iconic castles!</div><div class="lib-entry-meta">📍 AB39 2TL &nbsp;·&nbsp; 🌐 <a href="https://dunnottarcastle.co.uk" target="_blank" rel="noopener">dunnottarcastle.co.uk</a> &nbsp;·&nbsp; 🚗 ~120 min</div></div><div class="lib-entry"><div class="lib-entry-name">🏚️ Highland Folk Museum</div><div class="lib-entry-desc">Open-air museum with 35+ historic buildings. Highland life 1700s-1950s.</div><div class="lib-entry-meta">📍 PH20 1AY &nbsp;·&nbsp; ☎ <a href="tel:+441349781650">+44 1349 781 650</a> &nbsp;·&nbsp; 🚗 ~45 min</div></div><div class="lib-entry"><div class="lib-entry-name">🏛️ Inverness Castle</div><div class="lib-entry-desc">Highland capital with Victorian castle, riverside walks, and Culloden nearby.</div><div class="lib-entry-meta">📍 IV1 1HG &nbsp;·&nbsp; ☎ <a href="tel:+441463252401">+44 1463 252 401</a> &nbsp;·&nbsp; 🚗 ~50 min</div></div><div class="lib-entry"><div class="lib-entry-name">🚂 Culloden Viaduct</div><div class="lib-entry-desc">If you like Harry Potter, there is a big surprise waiting here. It is not the Glenfinnan Viaduct but the Culloden Viaduct, with more arches (29 instead of 21), longer, opened three years earlier and not overcrowded. Thank us later ;-)</div><div class="lib-entry-meta">📍 IV2 5EJ &nbsp;·&nbsp; 🚗 ~50 min</div></div><div class="lib-entry"><div class="lib-entry-name">⚔️ Culloden Battlefield Visitor Centre</div><div class="lib-entry-desc">Scotland's most important battlefield. Ideal to combine with Clava Cairns or on the way to Inverness.</div><div class="lib-entry-meta">📍 IV2 5EU &nbsp;·&nbsp; ☎ <a href="tel:+441463796090">+44 1463 796 090</a> &nbsp;·&nbsp; 🚗 ~50 min</div></div><div class="lib-entry"><div class="lib-entry-name">🏰 Craigievar Castle</div><div class="lib-entry-desc">There are rumours that Walt Disney drew inspiration from this castle for the film Cinderella, though this has never been confirmed. In any case, it is well worth a visit. It is also lovely for a walk, as Craigievar is surrounded by woodland. We recommend a route straight through the Cairngorms over the Snow Roads and the return via the A941 and Dufftown. A day trip that combines well with Braemar or Castle Fraser, Ballater or the Muir of Dinnet nature reserve. On the way there or back you can stop at the Pictish Maiden Stone.</div><div class="lib-entry-meta">📍 AB33 8JF &nbsp;·&nbsp; 🌐 <a href="https://nts.org.uk/visit/places/craigievar" target="_blank" rel="noopener">nts.org.uk/visit/places/craigievar</a> &nbsp;·&nbsp; 🚗 ~125 min</div></div><div class="lib-entry"><div class="lib-entry-name">🏰 Castle Fraser</div><div class="lib-entry-desc">One of the finest castles in the region, with a wonderful tour through the interior. Those who simply want to explore the gardens and surroundings, or photograph the castle from the outside, will also be well rewarded. In the courtyard you can take a break and enjoy coffee, tea and cake. We recommend a route straight through the Cairngorms over the Snow Roads and the return via the A941 and Dufftown. A day trip that combines well with Braemar or Craigievar Castle, Ballater or the Muir of Dinnet nature reserve. On the way there or back you can stop at the Pictish Maiden Stone.</div><div class="lib-entry-meta">📍 AB51 7LD &nbsp;·&nbsp; 🌐 <a href="https://nts.org.uk/visit/places/castle-fraser" target="_blank" rel="noopener">nts.org.uk/visit/places/castle-fraser</a> &nbsp;·&nbsp; 🚗 ~140 min</div></div><div class="lib-entry"><div class="lib-entry-name">⛪ Pluscarden Abbey</div><div class="lib-entry-desc">Founded in 1230, Pluscarden Abbey is one of the few medieval monasteries in Britain still home to a community of monks. Surrounded by peaceful countryside, it offers visitors a tranquil and reflective atmosphere. The abbey's beautiful architecture and gardens make it a rewarding place to explore. Visitors are welcome to attend services and experience a centuries-old monastic tradition. One way, drive the Dava A940, then turn right towards Dallas Dhu, a historic distillery, and continue on the B9010 back towards Grantown. Alternatively, you can take the road to Bridge of Lossie on the B9010 and continue via Upper Knockando, then turn onto the B9102 towards Tulchan Estates and Grantown-on-Spey.</div><div class="lib-entry-meta">📍 IV30 8TZ &nbsp;·&nbsp; 🌐 <a href="https://pluscardenabbey.org" target="_blank" rel="noopener">pluscardenabbey.org</a> &nbsp;·&nbsp; 🚗 ~45–60 min</div></div><div class="lib-entry"><div class="lib-entry-name">🏰 Fort George</div><div class="lib-entry-desc">One of the most impressive artillery fortresses in Europe. Built after the Jacobite Rising of 1745. Still an active military site. Excellent museum and panoramic views across the Moray Firth.</div><div class="lib-entry-meta">📍 IV2 7TD &nbsp;·&nbsp; 🌐 <a href="https://historicenvironment.scot/visit-a-place/places/fort-george/" target="_blank" rel="noopener">historicenvironment.scot/visit-a-place/places/fort-george/</a> &nbsp;·&nbsp; 🚗 ~50 min</div></div></div>
             </details>
             <details class="lib-details" id="libMystic">
                 <summary>🔮 Mystic &amp; Ancient</summary>
@@ -2169,7 +2213,7 @@
             </details>
             <details class="lib-details" id="libCoast">
                 <summary>🌊 Coast &amp; Villages</summary>
-                <div class="lib-entries" id="libCoastEntries"><div class="lib-entry"><div class="lib-entry-name">⛵ Fort Augustus</div><div class="lib-entry-desc">Charming village where Caledonian Canal meets Loch Ness. Watch boats navigate the locks, spot dolphins, visit the Abbey.</div><div class="lib-entry-meta">🚗 ~60 min</div></div><div class="lib-entry"><div class="lib-entry-name">🏖️ Moray Coast</div><div class="lib-entry-desc">Dolphins, dramatic cliffs and charming fishing villages. Do not miss Bow Fiddle Rock! Enjoy a scenic walk from Portknockie to Cullen and back, taking in the spectacular Bow Fiddle Rock along the way. Parking at AB56 4NN.</div><div class="lib-entry-meta">🚗 ~45 min</div></div><div class="lib-entry"><div class="lib-entry-name">⛵ Findhorn</div><div class="lib-entry-desc">Picturesque fishing village with beaches, yacht club and eco-community. Also great for seal watching!</div><div class="lib-entry-meta">🚗 ~45 min</div></div><div class="lib-entry"><div class="lib-entry-name">🏖️ Cullen Beach</div><div class="lib-entry-desc">Walk the Cullen coastal path to Portknockie and back. A scenic 3 km cliff walk connects Cullen Beach to the impressive Bow Fiddle Rock, a natural sea arch. Afterwards, why not try a Cullen Skink in one of the local restaurants? A lovely day out for a leisurely and relaxing walk along the sea.</div><div class="lib-entry-meta">📍 AB56 4WB &nbsp;·&nbsp; 🚗 ~75 min</div></div><div class="lib-entry"><div class="lib-entry-name">🎣 Findochty</div><div class="lib-entry-desc">Charming fishing village on the Moray Firth with colourful harbour.</div><div class="lib-entry-meta">🚗 ~70 min</div></div><div class="lib-entry"><div class="lib-entry-name">⛴️ Nigg Ferry Terminal</div><div class="lib-entry-desc">Historic ferry crossing the Cromarty Firth. Perfect for combining Dunrobin Castle and Chanonry Point in one day trip!</div><div class="lib-entry-meta">🚗 ~70 min</div></div></div>
+                <div class="lib-entries" id="libCoastEntries"><div class="lib-entry"><div class="lib-entry-name">⛵ Fort Augustus</div><div class="lib-entry-desc">Charming village where Caledonian Canal meets Loch Ness. Watch boats navigate the locks and visit the Abbey.</div><div class="lib-entry-meta">🚗 ~60 min</div></div><div class="lib-entry"><div class="lib-entry-name">🏖️ Moray Coast</div><div class="lib-entry-desc">Dolphins, dramatic cliffs and charming fishing villages. Do not miss Bow Fiddle Rock! Enjoy a scenic walk from Portknockie to Cullen and back, taking in the spectacular Bow Fiddle Rock along the way. Parking at AB56 4NN.</div><div class="lib-entry-meta">🚗 ~45 min</div></div><div class="lib-entry"><div class="lib-entry-name">⛵ Findhorn</div><div class="lib-entry-desc">Picturesque fishing village with beaches, yacht club and eco-community. Also great for seal watching!</div><div class="lib-entry-meta">🚗 ~45 min</div></div><div class="lib-entry"><div class="lib-entry-name">🏖️ Cullen Beach</div><div class="lib-entry-desc">Walk the Cullen coastal path to Portknockie and back. A scenic 3 km cliff walk connects Cullen Beach to the impressive Bow Fiddle Rock, a natural sea arch. Afterwards, why not try a Cullen Skink in one of the local restaurants? A lovely day out for a leisurely and relaxing walk along the sea.</div><div class="lib-entry-meta">📍 AB56 4WB &nbsp;·&nbsp; 🚗 ~75 min</div></div><div class="lib-entry"><div class="lib-entry-name">🎣 Findochty</div><div class="lib-entry-desc">Charming fishing village on the Moray Firth with colourful harbour.</div><div class="lib-entry-meta">🚗 ~70 min</div></div><div class="lib-entry"><div class="lib-entry-name">⛴️ Nigg Ferry Terminal</div><div class="lib-entry-desc">Historic ferry crossing the Cromarty Firth. Perfect for combining Dunrobin Castle and Chanonry Point in one day trip!</div><div class="lib-entry-meta">🚗 ~70 min</div></div></div>
             </details>
             <details class="lib-details" id="libFamily">
                 <summary>👨‍👩‍👧 Family Fun</summary>
@@ -2181,7 +2225,7 @@
             </details>
             <details class="lib-details" id="libRestaurant">
                 <summary>🍽️ Restaurants &amp; Bistros</summary>
-                <div class="lib-entries" id="libRestaurantEntries"><div class="lib-entry"><div class="lib-entry-name">🍽️ Crown &amp; Anchor Inn</div><div class="lib-entry-desc">Findhorn – Classic pub with great food. Perfect stop after beach walks.</div><div class="lib-entry-meta">📍 IV36 3YF &nbsp;·&nbsp; ☎ <a href="tel:+441309690243">+44 1309 690 243</a> &nbsp;·&nbsp; 🚗 ~45 min</div></div><div class="lib-entry"><div class="lib-entry-name">🥪 The Captain's Table</div><div class="lib-entry-desc">Findhorn – Ideal for snacks and light bites by the harbour.</div><div class="lib-entry-meta">📍 IV36 3YE &nbsp;·&nbsp; ☎ <a href="tel:+441309690633">+44 1309 690 633</a> &nbsp;·&nbsp; 🚗 ~45 min</div></div><div class="lib-entry"><div class="lib-entry-name">🍺 Cawdor Tavern</div><div class="lib-entry-desc">Right by Cawdor Castle – Traditional Scottish pub with hearty meals.</div><div class="lib-entry-meta">📍 IV12 5XP &nbsp;·&nbsp; ☎ <a href="tel:+441667404777">+44 1667 404 777</a> &nbsp;·&nbsp; 🚗 ~30 min</div></div><div class="lib-entry"><div class="lib-entry-name">🍽️ The Boathouse Lochside</div><div class="lib-entry-desc">Fort Augustus – Lochside restaurant with stunning Loch Ness views.</div><div class="lib-entry-meta">📍 PH32 4BJ &nbsp;·&nbsp; ☎ <a href="tel:+441320366682">+44 1320 366 682</a> &nbsp;·&nbsp; 🚗 ~60 min</div></div><div class="lib-entry"><div class="lib-entry-name">🎻 Fiddler's</div><div class="lib-entry-desc">Drumnadrochit – Excellent reputation, mid-Loch Ness location.</div><div class="lib-entry-meta">📍 IV63 6UU &nbsp;·&nbsp; ☎ <a href="tel:+441456450678">+44 1456 450 678</a> &nbsp;·&nbsp; 🚗 ~60 min</div></div><div class="lib-entry"><div class="lib-entry-name">⚓ The Admirals</div><div class="lib-entry-desc">Findochty – Fresh seafood in a charming fishing village setting.</div><div class="lib-entry-meta">📍 AB56 4QA &nbsp;·&nbsp; ☎ <a href="tel:+441542780488">+44 1542 780 488</a> &nbsp;·&nbsp; 🚗 ~70 min</div></div><div class="lib-entry"><div class="lib-entry-name">🛏️ The Ship Inn</div><div class="lib-entry-desc">Stonehaven – The Captain's Table at Ship Inn. Historic harbour inn with great food and rooms with sea views.</div><div class="lib-entry-meta">📍 AB39 2JY &nbsp;·&nbsp; ☎ <a href="tel:+441569762617">+44 1569 762 617</a> &nbsp;·&nbsp; 🚗 ~120 min</div></div><div class="lib-entry"><div class="lib-entry-name">🍽️ Anderson's Restaurant</div><div class="lib-entry-desc">Excellent evening restaurant in Boat of Garten. Italian influences but much more than Italian cuisine. Strong focus on ingredient quality and atmosphere.</div><div class="lib-entry-meta">📍 PH24 3BN &nbsp;·&nbsp; 🌐 <a href="https://andersonsrestaurant.co.uk" target="_blank" rel="noopener">andersonsrestaurant.co.uk</a> &nbsp;·&nbsp; 🚗 ~12 min</div></div><div class="lib-entry"><div class="lib-entry-name">🍽️ Andersons at The Avenue</div><div class="lib-entry-desc">Restaurant on Seafield Avenue in Grantown-on-Spey and part of Anderson's in Boat of Garten. A hint of Italy in the middle of Grantown-on-Spey. 💡 Please call or book online. Simply walking in will make it very hard to get a table.</div><div class="lib-entry-meta">📍 PH26 3JF &nbsp;·&nbsp; ☎ <a href="tel:+441479816709">+44 1479 816709</a> &nbsp;·&nbsp; 🌐 <a href="https://andersonsattheavenue.co.uk" target="_blank" rel="noopener">andersonsattheavenue.co.uk</a> &nbsp;·&nbsp; 🚗 ~2 min</div></div><div class="lib-entry"><div class="lib-entry-name">☕ Osprey Coffee House</div><div class="lib-entry-desc">Dog friendly café. Ideal stop when exploring Aviemore or Boat of Garten.</div><div class="lib-entry-meta">🚗 ~30 min</div></div><div class="lib-entry"><div class="lib-entry-name">🏪 House of Bruar</div><div class="lib-entry-desc">One of Scotland's most famous country stores. Luxury food hall, Scottish products, gifts, clothing and excellent café facilities. Sarah and Daniel absolutely love the butter croissants.</div><div class="lib-entry-meta">📍 PH18 5TW &nbsp;·&nbsp; 🌐 <a href="https://houseofbruar.com" target="_blank" rel="noopener">houseofbruar.com</a> &nbsp;·&nbsp; 🚗 ~60 min</div></div></div>
+                <div class="lib-entries" id="libRestaurantEntries"><div class="lib-entry"><div class="lib-entry-name">🍽️ Crown &amp; Anchor Inn</div><div class="lib-entry-desc">Findhorn – Classic pub with great food. Perfect stop after beach walks.</div><div class="lib-entry-meta">📍 IV36 3YF &nbsp;·&nbsp; ☎ <a href="tel:+441309690243">+44 1309 690 243</a> &nbsp;·&nbsp; 🚗 ~45 min</div></div><div class="lib-entry"><div class="lib-entry-name">🥪 The Captain's Table</div><div class="lib-entry-desc">Findhorn – Ideal for snacks and light bites by the harbour.</div><div class="lib-entry-meta">📍 IV36 3YE &nbsp;·&nbsp; ☎ <a href="tel:+441309690633">+44 1309 690 633</a> &nbsp;·&nbsp; 🚗 ~45 min</div></div><div class="lib-entry"><div class="lib-entry-name">☕ The Barn by Milk Bar</div><div class="lib-entry-desc"><span class="seal-row"><img class="seal" src="media/approved-daniel.webp" alt="" width="56" height="54" loading="lazy" decoding="async"><span>Daniel approved</span></span>Croy – A lovely café for a stop between Cawdor Castle and Clava Cairns or Culloden. Several of our Guests recommended it, so I went there myself with a group of eight. It was top!</div><div class="lib-entry-meta">📍 IV2 5PD &nbsp;·&nbsp; 🌐 <a href="https://facebook.com/byMilkBar" target="_blank" rel="noopener">facebook.com/byMilkBar</a> &nbsp;·&nbsp; 🚗 ~40 min</div></div><div class="lib-entry"><div class="lib-entry-name">🍺 Cawdor Tavern</div><div class="lib-entry-desc">Right by Cawdor Castle – Traditional Scottish pub with hearty meals.</div><div class="lib-entry-meta">📍 IV12 5XP &nbsp;·&nbsp; ☎ <a href="tel:+441667404777">+44 1667 404 777</a> &nbsp;·&nbsp; 🚗 ~30 min</div></div><div class="lib-entry"><div class="lib-entry-name">🍽️ The Boathouse Lochside</div><div class="lib-entry-desc">Fort Augustus – Lochside restaurant with stunning Loch Ness views.</div><div class="lib-entry-meta">📍 PH32 4BJ &nbsp;·&nbsp; ☎ <a href="tel:+441320366682">+44 1320 366 682</a> &nbsp;·&nbsp; 🚗 ~60 min</div></div><div class="lib-entry"><div class="lib-entry-name">🎻 Fiddler's</div><div class="lib-entry-desc">Drumnadrochit – Excellent reputation, mid-Loch Ness location.</div><div class="lib-entry-meta">📍 IV63 6UU &nbsp;·&nbsp; ☎ <a href="tel:+441456450678">+44 1456 450 678</a> &nbsp;·&nbsp; 🚗 ~60 min</div></div><div class="lib-entry"><div class="lib-entry-name">⚓ The Admirals</div><div class="lib-entry-desc">Findochty – Fresh seafood in a charming fishing village setting.</div><div class="lib-entry-meta">📍 AB56 4QA &nbsp;·&nbsp; ☎ <a href="tel:+441542780488">+44 1542 780 488</a> &nbsp;·&nbsp; 🚗 ~70 min</div></div><div class="lib-entry"><div class="lib-entry-name">🛏️ The Ship Inn</div><div class="lib-entry-desc">Stonehaven – The Captain's Table at Ship Inn. Historic harbour inn with great food and rooms with sea views.</div><div class="lib-entry-meta">📍 AB39 2JY &nbsp;·&nbsp; ☎ <a href="tel:+441569762617">+44 1569 762 617</a> &nbsp;·&nbsp; 🚗 ~120 min</div></div><div class="lib-entry"><div class="lib-entry-name">🍽️ Anderson's Restaurant</div><div class="lib-entry-desc">Excellent evening restaurant in Boat of Garten. Italian influences but much more than Italian cuisine. Strong focus on ingredient quality and atmosphere.</div><div class="lib-entry-meta">📍 PH24 3BN &nbsp;·&nbsp; 🌐 <a href="https://andersonsrestaurant.co.uk" target="_blank" rel="noopener">andersonsrestaurant.co.uk</a> &nbsp;·&nbsp; 🚗 ~12 min</div></div><div class="lib-entry"><div class="lib-entry-name">🍽️ Andersons at The Avenue</div><div class="lib-entry-desc">Restaurant on Seafield Avenue in Grantown-on-Spey and part of Anderson's in Boat of Garten. A hint of Italy in the middle of Grantown-on-Spey. 💡 Please call or book online. Simply walking in will make it very hard to get a table.</div><div class="lib-entry-meta">📍 PH26 3JF &nbsp;·&nbsp; ☎ <a href="tel:+441479816709">+44 1479 816709</a> &nbsp;·&nbsp; 🌐 <a href="https://andersonsattheavenue.co.uk" target="_blank" rel="noopener">andersonsattheavenue.co.uk</a> &nbsp;·&nbsp; 🚗 ~2 min</div></div><div class="lib-entry"><div class="lib-entry-name">☕ Osprey Coffee House</div><div class="lib-entry-desc">Dog friendly café. Ideal stop when exploring Aviemore or Boat of Garten.</div><div class="lib-entry-meta">🚗 ~30 min</div></div><div class="lib-entry"><div class="lib-entry-name">🏪 House of Bruar</div><div class="lib-entry-desc">One of Scotland's most famous country stores. Luxury food hall, Scottish products, gifts, clothing and excellent café facilities. Sarah and Daniel absolutely love the butter croissants.</div><div class="lib-entry-meta">📍 PH18 5TW &nbsp;·&nbsp; 🌐 <a href="https://houseofbruar.com" target="_blank" rel="noopener">houseofbruar.com</a> &nbsp;·&nbsp; 🚗 ~60 min</div></div></div>
             </details>
             <details class="lib-details" id="libWhisky">
                 <summary>🥃 Speyside Whisky Map</summary>
@@ -2223,7 +2267,7 @@
                 <p data-translate="trip1Desc">Watch dolphins at Chanonry Point, visit Glenmorangie distillery, and if time allows, take the Nigg Ferry.</p>
                 <h4 data-translate="route">Route:</h4>
                 <ul>
-                    <li class="stop-link" data-place="chanonrypoint" tabindex="0" role="link">🐬 <span data-translate="trip1Stop1">Chanonry Point – Dolphin watching (best 1.5-2h after low tide)</span></li>
+                    <li class="stop-link" data-place="chanonrypoint" tabindex="0" role="link">🐬 <span data-translate="trip1Stop1">Chanonry Point – Dolphin watching (best when the tide is coming in, from about 1 hour after low tide)</span></li>
                     <li class="stop-link" data-place="glenmorangie" tabindex="0" role="link">⚗️ <span data-translate="trip1Stop2">Glenmorangie – Famous Highland distillery tour</span></li>
                     <li class="stop-link" data-place="niggferry" tabindex="0" role="link">⛴️ <span data-translate="trip1Stop3">Nigg Ferry – Historic 2-car ferry (if time allows)</span></li>
                     <li class="stop-link" data-place="dunrobin" tabindex="0" role="link">🏰 <span data-translate="trip1Stop4">Optional: Dunrobin Castle – fairytale castle</span></li>
@@ -2365,6 +2409,7 @@
                 <p class="warning">💡 <span data-translate="trip6Note">From late May until mid-August, daylight often lasts until around 22:45, making evening dining and scenic drives particularly enjoyable.</span></p>
                 <p class="warning">⚠️ <span data-translate="tripNote">Note: Please check opening hours, tour times, and availability before visiting. Phone numbers and websites are provided for direct planning.</span></p>
                 <div class="dest-media-embed dest-media-embed--portrait trip-video yt-facade" role="button" tabindex="0" aria-label="Play video: Whiskery Tour with Daniel" data-yt="C3jMl2Hg6jk" data-title="Whisky, History &amp; the Scottish Highlands – A Whisky Tour with Daniel" onclick="event.stopPropagation();ytPlay(this);" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();ytPlay(this);}"><img src="https://i.ytimg.com/vi/C3jMl2Hg6jk/hqdefault.jpg" alt="Whiskery Tour with Daniel" loading="lazy" decoding="async"><span class="yt-play" aria-hidden="true"></span></div>
+                <div class="vid-row"><button type="button" class="vid-share" data-key="C3jMl2Hg6jk" data-title="Whiskery Tour with Daniel" onclick="event.stopPropagation();shareVideo(this);">🔗 <span data-translate="shareBtn">Share</span></button></div>
             </div>
 
             <!-- Ginery -->
@@ -2469,7 +2514,7 @@
         <!-- FAQ Section -->
         <section class="faq-section" id="faqSection" aria-label="Frequently Asked Questions">
             <h2 data-translate="faqTitle">❓ Frequently Asked Questions</h2>
-            <div id="faqContent"><details class="faq-item" id="faq-item-mortimers"><summary>Where can I buy outdoor gear such as hiking boots, waterproof jackets or other equipment in the Cairngorms?</summary><div class="faq-answer">In Grantown-on-Spey, we highly recommend <a href="#fishing" class="int-link" data-goto="fishing">Mortimers</a>. They stock a great selection of high-quality outdoor clothing, walking boots and equipment, and their knowledgeable staff are always happy to offer advice. Mortimers has been serving outdoor and fishing enthusiasts in Speyside for over 50 years. If you are looking for good value, Mountain Warehouse Aviemore is another excellent option, offering a wide range of outdoor clothing and equipment at very competitive prices.</div></details><details class="faq-item" id="faq-item-0"><summary>Why is Grantown-on-Spey such a good base for exploring the Highlands?</summary><div class="faq-answer">Grantown sits in the centre of multiple regions. Guests can easily make star-shaped day trips into Speyside, the Cairngorms, Moray Coast, Inverness area, Strathspey and Aberdeenshire. Many highlights are reachable within 20–50 minutes. Every day can offer completely different scenery and experiences.</div></details><details class="faq-item" id="faq-item-1"><summary>How far is Inverness from Grantown-on-Spey?</summary><div class="faq-answer">Approximately 50 minutes by car. You can reach Inverness either via Nairn or via the A9. Public transport is also available — regular buses connect Grantown-on-Spey and Inverness.</div></details><details class="faq-item" id="faq-item-2"><summary>What should you not miss in the region?</summary><div class="faq-answer">If time is limited, we recommend combining Inverness, Loch Ness and Speyside. This gives you the historic Highland capital, the famous Loch Ness landscape and the world-famous whisky region of Speyside — a perfect mix of culture, nature and history.</div></details><details class="faq-item" id="faq-item-3"><summary>Is Nairn worth a visit?</summary><div class="faq-answer">Absolutely. Nairn has one of the finest sandy beaches in the region, a pleasant promenade and several cosy cafés. On a clear day the views across the Moray Firth are spectacular, and with a little luck you might even spot dolphins from the shore.</div></details><details class="faq-item" id="faq-item-4"><summary>Where is the best whisky in Scotland?</summary><div class="faq-answer">Who knows? That was not very funny, was it? 😉 The truth is nobody can answer that question. Scotland has more than 140 distilleries and everyone has different tastes. You may love a smoky island whisky or perhaps you are completely new to whisky. If so, Speyside is one of the best places to begin. Why not stay with us and explore more than 50 distilleries throughout Speyside and Strathspey? A wonderful adventure for whisky lovers and future whisky lovers alike.</div></details><details class="faq-item" id="faq-item-5"><summary>Why is food quality important at Garden Park?</summary><div class="faq-answer">Daniel and Sarah believe that a great breakfast sets the tone for a great day. At Garden Park they use 100% juice, pasture-raised eggs where possible, and locally sourced produce. Quality at Garden Park is a conviction, not just a compliance box to tick. They are proud holders of the Green Tourism Gold Award.</div></details><details class="faq-item" id="faq-item-6"><summary>Do you have EV charging?</summary><div class="faq-answer">Yes. Garden Park Guest House has an EV charging station located in the car park. Guests can activate it easily using the relevant charging app. The charger has been in use since 2022.</div></details><details class="faq-item" id="faq-item-7"><summary>Can we walk to restaurants and shops?</summary><div class="faq-answer">Yes. Garden Park is located in a quiet side street. The town centre is approximately 2 minutes away on foot. All restaurants can be reached within 1–10 minutes walking distance. Several are less than 4 minutes away.</div></details><details class="faq-item" id="faq-item-8"><summary>Do you offer vegan breakfast options?</summary><div class="faq-answer">Yes. Fresh vegetarian and vegan options are available every day.</div></details><details class="faq-item" id="faq-item-9"><summary>How far is the River Spey?</summary><div class="faq-answer">Approximately 7–9 minutes on foot. The walk leads through beautiful Anagach Woods — home to red squirrels, deer and a variety of woodland birds.</div></details><details class="faq-item" id="faq-item-10"><summary>Can we complete the Speyside Malt Whisky Trail in one day?</summary><div class="faq-answer">Of course you can do the Speyside Malt Whisky Trail in one day. The real question is: will you remember it the next day? 😄 With so many distilleries, visitor centres and tastings, time flies. Our advice: visit fewer distilleries and enjoy each one more. Daniel also offers a driver service for up to 4 people on request. As dates fill up quickly, especially in peak season, booking at least 6 weeks in advance is recommended.</div></details><details class="faq-item" id="faq-item-11"><summary>Are dolphins really visible from the Moray coast?</summary><div class="faq-answer">Yes, really — and they have never charged an entry fee! The best location is Chanonry Point near Fortrose, where Bottlenose Dolphins are regularly spotted, especially 1.5–2 hours after low tide. Bring binoculars and be patient — the reward is worth it.</div></details><details class="faq-item" id="faq-item-12"><summary>Where can I find the official government website to apply for a UK ETA?</summary><div class="faq-answer">To avoid third-party scam sites or unnecessary extra processing fees, you should only apply through official UK government channels. You have two options: apply online directly on the official UK government website at <a href="https://www.gov.uk/eta/apply" target="_blank" rel="noopener">gov.uk/eta/apply</a>, or use the official 'UK ETA' app (Apple App Store and Google Play Store), which lets you easily scan your passport's biometric chip and your face. Important: the official UK ETA application costs £20. Always check that the website address ends exactly in .gov.uk — independent websites often look identical to official government pages but charge large hidden fees on top of the standard rate.</div></details><details class="faq-item" id="faq-item-13"><summary>Can you pour whisky straight from the tap here?</summary><div class="faq-answer">We did ask, but the distilleries thought the idea was a little too generous. 😉 The good news is that Speyside is practically on the doorstep — with world-famous distilleries such as Glenfiddich, Macallan and Aberlour. A distillery tour is worthwhile even for Guests who do not normally drink whisky.</div></details><details class="faq-item" id="faq-item-14"><summary>Where does the Highlands wilderness actually begin?</summary><div class="faq-answer">Roughly where your phone decides it has done enough work for the day. 😄 In truth, from here you are quickly among some of the finest landscapes in the Highlands. Around Inverness, the Cairngorms National Park and the Moray coast, walking trails, viewpoints and plenty of fresh air await.</div></details></div>
+            <div id="faqContent"><details class="faq-item" id="faq-item-mortimers"><summary>Where can I buy outdoor gear such as hiking boots, waterproof jackets or other equipment in the Cairngorms?</summary><div class="faq-answer">In Grantown-on-Spey, we highly recommend <a href="#fishing" class="int-link" data-goto="fishing">Mortimers</a>. They stock a great selection of high-quality outdoor clothing, walking boots and equipment, and their knowledgeable staff are always happy to offer advice. Mortimers has been serving outdoor and fishing enthusiasts in Speyside for over 50 years. If you are looking for good value, Mountain Warehouse Aviemore is another excellent option, offering a wide range of outdoor clothing and equipment at very competitive prices.</div></details><details class="faq-item" id="faq-item-0"><summary>Why is Grantown-on-Spey such a good base for exploring the Highlands?</summary><div class="faq-answer">Grantown sits in the centre of multiple regions. Guests can easily make star-shaped day trips into Speyside, the Cairngorms, Moray Coast, Inverness area, Strathspey and Aberdeenshire. Many highlights are reachable within 20–50 minutes. Every day can offer completely different scenery and experiences.</div></details><details class="faq-item" id="faq-item-1"><summary>How far is Inverness from Grantown-on-Spey?</summary><div class="faq-answer">Approximately 50 minutes by car. You can reach Inverness either via Nairn or via the A9. Public transport is also available — regular buses connect Grantown-on-Spey and Inverness.</div></details><details class="faq-item" id="faq-item-2"><summary>What should you not miss in the region?</summary><div class="faq-answer">If time is limited, we recommend combining Inverness, Loch Ness and Speyside. This gives you the historic Highland capital, the famous Loch Ness landscape and the world-famous whisky region of Speyside — a perfect mix of culture, nature and history.</div></details><details class="faq-item" id="faq-item-3"><summary>Is Nairn worth a visit?</summary><div class="faq-answer">Absolutely. Nairn has one of the finest sandy beaches in the region, a pleasant promenade and several cosy cafés. On a clear day the views across the Moray Firth are spectacular, and with a little luck you might even spot dolphins from the shore.</div></details><details class="faq-item" id="faq-item-4"><summary>Where is the best whisky in Scotland?</summary><div class="faq-answer">Who knows? That was not very funny, was it? 😉 The truth is nobody can answer that question. Scotland has more than 140 distilleries and everyone has different tastes. You may love a smoky island whisky or perhaps you are completely new to whisky. If so, Speyside is one of the best places to begin. Why not stay with us and explore more than 50 distilleries throughout Speyside and Strathspey? A wonderful adventure for whisky lovers and future whisky lovers alike.</div></details><details class="faq-item" id="faq-item-5"><summary>Why is food quality important at Garden Park?</summary><div class="faq-answer">Daniel and Sarah believe that a great breakfast sets the tone for a great day. At Garden Park they use 100% juice, pasture-raised eggs where possible, and locally sourced produce. Quality at Garden Park is a conviction, not just a compliance box to tick. They are proud holders of the Green Tourism Gold Award.</div></details><details class="faq-item" id="faq-item-6"><summary>Do you have EV charging?</summary><div class="faq-answer">Yes. Garden Park Guest House has an EV charging station located in the car park. Guests can activate it easily using the relevant charging app. The charger has been in use since 2022.</div></details><details class="faq-item" id="faq-item-7"><summary>Can we walk to restaurants and shops?</summary><div class="faq-answer">Yes. Garden Park is located in a quiet side street. The town centre is approximately 2 minutes away on foot. All restaurants can be reached within 1–10 minutes walking distance. Several are less than 4 minutes away.</div></details><details class="faq-item" id="faq-item-8"><summary>Do you offer vegan breakfast options?</summary><div class="faq-answer">Yes. Fresh vegetarian and vegan options are available every day.</div></details><details class="faq-item" id="faq-item-9"><summary>How far is the River Spey?</summary><div class="faq-answer">Approximately 7–9 minutes on foot. The walk leads through beautiful Anagach Woods — home to red squirrels, deer and a variety of woodland birds.</div></details><details class="faq-item" id="faq-item-10"><summary>Can we complete the Speyside Malt Whisky Trail in one day?</summary><div class="faq-answer">Of course you can do the Speyside Malt Whisky Trail in one day. The real question is: will you remember it the next day? 😄 With so many distilleries, visitor centres and tastings, time flies. Our advice: visit fewer distilleries and enjoy each one more. Daniel also offers a driver service for up to 4 people on request. As dates fill up quickly, especially in peak season, booking at least 6 weeks in advance is recommended.</div></details><details class="faq-item" id="faq-item-11"><summary>Are dolphins really visible from the Moray coast?</summary><div class="faq-answer">Yes, really — and they have never charged an entry fee! The best location is Chanonry Point near Fortrose, where Bottlenose Dolphins are regularly spotted, especially when the tide is coming in, from about 1 hour after low tide. Bring binoculars and be patient — the reward is worth it.</div></details><details class="faq-item" id="faq-item-12"><summary>Where can I find the official government website to apply for a UK ETA?</summary><div class="faq-answer">To avoid third-party scam sites or unnecessary extra processing fees, you should only apply through official UK government channels. You have two options: apply online directly on the official UK government website at <a href="https://www.gov.uk/eta/apply" target="_blank" rel="noopener">gov.uk/eta/apply</a>, or use the official 'UK ETA' app (Apple App Store and Google Play Store), which lets you easily scan your passport's biometric chip and your face. Important: the official UK ETA application costs £20. Always check that the website address ends exactly in .gov.uk — independent websites often look identical to official government pages but charge large hidden fees on top of the standard rate.</div></details><details class="faq-item" id="faq-item-13"><summary>Can you pour whisky straight from the tap here?</summary><div class="faq-answer">We did ask, but the distilleries thought the idea was a little too generous. 😉 The good news is that Speyside is practically on the doorstep — with world-famous distilleries such as Glenfiddich, Macallan and Aberlour. A distillery tour is worthwhile even for Guests who do not normally drink whisky.</div></details><details class="faq-item" id="faq-item-14"><summary>Where does the Highlands wilderness actually begin?</summary><div class="faq-answer">Roughly where your phone decides it has done enough work for the day. 😄 In truth, from here you are quickly among some of the finest landscapes in the Highlands. Around Inverness, the Cairngorms National Park and the Moray coast, walking trails, viewpoints and plenty of fresh air await.</div></details></div>
         </section>
 
 
@@ -2608,7 +2653,6 @@ window.gpRings = (function () {
                 gtShops: "Shops & Art",
                 // NEW: Intro, Day Trips, Highlights translations
                 howMapWorks: "How the map works",
-                allVideosBtn: "All videos on this page",
                 jumpWeather: "Weather",
                 jumpLibrary: "All destinations",
                 jumpDayTrips: "Day Trip Ideas",
@@ -2652,7 +2696,7 @@ window.gpRings = (function () {
                 trip1Title: "Dolphin & Whisky Day",
                 trip1Subtitle: "Watch dolphins at Chanonry Point, visit Glenmorangie distillery",
                 trip1Desc: "Watch dolphins at Chanonry Point, visit Glenmorangie distillery, and if time allows, take the Nigg Ferry.",
-                trip1Stop1: "Chanonry Point – Dolphin watching (best 1.5-2h after low tide)",
+                trip1Stop1: "Chanonry Point – Dolphin watching (best when the tide is coming in, from about 1 hour after low tide)",
                 trip1Stop2: "Glenmorangie – Famous Highland distillery tour",
                 trip1Stop3: "Nigg Ferry – Historic 2-car ferry (if time allows)",
                 trip1Stop4: "Optional: Dunrobin Castle – fairytale castle",
@@ -2810,7 +2854,6 @@ window.gpRings = (function () {
                 gtShops: "Geschäfte & Kunst",
                 // NEW: Intro, Day Trips, Highlights translations (German)
                 howMapWorks: "So funktioniert die Karte",
-                allVideosBtn: "Alle Videos auf dieser Seite",
                 jumpWeather: "Wetter",
                 jumpLibrary: "Alle Ziele",
                 jumpDayTrips: "Tagesausflüge",
@@ -2854,7 +2897,7 @@ window.gpRings = (function () {
                 trip1Title: "Delfin & Whisky Tag",
                 trip1Subtitle: "Delfine bei Chanonry Point beobachten, Glenmorangie-Destillerie besuchen",
                 trip1Desc: "Delfine bei Chanonry Point beobachten, Glenmorangie-Destillerie besuchen, und wenn Zeit bleibt, die Nigg-Fähre nehmen.",
-                trip1Stop1: "Chanonry Point – Delfinbeobachtung (am besten 1,5-2h nach Ebbe)",
+                trip1Stop1: "Chanonry Point – Delfine beobachten (am besten bei auflaufender Flut, ab ca. 1 Stunde nach Niedrigwasser)",
                 trip1Stop2: "Glenmorangie – Berühmte Highland-Destillerie-Tour",
                 trip1Stop3: "Nigg-Fähre – Historische 2-Auto-Fähre (wenn Zeit erlaubt)",
                 trip1Stop4: "Optional: Dunrobin Castle – Märchenschloss",
@@ -3012,7 +3055,6 @@ window.gpRings = (function () {
                 gtShops: "Boutiques & Art",
                 // NEW French translations
                 howMapWorks: "Comment fonctionne la carte",
-                allVideosBtn: "Toutes les vidéos de cette page",
                 jumpWeather: "Météo",
                 jumpLibrary: "Toutes les destinations",
                 jumpDayTrips: "Idées d'excursions",
@@ -3056,7 +3098,7 @@ window.gpRings = (function () {
                 trip1Title: "Journée Dauphins & Whisky",
                 trip1Subtitle: "Observer les dauphins à Chanonry Point, visiter la distillerie Glenmorangie",
                 trip1Desc: "Observer les dauphins à Chanonry Point, visiter la distillerie Glenmorangie, et si le temps le permet, prendre le ferry de Nigg.",
-                trip1Stop1: "Chanonry Point – Observation des dauphins (idéal 1,5-2h après la marée basse)",
+                trip1Stop1: "Chanonry Point – Observation des dauphins (idéal à marée montante, dès environ 1 heure après la marée basse)",
                 trip1Stop2: "Glenmorangie – Visite de la célèbre distillerie Highland",
                 trip1Stop3: "Ferry de Nigg – Ferry historique pour 2 voitures (si le temps le permet)",
                 trip1Stop4: "Optionnel: Dunrobin Castle – château de conte de fées",
@@ -3214,7 +3256,6 @@ window.gpRings = (function () {
                 gtShops: "Negozi & Arte",
                 // NEW Italian translations
                 howMapWorks: "Come funziona la mappa",
-                allVideosBtn: "Tutti i video di questa pagina",
                 jumpWeather: "Meteo",
                 jumpLibrary: "Tutte le destinazioni",
                 jumpDayTrips: "Idee per gite",
@@ -3258,7 +3299,7 @@ window.gpRings = (function () {
                 trip1Title: "Giornata Delfini & Whisky",
                 trip1Subtitle: "Osservare i delfini a Chanonry Point, visitare la distilleria Glenmorangie",
                 trip1Desc: "Osservare i delfini a Chanonry Point, visitare la distilleria Glenmorangie e, se il tempo lo consente, prendere il traghetto di Nigg.",
-                trip1Stop1: "Chanonry Point – Osservazione dei delfini (meglio 1,5-2h dopo la bassa marea)",
+                trip1Stop1: "Chanonry Point – Osservazione dei delfini (meglio con la marea che sale, da circa 1 ora dopo la bassa marea)",
                 trip1Stop2: "Glenmorangie – Tour della famosa distilleria Highland",
                 trip1Stop3: "Traghetto di Nigg – Traghetto storico per 2 auto (se il tempo lo consente)",
                 trip1Stop4: "Opzionale: Dunrobin Castle – castello da favola",
@@ -3416,7 +3457,6 @@ window.gpRings = (function () {
                 gtShops: "Tiendas y Arte",
                 // NEW Spanish translations
                 howMapWorks: "Cómo funciona el mapa",
-                allVideosBtn: "Todos los vídeos de esta página",
                 jumpWeather: "Tiempo",
                 jumpLibrary: "Todos los destinos",
                 jumpDayTrips: "Ideas de excursiones",
@@ -3460,7 +3500,7 @@ window.gpRings = (function () {
                 trip1Title: "Día de Delfines y Whisky",
                 trip1Subtitle: "Observar delfines en Chanonry Point, visitar la destilería Glenmorangie",
                 trip1Desc: "Observar delfines en Chanonry Point, visitar la destilería Glenmorangie y, si el tiempo lo permite, tomar el ferry de Nigg.",
-                trip1Stop1: "Chanonry Point – Observación de delfines (mejor 1,5-2h después de la marea baja)",
+                trip1Stop1: "Chanonry Point – Observación de delfines (mejor con la marea subiendo, desde aprox. 1 hora después de la marea baja)",
                 trip1Stop2: "Glenmorangie – Tour de la famosa destilería Highland",
                 trip1Stop3: "Ferry de Nigg – Ferry histórico para 2 coches (si el tiempo lo permite)",
                 trip1Stop4: "Opcional: Dunrobin Castle – castillo de cuento de hadas",
@@ -3618,7 +3658,6 @@ window.gpRings = (function () {
                 gtShops: "Winkels & Kunst",
                 // NEW Dutch translations
                 howMapWorks: "Zo werkt de kaart",
-                allVideosBtn: "Alle video's op deze pagina",
                 jumpWeather: "Weer",
                 jumpLibrary: "Alle bestemmingen",
                 jumpDayTrips: "Dagtochtideeën",
@@ -3662,7 +3701,7 @@ window.gpRings = (function () {
                 trip1Title: "Dolfijnen & Whisky Dag",
                 trip1Subtitle: "Dolfijnen spotten bij Chanonry Point, bezoek Glenmorangie distilleerderij",
                 trip1Desc: "Dolfijnen spotten bij Chanonry Point, bezoek Glenmorangie distilleerderij, en als de tijd het toelaat, neem de Nigg Ferry.",
-                trip1Stop1: "Chanonry Point – Dolfijnen spotten (het beste 1,5-2u na laag water)",
+                trip1Stop1: "Chanonry Point – Dolfijnen spotten (het beste bij opkomend tij, vanaf ongeveer 1 uur na laag water)",
                 trip1Stop2: "Glenmorangie – Beroemde Highland distilleerderij tour",
                 trip1Stop3: "Nigg Ferry – Historische 2-auto veerboot (als de tijd het toelaat)",
                 trip1Stop4: "Optioneel: Dunrobin Castle – sprookjeskasteel",
@@ -3893,7 +3932,7 @@ window.gpRings = (function () {
                 category: 'coast',
                 categoryLabel: '🌊 Coast',
                 time: '~60 min',
-                description: 'Charming village where Caledonian Canal meets Loch Ness. Watch boats navigate the locks, spot dolphins, visit the Abbey.',
+                description: 'Charming village where Caledonian Canal meets Loch Ness. Watch boats navigate the locks and visit the Abbey.',
                 lat: 57.1460,
                 lng: -4.6805,
                 tip: '💡 Watch boats navigate the famous Caledonian Canal locks.',
@@ -3956,7 +3995,7 @@ window.gpRings = (function () {
                 description: 'One of the best places in the UK to see bottlenose dolphins from shore!',
                 lat: 57.5746,
                 lng: -4.0945,
-                tip: '💡 Best viewing: 1.5–2 hours after low tide',
+                tip: "💡 Best when the tide is coming in, from about 1 hour after low tide",
                 postcode: 'IV10 8SD',
                 phone: null,
                 website: null,
@@ -4146,6 +4185,22 @@ window.gpRings = (function () {
                 postcode: 'IV1 1HG',
                 phone: '+44 1463 252 401',
                 website: null
+            },
+            {
+                id: 'cullodenviaduct',
+                name: 'Culloden Viaduct',
+                icon: '🚂',
+                category: 'castles',
+                categoryLabel: '🏰 History',
+                time: '~50 min',
+                description: "If you like Harry Potter, there is a big surprise waiting here. It is not the Glenfinnan Viaduct but the Culloden Viaduct, with more arches (29 instead of 21), longer, opened three years earlier and not overcrowded. Thank us later ;-)",
+                lat: 57.4780,
+                lng: -4.0627,
+                tip: "💡 Combine it with Clava Cairns and Culloden. You can park at Clava Cairns and walk along the road. Please watch out for traffic.",
+                postcode: 'IV2 5EJ',
+                phone: null,
+                website: null,
+                media: { photos: ['media/culloden-viaduct-1.jpg', 'media/culloden-viaduct-2.jpg', 'media/culloden-viaduct-3.jpg'] }   // Lizenzangaben in PHOTO_LIC
             },
             {
                 id: 'culloden',
@@ -4760,6 +4815,22 @@ window.gpRings = (function () {
                 postcode: 'IV36 3YE',
                 phone: '+44 1309 690 633',
                 website: null
+            },
+            {
+                id: 'barnmilkbar',
+                name: 'The Barn by Milk Bar',
+                icon: '☕',
+                category: 'restaurant',
+                categoryLabel: '🍽️ Restaurants & Bistros',
+                time: '~40 min',
+                approved: 'Daniel',   // Wachssiegel: nur setzen, wenn Daniel es ausdrücklich sagt
+                description: "Croy – A lovely café for a stop between Cawdor Castle and Clava Cairns or Culloden. Several of our Guests recommended it, so I went there myself with a group of eight. It was top!",
+                lat: 57.5213218,
+                lng: -4.0138752,
+                tip: "💡 Please check their Facebook page for opening times before you go.",
+                postcode: 'IV2 5PD',
+                phone: null,
+                website: 'facebook.com/byMilkBar'
             },
             {
                 id: 'cawdortavern',
@@ -5876,7 +5947,7 @@ window.gpRings = (function () {
                 optional: ['dunrobin'],
                 eatOut: ['cawdortavern', 'uilebheist'],
                 route: [
-                    { name: 'Chanonry Point', icon: '🐬', desc: 'Dolphin watching (best 1.5-2h after low tide)' },
+                    { name: 'Chanonry Point', icon: '🐬', desc: 'Dolphin watching (best when the tide is coming in, from about 1 hour after low tide)' },
                     { name: 'Glenmorangie', icon: '⚗️', desc: 'Famous Highland distillery tour' },
                     { name: 'Nigg Ferry', icon: '⛴️', desc: 'Historic 2-car ferry (if time allows)' }
                 ],
@@ -6042,7 +6113,7 @@ window.gpRings = (function () {
                 },
                 {
                         "q": "Are dolphins really visible from the Moray coast?",
-                        "a": "Yes, really — and they have never charged an entry fee! The best location is Chanonry Point near Fortrose, where Bottlenose Dolphins are regularly spotted, especially 1.5–2 hours after low tide. Bring binoculars and be patient — the reward is worth it."
+                        "a": "Yes, really — and they have never charged an entry fee! The best location is Chanonry Point near Fortrose, where Bottlenose Dolphins are regularly spotted, especially when the tide is coming in, from about 1 hour after low tide. Bring binoculars and be patient — the reward is worth it."
                 },
                 {
                         "q": "Where can I find the official government website to apply for a UK ETA?",
@@ -6108,7 +6179,7 @@ window.gpRings = (function () {
                 },
                 {
                         "q": "Sieht man wirklich Delfine von der Moray-Küste aus?",
-                        "a": "Ja, wirklich — und sie haben noch nie Eintritt verlangt! Der beste Ort ist Chanonry Point bei Fortrose, wo regelmässig Grosse Tümmler gesichtet werden, besonders 1,5–2 Stunden nach Ebbe. Nehmen Sie ein Fernglas mit und haben Sie Geduld — die Belohnung ist es wert."
+                        "a": "Ja, wirklich — und sie haben noch nie Eintritt verlangt! Der beste Ort ist Chanonry Point bei Fortrose, wo regelmässig Grosse Tümmler gesichtet werden, besonders bei auflaufender Flut, ab ca. 1 Stunde nach Niedrigwasser. Nehmen Sie ein Fernglas mit und haben Sie Geduld — die Belohnung ist es wert."
                 },
                 {
                         "q": "Wo finde ich die offizielle Regierungswebsite für den UK-ETA-Antrag?",
@@ -6174,7 +6245,7 @@ window.gpRings = (function () {
                 },
                 {
                         "q": "Voit-on vraiment des dauphins depuis la côte de Moray ?",
-                        "a": "Oui, vraiment — et ils n'ont jamais fait payer l'entrée ! Le meilleur endroit est Chanonry Point près de Fortrose, où l'on aperçoit régulièrement des grands dauphins, surtout 1h30 à 2h après la marée basse. Apportez des jumelles et soyez patient — la récompense en vaut la peine."
+                        "a": "Oui, vraiment — et ils n'ont jamais fait payer l'entrée ! Le meilleur endroit est Chanonry Point près de Fortrose, où l'on aperçoit régulièrement des grands dauphins, surtout à marée montante, dès environ 1 heure après la marée basse. Apportez des jumelles et soyez patient — la récompense en vaut la peine."
                 },
                 {
                         "q": "Où trouver le site officiel du gouvernement pour demander l'ETA britannique ?",
@@ -6240,7 +6311,7 @@ window.gpRings = (function () {
                 },
                 {
                         "q": "Si vedono davvero i delfini dalla costa di Moray?",
-                        "a": "Sì, davvero — e non hanno mai chiesto un biglietto d'ingresso! Il posto migliore è Chanonry Point vicino a Fortrose, dove i tursiopi si avvistano regolarmente, soprattutto 1,5-2 ore dopo la bassa marea. Portate un binocolo e abbiate pazienza — la ricompensa vale l'attesa."
+                        "a": "Sì, davvero — e non hanno mai chiesto un biglietto d'ingresso! Il posto migliore è Chanonry Point vicino a Fortrose, dove i tursiopi si avvistano regolarmente, soprattutto con la marea che sale, da circa 1 ora dopo la bassa marea. Portate un binocolo e abbiate pazienza — la ricompensa vale l'attesa."
                 },
                 {
                         "q": "Dove trovo il sito ufficiale del governo per richiedere l'ETA del Regno Unito?",
@@ -6306,7 +6377,7 @@ window.gpRings = (function () {
                 },
                 {
                         "q": "¿De verdad se ven delfines desde la costa de Moray?",
-                        "a": "Sí, de verdad — ¡y nunca han cobrado entrada! El mejor lugar es Chanonry Point, cerca de Fortrose, donde se avistan delfines mulares con regularidad, sobre todo 1,5-2 horas después de la marea baja. Lleve prismáticos y tenga paciencia — la recompensa merece la pena."
+                        "a": "Sí, de verdad — ¡y nunca han cobrado entrada! El mejor lugar es Chanonry Point, cerca de Fortrose, donde se avistan delfines mulares con regularidad, sobre todo con la marea subiendo, desde aprox. 1 hora después de la marea baja. Lleve prismáticos y tenga paciencia — la recompensa merece la pena."
                 },
                 {
                         "q": "¿Dónde encuentro el sitio web oficial del gobierno para solicitar la ETA del Reino Unido?",
@@ -6372,7 +6443,7 @@ window.gpRings = (function () {
                 },
                 {
                         "q": "Zijn er echt dolfijnen te zien vanaf de Moray-kust?",
-                        "a": "Ja, echt — en ze hebben nog nooit entree gevraagd! De beste plek is Chanonry Point bij Fortrose, waar tuimelaars regelmatig worden gezien, vooral 1,5-2 uur na laag water. Neem een verrekijker mee en heb geduld — de beloning is het waard."
+                        "a": "Ja, echt — en ze hebben nog nooit entree gevraagd! De beste plek is Chanonry Point bij Fortrose, waar tuimelaars regelmatig worden gezien, vooral bij opkomend tij, vanaf ongeveer 1 uur na laag water. Neem een verrekijker mee en heb geduld — de beloning is het waard."
                 },
                 {
                         "q": "Waar vind ik de officiële overheidswebsite om een UK ETA aan te vragen?",
@@ -6663,13 +6734,29 @@ window.gpRings = (function () {
                 "es": "Pintoresco ferrocarril de montaña hasta la estación Ptarmigan. Vistas espectaculares desde 1.097 m de altitud.",
                 "nl": "Schilderachtige bergspoorlijn naar station Ptarmigan. Spectaculair uitzicht vanaf 1.097 m hoogte."
         },
+        "barnmilkbar": {
+          "en": "Croy – A lovely café for a stop between Cawdor Castle and Clava Cairns or Culloden. Several of our Guests recommended it, so I went there myself with a group of eight. It was top!",
+          "de": "Croy – Gut für einen Stopp zwischen Cawdor Castle und den Clava Cairns oder Culloden. Diverse unserer Gäste haben es empfohlen, also war ich selber dort, zu acht. Es war top!",
+          "fr": "Croy – Un joli café pour une pause entre Cawdor Castle et Clava Cairns ou Culloden. Plusieurs de nos hôtes nous l’ont recommandé, alors j’y suis allé moi-même, à huit. C’était top !",
+          "it": "Croy – Un bel caffè per una sosta tra Cawdor Castle e Clava Cairns o Culloden. Diversi nostri ospiti ce l’hanno consigliato, così ci sono andato di persona, in otto. È stato top!",
+          "es": "Croy – Un café encantador para una parada entre Cawdor Castle y Clava Cairns o Culloden. Varios de nuestros huéspedes nos lo recomendaron, así que fui yo mismo, en un grupo de ocho. ¡Estuvo genial!",
+          "nl": "Croy – Een fijn café voor een stop tussen Cawdor Castle en Clava Cairns of Culloden. Verschillende gasten raadden het ons aan, dus ging ik er zelf heen, met acht personen. Het was top!"
+        },
+        "cullodenviaduct": {
+          "en": "If you like Harry Potter, there is a big surprise waiting here. It is not the Glenfinnan Viaduct but the Culloden Viaduct, with more arches (29 instead of 21), longer, opened three years earlier and not overcrowded. Thank us later ;-)",
+          "de": "Wer Harry Potter mag, auf den wartet hier eine grosse Überraschung. Es ist nicht das Glenfinnan-Viadukt, sondern das Culloden Viaduct, mit mehr Bögen (29 statt 21), länger, drei Jahre früher eröffnet und nicht überlaufen. Dankt uns später ;-)",
+          "fr": "Si vous aimez Harry Potter, une belle surprise vous attend ici. Ce n’est pas le viaduc de Glenfinnan mais le Culloden Viaduct, avec plus d’arches (29 au lieu de 21), plus long, ouvert trois ans plus tôt et sans la foule. Vous nous remercierez plus tard ;-)",
+          "it": "Se vi piace Harry Potter, qui vi aspetta una grande sorpresa. Non è il viadotto di Glenfinnan ma il Culloden Viaduct, con più arcate (29 invece di 21), più lungo, aperto tre anni prima e senza folla. Ci ringrazierete dopo ;-)",
+          "es": "Si le gusta Harry Potter, aquí le espera una gran sorpresa. No es el viaducto de Glenfinnan, sino el Culloden Viaduct, con más arcos (29 en vez de 21), más largo, inaugurado tres años antes y sin aglomeraciones. Ya nos dará las gracias ;-)",
+          "nl": "Houdt u van Harry Potter, dan wacht hier een grote verrassing. Het is niet het Glenfinnan-viaduct maar het Culloden Viaduct, met meer bogen (29 in plaats van 21), langer, drie jaar eerder geopend en niet overvol. Bedank ons later maar ;-)"
+        },
         "fortaugustus": {
-                "en": "Charming village where Caledonian Canal meets Loch Ness. Watch boats navigate the locks, spot dolphins, visit the Abbey.",
-                "de": "Charmantes Dorf, wo der Kaledonische Kanal auf Loch Ness trifft. Beobachten Sie Boote in den Schleusen, entdecken Sie Delfine, besuchen Sie die Abtei.",
-                "fr": "Charmant village où le canal Calédonien rejoint le Loch Ness. Regardez les bateaux franchir les écluses, observez les dauphins, visitez l'abbaye.",
-                "it": "Incantevole villaggio dove il Canale Caledoniano incontra Loch Ness. Guarda le barche attraversare le chiuse, avvista i delfini, visita l'abbazia.",
-                "es": "Encantador pueblo donde el Canal Caledonio se une al Lago Ness. Observa los barcos pasar las esclusas, avista delfines, visita la abadía.",
-                "nl": "Charmant dorp waar het Caledonische Kanaal het Loch Ness ontmoet. Kijk hoe boten de sluizen passeren, spot dolfijnen, bezoek de abdij."
+                "en": "Charming village where Caledonian Canal meets Loch Ness. Watch boats navigate the locks and visit the Abbey.",
+                "de": "Charmantes Dorf, wo der Kaledonische Kanal auf Loch Ness trifft. Beobachten Sie Boote in den Schleusen und besuchen Sie die Abtei.",
+                "fr": "Charmant village où le canal Calédonien rejoint le Loch Ness. Regardez les bateaux franchir les écluses et visitez l'abbaye.",
+                "it": "Incantevole villaggio dove il Canale Caledoniano incontra Loch Ness. Guarda le barche attraversare le chiuse e visita l'abbazia.",
+                "es": "Encantador pueblo donde el Canal Caledonio se une al Lago Ness. Observa los barcos pasar las esclusas y visita la abadía.",
+                "nl": "Charmant dorp waar het Caledonische Kanaal het Loch Ness ontmoet. Kijk hoe boten de sluizen passeren en bezoek de abdij."
         },
         "roseisle": {
                 "en": "Great starting point for a walk to Findhorn and back. Beautiful mix of beach and forest trails.",
@@ -7763,6 +7850,140 @@ window.gpRings = (function () {
             if (translations[lang]) { Object.assign(translations[lang], sectionText[lang]); }
         });
 
+        // Galerie, Teilen, „How the map works“ als Text
+        const extraText = {
+  "en": {
+    "allVideosBtn": "All videos & pictures",
+    "galVideos": "Videos",
+    "galPhotos": "Pictures",
+    "galBlog": "More clips in Daniel's Blog",
+    "shareBtn": "Share",
+    "shareCopied": "Link copied",
+    "readAsText": "Read it as text",
+    "picBy": "Photos",
+    "picResized": "resized",
+    "picCropped": "preview cropped",
+    "howtoHtml": "<p>Holidays in Scotland and no idea where to start? Welcome to Grantown-on-Spey, your base in the heart of the Highlands. The Cairngorms, Badenoch, Speyside, the Moray coast and Inverness lie around us like a star. You go out in the morning in one direction, and the next day in another.</p><p>Pick what you love, such as nature, castles, coast or whisky. Tap a place and you see the driving time from Grantown, a short description and often photos and tips.</p><h3>Three examples of what goes well together</h3><p>🏰 <strong>Castle and history.</strong> Start at <a href='#dest=cawdor' class='int-link stop-link' data-place='cawdor'>Cawdor Castle</a> (30 min), stop for a coffee at <a href='#dest=barnmilkbar' class='int-link stop-link' data-place='barnmilkbar'>The Barn by Milk Bar</a> (40 min) and continue to <a href='#dest=clavacairns' class='int-link stop-link' data-place='clavacairns'>Clava Cairns</a> and <a href='#dest=culloden' class='int-link stop-link' data-place='culloden'>Culloden</a> (50 min). And if you like Harry Potter, there is a big surprise waiting at Clava. It is not the Glenfinnan Viaduct but the <a href='#dest=cullodenviaduct' class='int-link stop-link' data-place='cullodenviaduct'>Culloden Viaduct</a>, with more arches (29 instead of 21), longer, opened three years earlier and not overcrowded. Thank us later ;-)</p><p>🥃 <strong>Castle and whisky.</strong> Visit <a href='#dest=ballindalloch' class='int-link stop-link' data-place='ballindalloch'>Ballindalloch Castle</a> (30 min), watch the coopers at the <a href='#dest=cooperage' class='int-link stop-link' data-place='cooperage'>Speyside Cooperage</a> (40 min) and finish with a tour at <a href='#dest=speyburn' class='int-link stop-link' data-place='speyburn'>Speyburn</a>.</p><p>🌊 <strong>A day at the coast.</strong> See the grey seals at <a href='#dest=portgordon' class='int-link stop-link' data-place='portgordon'>Portgordon</a> (70 min), then walk along the cliffs from <a href='#dest=aberdeenshire' class='int-link stop-link' data-place='aberdeenshire'>Cullen</a> (75 min) to <a href='#dest=bowfiddlerock' class='int-link stop-link' data-place='bowfiddlerock'>Bow Fiddle Rock</a>.</p><p>You will find more under <a href='#dayTripsSection' class='int-link' data-goto='dayTripsSection'>Day Trip Ideas</a>, or you choose up to three stops yourself with <a href='#planDayBtn' class='int-link' data-planday='1'>Plan My Day</a>. Rain, kids or no car? There are ideas for that too.</p>"
+  },
+  "de": {
+    "allVideosBtn": "Alle Videos & Fotos",
+    "galVideos": "Videos",
+    "galPhotos": "Fotos",
+    "galBlog": "Mehr Clips in Daniels Blog",
+    "shareBtn": "Teilen",
+    "shareCopied": "Link kopiert",
+    "readAsText": "Als Text lesen",
+    "picBy": "Fotos",
+    "picResized": "verkleinert",
+    "picCropped": "Vorschau zugeschnitten",
+    "howtoHtml": "<p>Ferien in Schottland und keine Ahnung, wo anfangen? Willkommen in Grantown-on-Spey, Ihrer Basis im Herzen der Highlands. Die Cairngorms, Badenoch, die Speyside, die Moray-Küste und Inverness liegen wie ein Stern um uns herum. Am Morgen fahren Sie in die eine Richtung los, am nächsten Tag in eine andere.</p><p>Wählen Sie, was Ihnen gefällt, zum Beispiel Natur, Burgen, Küste oder Whisky. Tippen Sie auf einen Ort, und Sie sehen die Fahrzeit ab Grantown, eine kurze Beschreibung und oft auch Fotos und Tipps.</p><h3>Drei Beispiele, was gut zusammenpasst</h3><p>🏰 <strong>Schloss und Geschichte.</strong> Zuerst <a href='#dest=cawdor' class='int-link stop-link' data-place='cawdor'>Cawdor Castle</a> (30 Min.), dann ein Kaffee im <a href='#dest=barnmilkbar' class='int-link stop-link' data-place='barnmilkbar'>The Barn by Milk Bar</a> (40 Min.) und weiter zu den <a href='#dest=clavacairns' class='int-link stop-link' data-place='clavacairns'>Clava Cairns</a> und nach <a href='#dest=culloden' class='int-link stop-link' data-place='culloden'>Culloden</a> (50 Min.). Und wer Harry Potter mag, auf den wartet bei Clava eine grosse Überraschung. Es ist nicht das Glenfinnan-Viadukt, sondern das <a href='#dest=cullodenviaduct' class='int-link stop-link' data-place='cullodenviaduct'>Culloden Viaduct</a>, mit mehr Bögen (29 statt 21), länger, drei Jahre früher eröffnet und nicht überlaufen. Dankt uns später ;-)</p><p>🥃 <strong>Schloss und Whisky.</strong> Besuchen Sie <a href='#dest=ballindalloch' class='int-link stop-link' data-place='ballindalloch'>Ballindalloch Castle</a> (30 Min.), schauen Sie den Küfern in der <a href='#dest=cooperage' class='int-link stop-link' data-place='cooperage'>Speyside Cooperage</a> zu (40 Min.) und machen Sie zum Schluss eine Führung bei <a href='#dest=speyburn' class='int-link stop-link' data-place='speyburn'>Speyburn</a>.</p><p>🌊 <strong>Ein Tag an der Küste.</strong> Zuerst die Kegelrobben in <a href='#dest=portgordon' class='int-link stop-link' data-place='portgordon'>Portgordon</a> (70 Min.), danach der Weg den Klippen entlang von <a href='#dest=aberdeenshire' class='int-link stop-link' data-place='aberdeenshire'>Cullen</a> (75 Min.) zum <a href='#dest=bowfiddlerock' class='int-link stop-link' data-place='bowfiddlerock'>Bow Fiddle Rock</a>.</p><p>Mehr finden Sie unter <a href='#dayTripsSection' class='int-link' data-goto='dayTripsSection'>Tagesausflüge</a>, oder Sie wählen mit <a href='#planDayBtn' class='int-link' data-planday='1'>Plan My Day</a> selber bis zu drei Stopps aus. Regen, Kinder oder kein Auto? Auch dafür gibt es Ideen.</p>"
+  },
+  "fr": {
+    "allVideosBtn": "Toutes les vidéos & photos",
+    "galVideos": "Vidéos",
+    "galPhotos": "Photos",
+    "galBlog": "Plus de clips dans le blog de Daniel",
+    "shareBtn": "Partager",
+    "shareCopied": "Lien copié",
+    "readAsText": "Lire le texte",
+    "picBy": "Photos",
+    "picResized": "redimensionnée",
+    "picCropped": "aperçu recadré",
+    "howtoHtml": "<p>Des vacances en Écosse et aucune idée par où commencer ? Bienvenue à Grantown-on-Spey, votre base au cœur des Highlands. Les Cairngorms, Badenoch, le Speyside, la côte de Moray et Inverness s’étendent autour de nous comme une étoile. Le matin, vous partez dans une direction, et le lendemain dans une autre.</p><p>Choisissez ce que vous aimez, par exemple la nature, les châteaux, la côte ou le whisky. Touchez un lieu et vous voyez le temps de trajet depuis Grantown, une courte description et souvent des photos et des conseils.</p><h3>Trois exemples de ce qui va bien ensemble</h3><p>🏰 <strong>Château et histoire.</strong> Commencez par <a href='#dest=cawdor' class='int-link stop-link' data-place='cawdor'>Cawdor Castle</a> (30 min), faites une pause café au <a href='#dest=barnmilkbar' class='int-link stop-link' data-place='barnmilkbar'>The Barn by Milk Bar</a> (40 min), puis continuez vers <a href='#dest=clavacairns' class='int-link stop-link' data-place='clavacairns'>Clava Cairns</a> et <a href='#dest=culloden' class='int-link stop-link' data-place='culloden'>Culloden</a> (50 min). Et si vous aimez Harry Potter, une belle surprise vous attend à Clava. Ce n’est pas le viaduc de Glenfinnan mais le <a href='#dest=cullodenviaduct' class='int-link stop-link' data-place='cullodenviaduct'>Culloden Viaduct</a>, avec plus d’arches (29 au lieu de 21), plus long, ouvert trois ans plus tôt et sans la foule. Vous nous remercierez plus tard ;-)</p><p>🥃 <strong>Château et whisky.</strong> Visitez <a href='#dest=ballindalloch' class='int-link stop-link' data-place='ballindalloch'>Ballindalloch Castle</a> (30 min), regardez travailler les tonneliers à la <a href='#dest=cooperage' class='int-link stop-link' data-place='cooperage'>Speyside Cooperage</a> (40 min) et terminez par une visite chez <a href='#dest=speyburn' class='int-link stop-link' data-place='speyburn'>Speyburn</a>.</p><p>🌊 <strong>Une journée sur la côte.</strong> Observez les phoques gris à <a href='#dest=portgordon' class='int-link stop-link' data-place='portgordon'>Portgordon</a> (70 min), puis longez les falaises de <a href='#dest=aberdeenshire' class='int-link stop-link' data-place='aberdeenshire'>Cullen</a> (75 min) jusqu’à <a href='#dest=bowfiddlerock' class='int-link stop-link' data-place='bowfiddlerock'>Bow Fiddle Rock</a>.</p><p>Vous en trouverez d’autres sous <a href='#dayTripsSection' class='int-link' data-goto='dayTripsSection'>Idées d’excursions</a>, ou choisissez vous-même jusqu’à trois étapes avec <a href='#planDayBtn' class='int-link' data-planday='1'>Plan My Day</a>. Pluie, enfants ou pas de voiture ? Il y a aussi des idées pour cela.</p>"
+  },
+  "it": {
+    "allVideosBtn": "Tutti i video & le foto",
+    "galVideos": "Video",
+    "galPhotos": "Foto",
+    "galBlog": "Altri clip nel blog di Daniel",
+    "shareBtn": "Condividi",
+    "shareCopied": "Link copiato",
+    "readAsText": "Leggi il testo",
+    "picBy": "Foto",
+    "picResized": "ridimensionata",
+    "picCropped": "anteprima ritagliata",
+    "howtoHtml": "<p>Vacanze in Scozia e nessuna idea da dove cominciare? Benvenuti a Grantown-on-Spey, la vostra base nel cuore delle Highlands. I Cairngorms, Badenoch, lo Speyside, la costa di Moray e Inverness sono disposti intorno a noi come una stella. La mattina partite in una direzione e il giorno dopo in un’altra.</p><p>Scegliete quello che vi piace, per esempio natura, castelli, costa o whisky. Toccate un luogo e vedete il tempo di viaggio da Grantown, una breve descrizione e spesso foto e consigli.</p><h3>Tre esempi di cosa sta bene insieme</h3><p>🏰 <strong>Castello e storia.</strong> Iniziate da <a href='#dest=cawdor' class='int-link stop-link' data-place='cawdor'>Cawdor Castle</a> (30 min), fermatevi per un caffè al <a href='#dest=barnmilkbar' class='int-link stop-link' data-place='barnmilkbar'>The Barn by Milk Bar</a> (40 min) e proseguite per <a href='#dest=clavacairns' class='int-link stop-link' data-place='clavacairns'>Clava Cairns</a> e <a href='#dest=culloden' class='int-link stop-link' data-place='culloden'>Culloden</a> (50 min). E se vi piace Harry Potter, a Clava vi aspetta una grande sorpresa. Non è il viadotto di Glenfinnan ma il <a href='#dest=cullodenviaduct' class='int-link stop-link' data-place='cullodenviaduct'>Culloden Viaduct</a>, con più arcate (29 invece di 21), più lungo, aperto tre anni prima e senza folla. Ci ringrazierete dopo ;-)</p><p>🥃 <strong>Castello e whisky.</strong> Visitate <a href='#dest=ballindalloch' class='int-link stop-link' data-place='ballindalloch'>Ballindalloch Castle</a> (30 min), guardate i bottai al lavoro alla <a href='#dest=cooperage' class='int-link stop-link' data-place='cooperage'>Speyside Cooperage</a> (40 min) e finite con una visita da <a href='#dest=speyburn' class='int-link stop-link' data-place='speyburn'>Speyburn</a>.</p><p>🌊 <strong>Una giornata sulla costa.</strong> Guardate le foche grigie a <a href='#dest=portgordon' class='int-link stop-link' data-place='portgordon'>Portgordon</a> (70 min), poi camminate lungo le scogliere da <a href='#dest=aberdeenshire' class='int-link stop-link' data-place='aberdeenshire'>Cullen</a> (75 min) fino a <a href='#dest=bowfiddlerock' class='int-link stop-link' data-place='bowfiddlerock'>Bow Fiddle Rock</a>.</p><p>Ne trovate altri sotto <a href='#dayTripsSection' class='int-link' data-goto='dayTripsSection'>Idee per gite</a>, oppure scegliete voi fino a tre tappe con <a href='#planDayBtn' class='int-link' data-planday='1'>Plan My Day</a>. Pioggia, bambini o niente macchina? Ci sono idee anche per questo.</p>"
+  },
+  "es": {
+    "allVideosBtn": "Todos los vídeos & fotos",
+    "galVideos": "Vídeos",
+    "galPhotos": "Fotos",
+    "galBlog": "Más clips en el blog de Daniel",
+    "shareBtn": "Compartir",
+    "shareCopied": "Enlace copiado",
+    "readAsText": "Leer el texto",
+    "picBy": "Fotos",
+    "picResized": "redimensionada",
+    "picCropped": "vista previa recortada",
+    "howtoHtml": "<p>¿Vacaciones en Escocia y ni idea de por dónde empezar? Bienvenidos a Grantown-on-Spey, su base en el corazón de las Highlands. Los Cairngorms, Badenoch, Speyside, la costa de Moray e Inverness se extienden a nuestro alrededor como una estrella. Por la mañana sale en una dirección y al día siguiente en otra.</p><p>Elija lo que le gusta, por ejemplo naturaleza, castillos, costa o whisky. Toque un lugar y verá el tiempo en coche desde Grantown, una breve descripción y a menudo fotos y consejos.</p><h3>Tres ejemplos de lo que combina bien</h3><p>🏰 <strong>Castillo e historia.</strong> Empiece en <a href='#dest=cawdor' class='int-link stop-link' data-place='cawdor'>Cawdor Castle</a> (30 min), pare a tomar un café en <a href='#dest=barnmilkbar' class='int-link stop-link' data-place='barnmilkbar'>The Barn by Milk Bar</a> (40 min) y siga hacia <a href='#dest=clavacairns' class='int-link stop-link' data-place='clavacairns'>Clava Cairns</a> y <a href='#dest=culloden' class='int-link stop-link' data-place='culloden'>Culloden</a> (50 min). Y si le gusta Harry Potter, en Clava le espera una gran sorpresa. No es el viaducto de Glenfinnan, sino el <a href='#dest=cullodenviaduct' class='int-link stop-link' data-place='cullodenviaduct'>Culloden Viaduct</a>, con más arcos (29 en vez de 21), más largo, inaugurado tres años antes y sin aglomeraciones. Ya nos dará las gracias ;-)</p><p>🥃 <strong>Castillo y whisky.</strong> Visite <a href='#dest=ballindalloch' class='int-link stop-link' data-place='ballindalloch'>Ballindalloch Castle</a> (30 min), vea trabajar a los toneleros en la <a href='#dest=cooperage' class='int-link stop-link' data-place='cooperage'>Speyside Cooperage</a> (40 min) y termine con una visita en <a href='#dest=speyburn' class='int-link stop-link' data-place='speyburn'>Speyburn</a>.</p><p>🌊 <strong>Un día en la costa.</strong> Vea las focas grises en <a href='#dest=portgordon' class='int-link stop-link' data-place='portgordon'>Portgordon</a> (70 min) y después camine por los acantilados desde <a href='#dest=aberdeenshire' class='int-link stop-link' data-place='aberdeenshire'>Cullen</a> (75 min) hasta <a href='#dest=bowfiddlerock' class='int-link stop-link' data-place='bowfiddlerock'>Bow Fiddle Rock</a>.</p><p>Encontrará más en <a href='#dayTripsSection' class='int-link' data-goto='dayTripsSection'>Ideas de excursiones</a>, o elija usted mismo hasta tres paradas con <a href='#planDayBtn' class='int-link' data-planday='1'>Plan My Day</a>. ¿Lluvia, niños o sin coche? También hay ideas para eso.</p>"
+  },
+  "nl": {
+    "allVideosBtn": "Alle video's & foto's",
+    "galVideos": "Video's",
+    "galPhotos": "Foto's",
+    "galBlog": "Meer clips in Daniels blog",
+    "shareBtn": "Delen",
+    "shareCopied": "Link gekopieerd",
+    "readAsText": "Lees als tekst",
+    "picBy": "Foto's",
+    "picResized": "verkleind",
+    "picCropped": "voorbeeld bijgesneden",
+    "howtoHtml": "<p>Vakantie in Schotland en geen idee waar te beginnen? Welkom in Grantown-on-Spey, uw uitvalsbasis in het hart van de Highlands. De Cairngorms, Badenoch, Speyside, de kust van Moray en Inverness liggen als een ster om ons heen. ’s Ochtends vertrekt u in de ene richting en de volgende dag in een andere.</p><p>Kies wat u leuk vindt, bijvoorbeeld natuur, kastelen, kust of whisky. Tik op een plek en u ziet de reistijd vanaf Grantown, een korte beschrijving en vaak ook foto’s en tips.</p><h3>Drie voorbeelden van wat goed samengaat</h3><p>🏰 <strong>Kasteel en geschiedenis.</strong> Begin bij <a href='#dest=cawdor' class='int-link stop-link' data-place='cawdor'>Cawdor Castle</a> (30 min), stop voor koffie bij <a href='#dest=barnmilkbar' class='int-link stop-link' data-place='barnmilkbar'>The Barn by Milk Bar</a> (40 min) en ga verder naar <a href='#dest=clavacairns' class='int-link stop-link' data-place='clavacairns'>Clava Cairns</a> en <a href='#dest=culloden' class='int-link stop-link' data-place='culloden'>Culloden</a> (50 min). En houdt u van Harry Potter, dan wacht bij Clava een grote verrassing. Het is niet het Glenfinnan-viaduct maar het <a href='#dest=cullodenviaduct' class='int-link stop-link' data-place='cullodenviaduct'>Culloden Viaduct</a>, met meer bogen (29 in plaats van 21), langer, drie jaar eerder geopend en niet overvol. Bedank ons later maar ;-)</p><p>🥃 <strong>Kasteel en whisky.</strong> Bezoek <a href='#dest=ballindalloch' class='int-link stop-link' data-place='ballindalloch'>Ballindalloch Castle</a> (30 min), kijk naar de kuipers in de <a href='#dest=cooperage' class='int-link stop-link' data-place='cooperage'>Speyside Cooperage</a> (40 min) en sluit af met een rondleiding bij <a href='#dest=speyburn' class='int-link stop-link' data-place='speyburn'>Speyburn</a>.</p><p>🌊 <strong>Een dag aan de kust.</strong> Bekijk de grijze zeehonden bij <a href='#dest=portgordon' class='int-link stop-link' data-place='portgordon'>Portgordon</a> (70 min) en wandel daarna langs de kliffen van <a href='#dest=aberdeenshire' class='int-link stop-link' data-place='aberdeenshire'>Cullen</a> (75 min) naar <a href='#dest=bowfiddlerock' class='int-link stop-link' data-place='bowfiddlerock'>Bow Fiddle Rock</a>.</p><p>Meer vindt u onder <a href='#dayTripsSection' class='int-link' data-goto='dayTripsSection'>Ideeën voor dagtochten</a>, of u kiest zelf tot drie stops met <a href='#planDayBtn' class='int-link' data-planday='1'>Plan My Day</a>. Regen, kinderen of geen auto? Ook daarvoor zijn er ideeën.</p>"
+  }
+};
+        Object.keys(extraText).forEach(function (lang) { Object.assign(translations[lang], extraText[lang]); });
+        const tipI18n = {
+  "barnmilkbar": {
+    "en": "💡 Please check their Facebook page for opening times before you go.",
+    "de": "💡 Bitte vorher auf der Facebook-Seite die Öffnungszeiten anschauen.",
+    "fr": "💡 Merci de vérifier les horaires sur leur page Facebook avant de partir.",
+    "it": "💡 Prima di partire controllate gli orari sulla loro pagina Facebook.",
+    "es": "💡 Antes de ir, consulte los horarios en su página de Facebook.",
+    "nl": "💡 Kijk vooraf op hun Facebook-pagina voor de openingstijden."
+  },
+  "cullodenviaduct": {
+    "en": "💡 Combine it with Clava Cairns and Culloden. You can park at Clava Cairns and walk along the road. Please watch out for traffic.",
+    "de": "💡 Gut zu verbinden mit den Clava Cairns und Culloden. Sie können bei den Clava Cairns parkieren und der Strasse entlang laufen. Bitte auf den Verkehr achten.",
+    "fr": "💡 À combiner avec Clava Cairns et Culloden. Vous pouvez vous garer à Clava Cairns et marcher le long de la route. Attention à la circulation.",
+    "it": "💡 Da abbinare a Clava Cairns e Culloden. Potete parcheggiare a Clava Cairns e camminare lungo la strada. Attenzione al traffico.",
+    "es": "💡 Combínelo con Clava Cairns y Culloden. Puede aparcar en Clava Cairns y caminar por la carretera. Tenga cuidado con el tráfico.",
+    "nl": "💡 Goed te combineren met Clava Cairns en Culloden. U kunt bij Clava Cairns parkeren en langs de weg lopen. Let op het verkeer."
+  },
+  "chanonrypoint": {
+    "en": "💡 Best when the tide is coming in, from about 1 hour after low tide",
+    "de": "💡 Am besten bei auflaufender Flut, ab ca. 1 Stunde nach Niedrigwasser",
+    "fr": "💡 Idéal à marée montante, dès environ 1 heure après la marée basse",
+    "it": "💡 Meglio con la marea che sale, da circa 1 ora dopo la bassa marea",
+    "es": "💡 Mejor con la marea subiendo, desde aprox. 1 hora después de la marea baja",
+    "nl": "💡 Het beste bij opkomend tij, vanaf ongeveer 1 uur na laag water"
+  }
+};
+        function getTip(dest) { const m = tipI18n[dest.id]; return (m && m[currentLang]) || dest.tip; }
+        // Wachssiegel „Daniel approved“ / „Sarah approved“: Feld approved am Ort, in allen Sprachen englisch
+        function sealHtml(dest) {
+            if (!dest.approved) return '';
+            return '<span class="seal-row"><img class="seal" src="media/approved-' + dest.approved.toLowerCase() + '.webp" alt="" width="56" height="54" loading="lazy" decoding="async"><span>' + dest.approved + ' approved</span></span>';
+        }
+        // Fremde Fotos: nur zeigen, wenn die Lizenzbedingungen eingehalten sind (Name, Quelle, Lizenz, Änderung)
+        const CC = 'https://creativecommons.org/licenses/by-sa/', WM = 'https://commons.wikimedia.org/wiki/File:';
+        const PHOTO_LIC = {
+            'media/culloden-viaduct-1.jpg': { by: 'Klaus with K', url: WM + 'Culloden_Viaduct01_2007-08-22.jpg', lic: 'CC BY-SA 3.0', licUrl: CC + '3.0/' },
+            'media/culloden-viaduct-2.jpg': { by: 'John Jessiman', url: WM + 'Nairn_railway_viaduct_near_Culloden_-_geograph.org.uk_-_1801643.jpg', lic: 'CC BY-SA 2.0', licUrl: CC + '2.0/' },
+            'media/culloden-viaduct-3.jpg': { by: 'David Maclennan', url: WM + 'Culloden_Viaduct_-_geograph.org.uk_-_156478.jpg', lic: 'CC BY-SA 2.0', licUrl: CC + '2.0/', original: true }
+        };
+        function licHtml(src, cropped) {
+            const p = PHOTO_LIC[src]; if (!p) return '';
+            const mod = [p.original ? '' : tr('picResized', 'resized'), cropped ? tr('picCropped', 'preview cropped') : ''].filter(Boolean).join(', ');
+            const a = ' target="_blank" rel="noopener" onclick="event.stopPropagation();">';
+            return '<a href="' + p.url + '"' + a + p.by + '</a>, <a href="' + p.licUrl + '"' + a + p.lic + '</a>' + (mod ? ' (' + mod + ')' : '');
+        }
+        // Fotos, die einen anderen Ort zeigen als die Kachel, in der sie stehen
+        const PHOTO_PLACE = { 'media/dunrobin-michele-2.jpg': 'Glenmorangie', 'media/dunrobin-michele-3.jpg': 'Glenmorangie',
+                              'media/dunrobin-michele-4.jpg': 'Glenmorangie', 'media/dunrobin-michele-5.jpg': 'Glenmorangie' };
+        function shareBtnHtml(key, title) {
+            return '<button type="button" class="vid-share" data-key="' + key + '" data-title="' + String(title).replace(/"/g, '&quot;') + '" onclick="event.stopPropagation();shareVideo(this);">🔗 <span>' + tr('shareBtn', 'Share') + '</span></button>';
+        }
+
         function getDesc(dest) {
             const m = descI18n[dest.id];
             return (m && m[currentLang]) || dest.description;
@@ -7771,13 +7992,13 @@ window.gpRings = (function () {
         // Popup HTML for a destination — bound as a FUNCTION so Leaflet recomputes
         // it (in the current language) every time the popup opens.
         function buildDestPopupHtml(dest) {
-            const tipHtml = dest.tip ? '<div style="color: #c9a227; font-size: 0.85rem; margin-top: 6px;">' + dest.tip + '</div>' : '';
+            const tipHtml = dest.tip ? '<div style="color: #c9a227; font-size: 0.85rem; margin-top: 6px;">' + getTip(dest) + '</div>' : '';
             const contactHtml = buildContactHtml(dest, true);
             const popupContactHtml = contactHtml ? '<div class="popup-contact">' + contactHtml + '</div>' : '';
             const mediaHtml = buildMediaHtml(dest);
             const popupTitle = (dest.category === 'gems') ? dest.name : (dest.icon + ' ' + dest.name);
             const timeHtml = dest.time ? '<div class="popup-time">' + dest.time + '</div>' : '';
-            return '<div class="popup-title">' + popupTitle + '</div>' + timeHtml + '<div class="popup-desc">' + getDesc(dest) + '</div>' + tipHtml + popupContactHtml + mediaHtml;
+            return '<div class="popup-title">' + popupTitle + '</div>' + timeHtml + '<div class="popup-desc">' + sealHtml(dest) + getDesc(dest) + '</div>' + tipHtml + popupContactHtml + mediaHtml;
         }
 
         // Photos + video block for popups/cards. Files are referenced by relative
@@ -7863,7 +8084,7 @@ window.gpRings = (function () {
             const wrap = document.querySelector('.map-wrapper');
             if (wrap) window.scrollTo({ top: wrap.getBoundingClientRect().top + window.pageYOffset - 20, behavior: 'smooth' });
             setTimeout(function() {
-                map.setView([dest.lat, dest.lng], 11);
+                map.setView([dest.lat, dest.lng], 11, { animate: false });   // ohne Zoomfahrt, sonst wird das Fenster oben abgeschnitten
                 const mk = (typeof mainMarkers !== 'undefined') ? mainMarkers[id] : null;
                 if (mk && map.hasLayer(mk)) { mk.openPopup(); }
                 else { L.popup({ maxWidth: 300 }).setLatLng([dest.lat, dest.lng]).setContent(buildDestPopupHtml(dest)).openOn(map); }
@@ -7893,18 +8114,21 @@ window.gpRings = (function () {
         function openMapVideo() {
             const src = MAP_VIDEO[currentLang] || MAP_VIDEO.en;   // English for all languages without own video
             openVideoModal(tr('howMapWorks', 'How the map works'),
-                '<div class="video-modal-single"><video src="' + src + '" poster="' + MAP_VIDEO.poster + '" controls autoplay playsinline preload="metadata"></video></div>');
+                '<div class="video-modal-single"><video src="' + src + '" poster="' + MAP_VIDEO.poster + '" controls autoplay playsinline preload="metadata"></video>'
+                + '<div class="vid-row">' + shareBtnHtml('map', tr('howMapWorks', 'How the map works')) + '<button type="button" class="vid-share" onclick="openHowto()">📄 <span>' + tr('readAsText', 'Read it as text') + '</span></button></div></div>');
         }
-        function openAllVideos() {
+        function galName(d) { return ({ gem_dunrobin: 'Dunrobin Castle', gem_roseislefindhorn: 'Roseisle to Findhorn', gem_glenlyon: 'Glen Lyon', chanonrypoint: 'Chanonry Point' })[d.id] || (d.name || '').replace(/^[^A-Za-z]+/, ''); }
+        function localKey(src) { return src.split('/').pop().replace(/\.[^.]+$/, ''); }
+        function collectVideos() {
             const items = [];
             const seen = {};
             (typeof destinations !== 'undefined' ? destinations : []).forEach(function(d) {
                 const id = d && d.media ? ytId(d.media.youtube) : '';
-                if (id && !seen[id]) { seen[id] = 1; items.push({ id: id, title: d.name || '', portrait: !!d.media.portrait }); }
+                if (id && !seen[id]) { seen[id] = 1; items.push({ id: id, title: galName(d), portrait: !!d.media.portrait }); }
             });
             (typeof grantownPlaces !== 'undefined' ? grantownPlaces : []).forEach(function(d) {
                 const id = d && d.media ? ytId(d.media.youtube) : '';
-                if (id && !seen[id]) { seen[id] = 1; items.push({ id: id, title: d.name || '', portrait: !!d.media.portrait }); }
+                if (id && !seen[id]) { seen[id] = 1; items.push({ id: id, title: galName(d), portrait: !!d.media.portrait }); }
             });
             document.querySelectorAll('.trip-video[data-yt]').forEach(function(el) {
                 const id = el.dataset.yt;
@@ -7912,13 +8136,19 @@ window.gpRings = (function () {
             });
             (typeof destinations !== 'undefined' ? destinations : []).forEach(function(d) {
                 ((d && d.media && d.media.videos) || []).forEach(function(v) {
-                    if (!seen[v.src]) { seen[v.src] = 1; items.push({ local: v, title: d.name || '', portrait: true }); }
+                    if (!seen[v.src]) { seen[v.src] = 1; items.push({ local: v, title: galName(d), portrait: true }); }
                 });
             });
+            items.forEach(function(v) { v.key = v.id || localKey(v.local.src); });
+            return items;
+        }
+        // Alle Videos und Fotos: sammelt sich selbst aus den Kacheln, kleine Vorschau in media/thumbs, Antippen = gross
+        function openAllVideos() {
+            const items = collectVideos();
             const fig = function(v) {
-                if (v.local) return '<figure>' + localVideoFacade(v.local, v.title) + '<figcaption>' + v.title + (v.local.credit ? '<br><span style="color:#f2c14e">' + v.local.credit + '</span>' : '') + '</figcaption></figure>';
+                if (v.local) return '<figure>' + localVideoFacade(v.local, v.title) + '<figcaption>' + v.title + (v.local.credit ? '<br><span style="color:#f2c14e">' + v.local.credit + '</span>' : '') + shareBtnHtml(v.key, v.title) + '</figcaption></figure>';
                 const cls = v.portrait ? 'dest-media-embed dest-media-embed--portrait' : 'dest-media-embed';
-                return '<figure>' + ytFacadeHtml(v.id, v.title, cls) + '<figcaption>' + v.title + '</figcaption></figure>';
+                return '<figure>' + ytFacadeHtml(v.id, v.title, cls) + '<figcaption>' + v.title + shareBtnHtml(v.key, v.title) + '</figcaption></figure>';
             };
             let html = '<div class="video-grid">', stacked = false;
             items.forEach(function(v) {
@@ -7928,8 +8158,72 @@ window.gpRings = (function () {
                 html += '<div class="video-stack">' + items.filter(function(x) { return !x.portrait; }).map(fig).join('') + '</div>';
             });
             html += '</div>';
-            openVideoModal(tr('allVideosBtn', 'All videos on this page'), html);
+            const pics = [], seenPic = {};
+            [].concat(destinations, whiskyDistilleries, grantownPlaces).forEach(function(d) {
+                ((d && d.media && d.media.photos) || []).forEach(function(p) {
+                    const src = typeof p === 'string' ? p : p.src;
+                    if (seenPic[src]) return; seenPic[src] = 1;
+                    pics.push({ src: src, credit: p.credit || '', name: PHOTO_PLACE[src] || galName(d) });
+                });
+            });
+            html = '<h3 class="gal-h">🎬 ' + tr('galVideos', 'Videos') + ' <span>' + items.length + '</span></h3>' + html
+                + '<h3 class="gal-h">📷 ' + tr('galPhotos', 'Pictures') + ' <span>' + pics.length + '</span></h3><div class="dest-media-photos photo-grid">'
+                + pics.map(function(p) {
+                    const n = p.name.replace(/"/g, '&quot;'), lic = licHtml(p.src, true);
+                    return '<figure><img class="dest-media-photo" src="' + p.src.replace('media/', 'media/thumbs/').replace(/\.jpg$/, '.webp') + '" data-full="' + p.src + '" data-place="' + n + '" alt="' + n + '"' + (p.credit ? ' data-credit="' + p.credit + '"' : '') + ' loading="lazy" decoding="async" onclick="event.stopPropagation();openDestPhoto(this);" onerror="this.onerror=null;this.src=this.dataset.full;">'
+                        + '<figcaption>' + p.name + (p.credit ? '<br><i>' + p.credit + '</i>' : '') + (lic ? '<br><small class="pic-lic">' + lic + '</small>' : '') + '</figcaption></figure>';
+                }).join('') + '</div><p class="gal-more"><a href="' + BLOG.base + (currentLang === 'de' ? 'de/' : '') + '#clips" target="_blank" rel="noopener">📖 ' + tr('galBlog', "More clips in Daniel's Blog") + ' →</a></p>';
+            openVideoModal(tr('allVideosBtn', 'All videos & pictures'), html);
         }
+        // Teilen: am Handy das normale Teilen-Menü, am Computer wird der Link kopiert.
+        // Der Link öffnet die Karte direkt mit diesem Video: #video=map, #video=<YouTube-Id> oder #video=<Dateiname>, dazu &lang=de usw.
+        function shareVideo(btn) {
+            const canon = document.querySelector('link[rel="canonical"]');
+            const base = /^https?:/.test(location.protocol) ? location.origin + location.pathname : (canon ? canon.href : '');
+            const url = base + '?utm_source=share&utm_medium=video#video=' + btn.dataset.key + (currentLang !== 'en' ? '&lang=' + currentLang : '');
+            if (typeof window.gtag === 'function') window.gtag('event', 'video_share', { video_id: btn.dataset.key });
+            if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
+                navigator.share({ title: btn.dataset.title, url: url }).catch(function() {});
+                return;
+            }
+            const done = function() {
+                const l = btn.querySelector('span'); l.textContent = '✓ ' + tr('shareCopied', 'Link copied');
+                setTimeout(function() { l.textContent = tr('shareBtn', 'Share'); }, 2500);
+            };
+            const old = function() {
+                const t = document.createElement('textarea'); t.value = url; t.style.cssText = 'position:fixed;opacity:0';
+                btn.parentNode.appendChild(t); t.select(); try { if (document.execCommand('copy')) done(); } catch (e) {} t.remove();
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, old); else old();
+        }
+        function openVideoFromHash() {
+            const m = location.hash.match(/^#video=([\w-]+)(?:&lang=([a-z]{2}))?$/i);
+            if (!m) return;
+            setTimeout(function() {
+                const sel = document.getElementById('languageSelect');
+                if (m[2] && translations[m[2]] && m[2] !== currentLang) { sel.value = m[2]; sel.dispatchEvent(new Event('change')); }
+                if (m[1] === 'map') { openMapVideo(); return; }
+                const v = collectVideos().find(function(x) { return x.key === m[1]; });
+                if (!v) { openAllVideos(); return; }
+                const box = v.local ? '<video src="' + v.local.src + '"' + (v.local.poster ? ' poster="' + v.local.poster + '"' : '') + ' controls playsinline preload="metadata"></video>'
+                                    : ytFacadeHtml(v.id, v.title, v.portrait ? 'dest-media-embed dest-media-embed--portrait' : 'dest-media-embed');
+                openVideoModal(v.title, '<div class="video-modal-single' + (v.portrait ? '' : ' wide') + '">' + box
+                    + (v.local && v.local.credit ? '<p style="color:#f2c14e;text-align:center;margin:8px 0 0;">' + v.local.credit + '</p>' : '')
+                    + '<div class="vid-row">' + shareBtnHtml(v.key, v.title) + '</div></div>');
+            }, 700);
+        }
+        window.addEventListener('hashchange', openVideoFromHash);
+        if (document.readyState === 'complete') openVideoFromHash(); else window.addEventListener('load', openVideoFromHash);
+        // „How the map works“ als Text aufklappen (auch über #howToSection)
+        function openHowto() {
+            closeVideoModal();
+            const d = document.getElementById('howToSection'); d.open = true; goToSection('howToSection');
+        }
+        window.shareVideo = shareVideo; window.openHowto = openHowto;
+        if (location.hash === '#howToSection') window.addEventListener('load', function() { setTimeout(openHowto, 700); });
+        document.addEventListener('click', function(e) {
+            if (e.target.closest && e.target.closest('a[data-planday]')) { e.preventDefault(); document.getElementById('planDayBtn').click(); }
+        });
         document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeVideoModal(); });
         window.openMapVideo = openMapVideo; window.openAllVideos = openAllVideos; window.closeVideoModal = closeVideoModal;
         // Booking button in "without a car" / "walking & cycling" only shows once a fold is opened
@@ -8126,7 +8420,8 @@ function openDestFromHash() {
                 return;
             }
             openVideoModal(el.dataset.title || '', '<div class="video-modal-single">' + vid
-                + (el.dataset.credit ? '<p style="color:#f2c14e;text-align:center;margin:8px 0 0;">' + el.dataset.credit + '</p>' : '') + '</div>');
+                + (el.dataset.credit ? '<p style="color:#f2c14e;text-align:center;margin:8px 0 0;">' + el.dataset.credit + '</p>' : '')
+                + '<div class="vid-row">' + shareBtnHtml(localKey(el.dataset.src), el.dataset.title || '') + '</div></div>');
         }
         window.localPlay = localPlay;
         function buildMediaHtml(dest) {
@@ -8142,14 +8437,16 @@ function openDestFromHash() {
                 photos.forEach(function(p) {
                     const src = typeof p === 'string' ? p : p.src;
                     const credit = typeof p === 'string' ? '' : (p.credit || '');
-                    const img = '<img class="dest-media-photo" src="' + src + '" loading="lazy" alt="' + (dest.name || '') + '"' + (credit ? ' data-credit="' + credit + '"' : '') + ' onclick="event.stopPropagation();if(window.openDestPhoto)window.openDestPhoto(this);" onerror="this.style.display=\'none\'">';
+                    const img = '<img class="dest-media-photo" src="' + src + '" loading="lazy" alt="' + (dest.name || '') + '"' + (credit ? ' data-credit="' + credit + '"' : '') + (PHOTO_PLACE[src] ? ' data-place="' + PHOTO_PLACE[src] + '"' : '') + ' onclick="event.stopPropagation();if(window.openDestPhoto)window.openDestPhoto(this);" onerror="this.style.display=\'none\'">';
                     html += credit ? '<span class="dest-media-item">' + img + '<span class="dest-media-credit">' + credit + '</span></span>' : img;
                 });
                 html += '</div>';
+                const lics = photos.map(function(p) { return licHtml(typeof p === 'string' ? p : p.src); }).filter(Boolean);
+                if (lics.length) html += '<div class="pic-lic">📷 ' + lics.join(' · ') + '</div>';
             }
             if (ytid) {
                 const embedCls = dest.media.portrait ? 'dest-media-embed dest-media-embed--portrait' : 'dest-media-embed';
-                html += ytFacadeHtml(ytid, dest.name || '', embedCls);
+                html += ytFacadeHtml(ytid, dest.name || '', embedCls) + shareBtnHtml(ytid, galName(dest));
             } else if (video) {
                 html += '<video class="dest-media-video" src="' + video + '" controls preload="none" playsinline onerror="this.style.display=\'none\'"></video>';
             }
@@ -8188,7 +8485,7 @@ function openDestFromHash() {
                 let sx = 0, sy = 0;
                 overlay.addEventListener('touchstart', function (e) { const t = e.changedTouches[0]; sx = t.clientX; sy = t.clientY; }, { passive: true });
                 overlay.addEventListener('touchend', function (e) {
-                    if (e.target.closest && e.target.closest('.photo-lightbox-nav')) return;
+                    if (e.target.closest && e.target.closest('.photo-lightbox-nav, .photo-lightbox-credit a')) return;
                     e.preventDefault();
                     const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
                     if (list.length > 1 && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
@@ -8199,9 +8496,10 @@ function openDestFromHash() {
             function show() {
                 const o = ensureOverlay(), el = list[idx];
                 const img = o.querySelector('img');
-                img.src = el.getAttribute('src');
+                img.src = el.dataset.full || el.getAttribute('src');
                 img.alt = el.getAttribute('alt') || '';
-                o.querySelector('.photo-lightbox-credit').textContent = el.getAttribute('data-credit') || '';
+                const lic = licHtml(el.dataset.full || el.getAttribute('src'));
+                o.querySelector('.photo-lightbox-credit').innerHTML = [el.dataset.place, el.getAttribute('data-credit'), lic].filter(Boolean).join(' · ');
                 const many = list.length > 1;
                 o.classList.toggle('multi', many);
                 o.querySelector('.photo-lightbox-count').textContent = many ? (idx + 1) + ' / ' + list.length : '';
@@ -8373,7 +8671,7 @@ function openDestFromHash() {
             cardList.forEach(dest => {
                 const planCat = planCategoryOf(dest);
                 if (planDayMode && typeof planHiddenCategories !== 'undefined' && planHiddenCategories.has(planCat)) return;
-                let tipHtml = dest.tip ? '<p class="card-description" style="margin-top: 6px; color: #c9a227;">' + dest.tip + '</p>' : '';
+                let tipHtml = dest.tip ? '<p class="card-description" style="margin-top: 6px; color: #c9a227;">' + getTip(dest) + '</p>' : '';
                 let contactHtml = buildContactHtml(dest, false);
                 let cardContactHtml = contactHtml ? '<div class="card-contact">' + contactHtml + '</div>' : '';
 
@@ -8390,7 +8688,7 @@ function openDestFromHash() {
                 let cardMediaHtml = (!planDayMode) ? buildMediaHtml(dest) : '';
                 // Gem names already carry their own emoji — skip the separate card icon.
                 let cardIcon = (dest.category === 'gems') ? '' : dest.icon;
-                card.innerHTML = '<div class="card-header"><span class="card-icon">' + cardIcon + '</span><span class="card-title">' + dest.name + '</span></div><div class="card-meta"><span class="card-time">' + dest.time + '</span><span class="card-category">' + dest.categoryLabel + '</span></div><p class="card-description">' + getDesc(dest) + '</p>' + tipHtml + cardContactHtml + cardMediaHtml;
+                card.innerHTML = '<div class="card-header"><span class="card-icon">' + cardIcon + '</span><span class="card-title">' + dest.name + '</span></div><div class="card-meta"><span class="card-time">' + dest.time + '</span><span class="card-category">' + dest.categoryLabel + '</span></div><p class="card-description">' + sealHtml(dest) + getDesc(dest) + '</p>' + tipHtml + cardContactHtml + cardMediaHtml;
 
                 card.addEventListener('click', function() {
                     if (dest.isWhiskyPortal) {
@@ -8425,7 +8723,7 @@ function openDestFromHash() {
             grid.innerHTML = '';
             grid.dataset.mode = 'distillery';
             allDistilleries.forEach(dest => {
-                let tipHtml = dest.tip ? '<p class="card-description" style="margin-top: 6px; color: #c9a227;">' + dest.tip + '</p>' : '';
+                let tipHtml = dest.tip ? '<p class="card-description" style="margin-top: 6px; color: #c9a227;">' + getTip(dest) + '</p>' : '';
                 let contactHtml = buildContactHtml(dest, false);
                 let cardContactHtml = contactHtml ? '<div class="card-contact">' + contactHtml + '</div>' : '';
                 
@@ -8436,7 +8734,7 @@ function openDestFromHash() {
                 const card = document.createElement('div');
                 card.className = 'destination-card';
                 card.style.cssText = bgStyle;
-                card.innerHTML = '<div class="card-header"><span class="card-icon">' + dest.icon + '</span><span class="card-title">' + dest.name + '</span></div><div class="card-meta"><span class="card-time">' + dest.time + '</span><span class="card-category">' + dest.categoryLabel + '</span></div><p class="card-description">' + getDesc(dest) + '</p>' + tipHtml + cardContactHtml;
+                card.innerHTML = '<div class="card-header"><span class="card-icon">' + dest.icon + '</span><span class="card-title">' + dest.name + '</span></div><div class="card-meta"><span class="card-time">' + dest.time + '</span><span class="card-category">' + dest.categoryLabel + '</span></div><p class="card-description">' + sealHtml(dest) + getDesc(dest) + '</p>' + tipHtml + cardContactHtml;
 
                 card.addEventListener('click', function() {
                     map.setView([dest.lat, dest.lng], 11);
@@ -8753,13 +9051,13 @@ function openDestFromHash() {
             grid.innerHTML = '';
             grid.dataset.mode = 'wayto';
             wayDests.forEach(dest => {
-                let tipHtml = dest.tip ? '<p class="card-description" style="margin-top: 6px; color: #c9a227;">' + dest.tip + '</p>' : '';
+                let tipHtml = dest.tip ? '<p class="card-description" style="margin-top: 6px; color: #c9a227;">' + getTip(dest) + '</p>' : '';
                 let contactHtml = buildContactHtml(dest, false);
                 let cardContactHtml = contactHtml ? '<div class="card-contact">' + contactHtml + '</div>' : '';
                 const card = document.createElement('div');
                 card.className = 'destination-card';
                 card.style.background = 'linear-gradient(135deg, rgba(121, 85, 72, 0.4) 0%, rgba(161, 136, 127, 0.2) 100%)';
-                card.innerHTML = '<div class="card-header"><span class="card-icon">' + dest.icon + '</span><span class="card-title">' + dest.name + '</span></div><div class="card-meta"><span class="card-time">' + (dest.time||'') + '</span><span class="card-category">' + dest.categoryLabel + '</span></div><p class="card-description">' + getDesc(dest) + '</p>' + tipHtml + cardContactHtml;
+                card.innerHTML = '<div class="card-header"><span class="card-icon">' + dest.icon + '</span><span class="card-title">' + dest.name + '</span></div><div class="card-meta"><span class="card-time">' + (dest.time||'') + '</span><span class="card-category">' + dest.categoryLabel + '</span></div><p class="card-description">' + sealHtml(dest) + getDesc(dest) + '</p>' + tipHtml + cardContactHtml;
                 card.addEventListener('click', function() {
                     if (wayToGrantownMarkers[dest.id]) {
                         map.setView([dest.lat, dest.lng], 11);
@@ -8876,7 +9174,7 @@ function openDestFromHash() {
             if (includeDriveTime && dest.time) meta.push('🚗 ' + dest.time);
             // Gem names already carry their own emoji — don't prepend the icon again.
             const libName = (dest.category === 'gems') ? dest.name : ((dest.icon || '') + ' ' + dest.name);
-            return '<div class="lib-entry"><div class="lib-entry-name">' + libName + '</div><div class="lib-entry-desc">' + getDesc(dest) + '</div>' + (meta.length ? '<div class="lib-entry-meta">' + meta.join(' &nbsp;·&nbsp; ') + '</div>' : '') + '</div>';
+            return '<div class="lib-entry"><div class="lib-entry-name">' + libName + '</div><div class="lib-entry-desc">' + sealHtml(dest) + getDesc(dest) + '</div>' + (meta.length ? '<div class="lib-entry-meta">' + meta.join(' &nbsp;·&nbsp; ') + '</div>' : '') + '</div>';
         }
 
         function buildDestinationLibrary() {
