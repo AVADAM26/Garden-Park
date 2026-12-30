@@ -1817,7 +1817,34 @@
 @keyframes gpCrownDrop { 0% { transform: translateY(-260px) rotate(-35deg); opacity: 0; } 60% { opacity: 1; } 100% { transform: translateY(0) rotate(0); opacity: 1; } }
 .gp-awards { margin-top: 8px; font-size: .82rem; color: #e6c35c; line-height: 1.45; }
 @media (prefers-reduced-motion: reduce) { .gp-crown { animation: none; } }
-</style>
+        /* Lesbarkeit (30.12.2026): Kacheln dunkelgrün, Kategorie-Farbe nur als Hauch und am Rand.
+           Kontrast überall mindestens 4,5 zu 1 (Google/WCAG). Helle Kachelhintergründe nicht mehr verwenden. */
+        .destination-card { --k: 201,162,39; background: linear-gradient(135deg, rgba(var(--k), .12), rgba(var(--k), .04)), #1b301b !important; border: 1px solid rgba(var(--k), .6); padding: 22px; }
+        .destination-card[data-category="wildlife"], .destination-card[data-category="family"], .destination-card[data-category="rainy"] { --k: 120,185,225; }
+        .destination-card[data-category="castles"], .destination-card[data-category="restaurant"] { --k: 200,200,208; }
+        .destination-card[data-category="mystic"] { --k: 225,150,190; }
+        .destination-card[data-category="nature"], .destination-card[data-category="coast"] { --k: 120,180,120; }
+        .destination-card.gems-card { --k: 255,95,180; }
+        .destination-card.whisky-portal, .destination-card.daytrip-portal { --k: 210,125,50; border: 2px solid #c9a227; }
+        .destination-card:hover { border-color: #e6c35c; }
+        .card-title { color: #e6c35c; font-size: 1.35rem; line-height: 1.3; }
+        .card-meta { font-size: .95rem; }
+        .card-time { color: #a9cfa9; }
+        .card-category { color: #e8e8dc; }
+        .card-description { color: #f5f5f0; font-size: 1.06rem; line-height: 1.65; }
+        p.card-description + p.card-description { color: #efd27a !important; font-size: 1rem; }
+        .card-contact { font-size: .98rem; line-height: 1.75; color: #f5f5f0; }
+        .card-contact a, .card-contact .postcode { color: #efd27a; }
+        .destination-card .pic-lic { font-size: .8rem; color: #e8e8dc; }
+        .popup-desc { color: #f5f5f0; font-size: 1rem; line-height: 1.55; }
+        .popup-contact, .popup-contact a { font-size: .95rem; line-height: 1.7; }
+        .popup-contact a { color: #efd27a; }
+        .popup-time { color: #a9cfa9; }
+        .lib-entry-desc { color: #f5f5f0; font-size: 1rem; line-height: 1.6; }
+        .lib-entry-meta { color: #e8e8dc; font-size: .92rem; }
+        /* Wasserzeichen stört beim Lesen: weg, solange ein Fenster offen ist */
+        .map-wrapper.popup-open .watermark { opacity: 0 !important; }
+    </style>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -6503,6 +6530,7 @@ window.gpRings = (function () {
         let grantownMarkers = {};
 
         const map = L.map('map', { minZoom: 6 }).setView([GARDEN_PARK.lat, GARDEN_PARK.lng], 8);
+        map.on('popupopen popupclose', function (e) { document.querySelector('.map-wrapper').classList.toggle('popup-open', e.type === 'popupopen'); });
         gpRings.init(map, GARDEN_PARK);
         // CARTO's free raster tiles now demand an API key (watermarked "API KEY
         // REQUIRED"), so the basemap comes straight from OpenStreetMap instead.
@@ -8040,7 +8068,7 @@ window.gpRings = (function () {
         // Popup HTML for a destination — bound as a FUNCTION so Leaflet recomputes
         // it (in the current language) every time the popup opens.
         function buildDestPopupHtml(dest) {
-            const tipHtml = dest.tip ? '<div style="color: #c9a227; font-size: 0.85rem; margin-top: 6px;">' + getTip(dest) + '</div>' : '';
+            const tipHtml = dest.tip ? '<div style="color: #efd27a; font-size: 0.95rem; line-height: 1.5; margin-top: 8px;">' + getTip(dest) + '</div>' : '';
             const contactHtml = buildContactHtml(dest, true);
             const popupContactHtml = contactHtml ? '<div class="popup-contact">' + contactHtml + '</div>' : '';
             const mediaHtml = buildMediaHtml(dest);
